@@ -1,0 +1,1050 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>E-Bus Pass Web Portal — City &amp; College E-Pass</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-blue': '#1447E6',
+        'brand-emerald': '#0B894C',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'light-primary': '#0032B6',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1447E6',
+        'light-on-primary-container': '#C9D0FF',
+        'light-secondary': '#006D3B',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#8DF9B0',
+        'light-on-secondary-container': '#00743F',
+        'light-tertiary': '#811F00',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#AA2C00',
+        'light-on-tertiary-container': '#FFC6B6',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FBF8FF',
+        'light-on-background': '#1A1B24',
+        'light-surface': '#FBF8FF',
+        'light-surface-dim': '#D9D9E6',
+        'light-surface-bright': '#FBF8FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F3F2FF',
+        'light-surface-container': '#EDEDFA',
+        'light-surface-container-high': '#E8E7F4',
+        'light-surface-container-highest': '#E2E1EE',
+        'light-on-surface': '#1A1B24',
+        'light-surface-variant': '#E0E1F5',
+        'light-on-surface-variant': '#434655',
+        'light-outline': '#747687',
+        'light-outline-variant': '#C4C5D8',
+        'light-inverse-surface': '#2E3039',
+        'light-inverse-on-surface': '#F0EFFD',
+        'light-inverse-primary': '#B9C3FF',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#B9C3FF',
+        'dark-on-primary': '#002388',
+        'dark-primary-container': '#1447E6',
+        'dark-on-primary-container': '#C9D0FF',
+        'dark-secondary': '#71DC95',
+        'dark-on-secondary': '#00391C',
+        'dark-secondary-container': '#03864A',
+        'dark-on-secondary-container': '#F6FFF4',
+        'dark-tertiary': '#FFB5A0',
+        'dark-on-tertiary': '#601500',
+        'dark-tertiary-container': '#AA2C00',
+        'dark-on-tertiary-container': '#FFC6B6',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#11131C',
+        'dark-on-background': '#E2E1EE',
+        'dark-surface': '#11131C',
+        'dark-surface-dim': '#11131C',
+        'dark-surface-bright': '#373942',
+        'dark-surface-container-lowest': '#0C0E16',
+        'dark-surface-container-low': '#1A1B24',
+        'dark-surface-container': '#1E1F28',
+        'dark-surface-container-high': '#282933',
+        'dark-surface-container-highest': '#33343E',
+        'dark-on-surface': '#E2E1EE',
+        'dark-surface-variant': '#434655',
+        'dark-on-surface-variant': '#C4C5D8',
+        'dark-outline': '#8E90A1',
+        'dark-outline-variant': '#434655',
+        'dark-inverse-surface': '#E2E1EE',
+        'dark-inverse-on-surface': '#2E3039',
+        'dark-inverse-primary': '#1C4BEA',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Wix Madefor Display"', 'sans-serif'],
+        'headline': ['"Wix Madefor Display"', 'sans-serif'],
+        'title': ['"Radio Canada Big"', 'sans-serif'],
+        'body': ['"Radio Canada Big"', 'sans-serif'],
+        'label': ['"Radio Canada Big"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@600;700&amp;family=Radio+Canada+Big:wght@400;600;700&amp;family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Top Navigation Shell -->
+  <header class="bg-light-surface-container-lowest border-b border-light-outline-variant sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-gutter-lg lg:px-page-margin">
+      <div class="h-16 flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md min-w-0">
+          <div class="w-10 h-10 rounded-md bg-brand-blue text-light-on-primary flex items-center justify-center shrink-0 overflow-hidden">
+            <img src="data:image/webp;base64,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" alt="E-Bus fleet" class="w-full h-full object-cover" />
+          </div>
+          <div class="flex flex-col min-w-0">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-secondary uppercase tracking-wider">Smart Transit</span>
+            <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface truncate">E-Bus Pass</span>
+          </div>
+        </div>
+
+        <nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-gutter-sm">
+          <a href="#home" class="inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded-DEFAULT bg-light-surface-container-low text-light-primary font-label text-label-lg">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">home</span>
+            <span data-design-text-token="label-lg">Home</span>
+          </a>
+          <a href="#categories" class="inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded-DEFAULT text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container-low font-label text-label-lg transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Categories</span>
+          </a>
+          <a href="#apply" class="inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded-DEFAULT text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container-low font-label text-label-lg transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Apply &amp; Pay</span>
+          </a>
+          <a href="#about" class="inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded-DEFAULT text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container-low font-label text-label-lg transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">About</span>
+          </a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-sm sm:gap-gutter-md">
+          <a href="login.html" aria-label="Sign out" title="Sign out" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change shrink-0">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">logout</span>
+          </a>
+          <button id="profile-menu-button" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="profile-sidebar" aria-label="Open profile menu" class="flex items-center gap-gutter-sm pl-gutter-sm pr-1 py-1 border-l border-light-outline-variant rounded-full text-left hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change min-w-0">
+            <img data-profile-avatar src="https://lh3.googleusercontent.com/aida/ALJJyrAfoKzDEDQNZraJR8nqPJXzpxmerw26-YR7EPN9s5GM9E6QflWziAZ7GY-tfa2_kQOyeRcKKD_nDVQ6o8cWMiNZANpJbAFj1k_3ruyuWVGUXplnyOaDk_myF2xTJ158AHOnN9Q8CQNfk-HYA22oVMg2hJW0smjfO5SGOPWEuUGJdOzpBJIHDnT8FEOTHVs5Vt-p4cKQU6vnR2eEoUEd4rvPB2etL6k0KrjJba5dLbKhYyt6trAhGTJA" alt="Rahul R. Sharma profile photo" class="w-9 h-9 rounded-full object-cover border border-light-outline-variant shrink-0">
+            <div class="hidden sm:flex flex-col min-w-0">
+              <span id="header-profile-name" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface truncate">Rahul R. Sharma</span>
+              <span id="header-profile-id" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant truncate">UG Student &bull; STU2024891</span>
+            </div>
+            <span class="material-symbols-outlined hidden sm:inline text-title-md text-light-on-surface-variant" aria-hidden="true">expand_more</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile nav -->
+      <nav aria-label="Mobile Navigation" class="md:hidden flex items-center gap-gutter-xs pb-3 overflow-x-auto">
+        <a href="#home" class="inline-flex items-center gap-gutter-xs px-3 py-2 rounded-DEFAULT bg-light-surface-container-low text-light-primary font-label text-label-md whitespace-nowrap">
+          <span class="material-symbols-outlined text-body-lg" aria-hidden="true">home</span>
+          <span>Home</span>
+        </a>
+        <a href="#categories" class="inline-flex items-center px-3 py-2 rounded-DEFAULT text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-md whitespace-nowrap">Categories</a>
+        <a href="#apply" class="inline-flex items-center px-3 py-2 rounded-DEFAULT text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-md whitespace-nowrap">Apply &amp; Pay</a>
+        <a href="#about" class="inline-flex items-center px-3 py-2 rounded-DEFAULT text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-md whitespace-nowrap">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ================= Profile Sidebar ================= -->
+  <div id="profile-sidebar-backdrop" class="fixed inset-0 z-40 bg-light-scrim/50 opacity-0 pointer-events-none transition-opacity duration-300" aria-hidden="true"></div>
+
+  <aside id="profile-sidebar" role="dialog" aria-modal="true" aria-labelledby="profile-sidebar-title" aria-hidden="true" inert class="fixed inset-y-0 right-0 z-50 w-80 max-w-[90vw] bg-light-surface-container-lowest border-l border-light-outline-variant shadow-xl flex flex-col translate-x-full transition-transform duration-300 ease-surface-enter">
+    <header class="px-gutter-md sm:px-gutter-lg py-gutter-md border-b border-light-outline-variant flex items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm min-w-0">
+        <img data-profile-avatar src="https://lh3.googleusercontent.com/aida/ALJJyrAfoKzDEDQNZraJR8nqPJXzpxmerw26-YR7EPN9s5GM9E6QflWziAZ7GY-tfa2_kQOyeRcKKD_nDVQ6o8cWMiNZANpJbAFj1k_3ruyuWVGUXplnyOaDk_myF2xTJ158AHOnN9Q8CQNfk-HYA22oVMg2hJW0smjfO5SGOPWEuUGJdOzpBJIHDnT8FEOTHVs5Vt-p4cKQU6vnR2eEoUEd4rvPB2etL6k0KrjJba5dLbKhYyt6trAhGTJA" alt="Rahul R. Sharma profile photo" class="w-11 h-11 rounded-full object-cover border border-light-outline-variant shrink-0">
+        <div class="flex flex-col min-w-0">
+          <h2 id="profile-sidebar-title" data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface truncate">Rahul R. Sharma</h2>
+          <span id="profile-sidebar-id" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant truncate">UG Student · STU2024891</span>
+        </div>
+      </div>
+      <button id="profile-sidebar-close" type="button" aria-label="Close profile menu" class="inline-flex items-center justify-center w-10 h-10 shrink-0 rounded-full text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+      </button>
+    </header>
+
+    <div class="flex-1 overflow-y-auto px-gutter-md sm:px-gutter-lg py-gutter-md flex flex-col gap-gutter-md">
+      <!-- Active pass summary -->
+      <a href="my-passes.html" class="p-gutter-md rounded-lg bg-brand-blue text-light-on-primary flex flex-col gap-gutter-xs hover:bg-light-primary transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+        <span data-design-text-token="label-md" class="font-label text-label-md text-light-primary-container uppercase tracking-wider">Active Pass</span>
+        <span data-design-text-token="title-md" class="font-title text-title-md">Campus Shuttle • Green Line</span>
+        <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-primary-container tabular-nums">#EBP-2026-UG-8832</span>
+      </a>
+
+      <!-- Account -->
+      <nav aria-label="Account menu" class="flex flex-col gap-gutter-xs">
+        <p data-design-text-token="label-md" class="px-3 pt-1 font-label text-label-md text-light-on-surface-variant uppercase tracking-wider">Account</p>
+        <a href="my-passes.html" class="profile-menu-item w-full inline-flex items-center gap-gutter-md px-3 py-2.5 rounded-lg font-label text-label-lg text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+          <span class="material-symbols-outlined text-title-md text-light-on-surface-variant" aria-hidden="true">confirmation_number</span>
+          <span class="flex-1 text-left">My Passes</span>
+          <span class="material-symbols-outlined text-title-md text-light-outline" aria-hidden="true">chevron_right</span>
+        </a>
+        <button type="button" data-profile-action="Saved Places" class="profile-menu-item w-full inline-flex items-center gap-gutter-md px-3 py-2.5 rounded-lg font-label text-label-lg text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+          <span class="material-symbols-outlined text-title-md text-light-on-surface-variant" aria-hidden="true">bookmark</span>
+          <span class="flex-1 text-left">Saved Places</span>
+          <span class="material-symbols-outlined text-title-md text-light-outline" aria-hidden="true">chevron_right</span>
+        </button>
+        <a href="#payment" class="profile-menu-item w-full inline-flex items-center gap-gutter-md px-3 py-2.5 rounded-lg font-label text-label-lg text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+          <span class="material-symbols-outlined text-title-md text-light-on-surface-variant" aria-hidden="true">credit_card</span>
+          <span class="flex-1 text-left">Payment Methods</span>
+          <span class="material-symbols-outlined text-title-md text-light-outline" aria-hidden="true">chevron_right</span>
+        </a>
+        <a href="account-settings.html" class="profile-menu-item w-full inline-flex items-center gap-gutter-md px-3 py-2.5 rounded-lg font-label text-label-lg text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+          <span class="material-symbols-outlined text-title-md text-light-on-surface-variant" aria-hidden="true">manage_accounts</span>
+          <span class="flex-1 text-left">Account Settings</span>
+          <span class="material-symbols-outlined text-title-md text-light-outline" aria-hidden="true">chevron_right</span>
+        </a>
+      </nav>
+
+      <!-- Preferences -->
+      <nav aria-label="Preference menu" class="flex flex-col gap-gutter-xs">
+        <p data-design-text-token="label-md" class="px-3 pt-1 font-label text-label-md text-light-on-surface-variant uppercase tracking-wider">Preferences</p>
+        <div>
+          <button type="button" data-submenu-target="profile-language-submenu" aria-expanded="false" aria-controls="profile-language-submenu" class="w-full inline-flex items-start gap-gutter-md px-3 py-2.5 rounded-lg font-label text-label-lg text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+            <span class="material-symbols-outlined text-title-md text-light-on-surface-variant mt-0.5" aria-hidden="true">language</span>
+            <span class="flex flex-1 flex-col min-w-0 text-left">
+              <span>Change Language</span>
+              <span id="profile-language-value" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">English</span>
+            </span>
+            <span class="profile-submenu-chevron material-symbols-outlined text-title-md text-light-outline mt-0.5 transition-transform" aria-hidden="true">expand_more</span>
+          </button>
+          <div id="profile-language-submenu" class="hidden flex-col gap-gutter-xs pt-gutter-xs pl-10">
+            <button type="button" data-language-option="English" class="profile-submenu-option w-full text-left px-3 py-2 rounded-DEFAULT font-label text-label-lg text-light-on-surface hover:bg-light-surface-container-low transition-colors">English</button>
+            <button type="button" data-language-option="हिन्दी" class="profile-submenu-option w-full text-left px-3 py-2 rounded-DEFAULT font-label text-label-lg text-light-on-surface hover:bg-light-surface-container-low transition-colors">हिन्दी</button>
+            <button type="button" data-language-option="मराठी" class="profile-submenu-option w-full text-left px-3 py-2 rounded-DEFAULT font-label text-label-lg text-light-on-surface hover:bg-light-surface-container-low transition-colors">मराठी</button>
+            <button type="button" data-language-option="தமிழ்" class="profile-submenu-option w-full text-left px-3 py-2 rounded-DEFAULT font-label text-label-lg text-light-on-surface hover:bg-light-surface-container-low transition-colors">தமிழ்</button>
+          </div>
+        </div>
+
+        <a href="switch-city.html" class="profile-menu-item w-full inline-flex items-start gap-gutter-md px-3 py-2.5 rounded-lg font-label text-label-lg text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+          <span class="material-symbols-outlined text-title-md text-light-on-surface-variant mt-0.5" aria-hidden="true">location_city</span>
+          <span class="flex flex-1 flex-col min-w-0 text-left">
+            <span>Switch City</span>
+            <span id="profile-city-value" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Mumbai</span>
+          </span>
+          <span class="material-symbols-outlined text-title-md text-light-outline mt-0.5" aria-hidden="true">chevron_right</span>
+        </a>
+
+        <a href="#updates" class="profile-menu-item w-full inline-flex items-center gap-gutter-md px-3 py-2.5 rounded-lg font-label text-label-lg text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+          <span class="material-symbols-outlined text-title-md text-light-on-surface-variant" aria-hidden="true">notifications</span>
+          <span class="flex-1 text-left">Notifications</span>
+          <span class="material-symbols-outlined text-title-md text-light-outline" aria-hidden="true">chevron_right</span>
+        </a>
+      </nav>
+
+      <!-- Support & Legal -->
+      <nav aria-label="Support and legal menu" class="flex flex-col gap-gutter-xs">
+        <p data-design-text-token="label-md" class="px-3 pt-1 font-label text-label-md text-light-on-surface-variant uppercase tracking-wider">Support &amp; Legal</p>
+        <a href="#support" class="profile-menu-item w-full inline-flex items-center gap-gutter-md px-3 py-2.5 rounded-lg font-label text-label-lg text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+          <span class="material-symbols-outlined text-title-md text-light-on-surface-variant" aria-hidden="true">help</span>
+          <span class="flex-1 text-left">Help &amp; Support</span>
+          <span class="material-symbols-outlined text-title-md text-light-outline" aria-hidden="true">chevron_right</span>
+        </a>
+        <button type="button" data-profile-action="Privacy Policy" class="profile-menu-item w-full inline-flex items-center gap-gutter-md px-3 py-2.5 rounded-lg font-label text-label-lg text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+          <span class="material-symbols-outlined text-title-md text-light-on-surface-variant" aria-hidden="true">privacy_tip</span>
+          <span class="flex-1 text-left">Privacy Policy</span>
+          <span class="material-symbols-outlined text-title-md text-light-outline" aria-hidden="true">chevron_right</span>
+        </button>
+      </nav>
+    </div>
+
+    <footer class="p-gutter-md sm:p-gutter-lg border-t border-light-outline-variant">
+      <a href="login.html" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-2.5 rounded-md border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-title-md text-light-error" aria-hidden="true">logout</span>
+        <span data-design-text-token="label-lg" class="font-label text-label-lg">Sign Out</span>
+      </a>
+      <p id="profile-footer-id" data-design-text-token="body-md" class="mt-gutter-sm text-center font-body text-body-md text-light-on-surface-variant">E-Bus Pass v2.6 · STU2024891</p>
+    </footer>
+  </aside>
+
+  <div id="profile-toast" role="status" aria-live="polite" class="fixed bottom-6 left-1/2 z-[60] -translate-x-1/2 translate-y-2 px-gutter-lg py-2.5 rounded-full bg-light-inverse-surface text-light-inverse-on-surface font-label text-label-lg shadow-lg opacity-0 pointer-events-none transition-all duration-300"></div>
+
+  <main class="flex-1 max-w-7xl w-full mx-auto px-gutter-md sm:px-gutter-lg lg:px-page-margin py-gutter-lg sm:py-gutter-xl flex flex-col gap-gutter-lg sm:gap-section">
+
+    <!-- Section 1: Active Pass & Quick Services -->
+    <section id="home" class="scroll-mt-20 grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch">
+
+      <!-- Active Student Pass Hero Card -->
+      <article class="lg:col-span-7 bg-brand-blue text-light-on-primary rounded-xl p-gutter-xl shadow-sm flex flex-col justify-between gap-gutter-lg">
+        <div class="flex items-start justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-sm">
+            <span data-design-text-token="label-md" class="inline-flex items-center gap-gutter-xs self-start px-3 py-1 rounded-full bg-light-primary text-light-secondary-container font-label text-label-md uppercase tracking-wider">
+              Active Student Pass
+            </span>
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-md lg:text-headline-lg text-light-on-primary text-balance">
+              Campus Shuttle • Green Line
+            </h1>
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-primary-container">
+              Route 14: Central Metro ⇄ University Campus
+            </p>
+          </div>
+          <div class="w-12 h-12 rounded-md bg-light-primary border border-light-on-primary/20 flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-headline-md text-light-on-primary" aria-hidden="true">qr_code_2</span>
+          </div>
+        </div>
+
+        <div class="pt-gutter-md border-t border-light-on-primary/20 flex flex-wrap items-end justify-between gap-gutter-md">
+          <div class="flex flex-wrap items-center gap-gutter-xl">
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-primary-container">Valid Through</span>
+              <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-primary tabular-nums">31 Dec 2026</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-primary-container">Student ID / Aadhaar</span>
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-primary tabular-nums">•••• 8921</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-primary-container">Pass Number</span>
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-primary tabular-nums">#EBP-2026-UG-8832</span>
+            </div>
+          </div>
+
+          <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-md bg-light-secondary text-light-on-secondary shadow-sm hover:bg-brand-emerald focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-on-primary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">qr_code_scanner</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Show Boarding QR</span>
+          </button>
+        </div>
+      </article>
+
+      <!-- Pass Management & Services 2x2 Grid -->
+      <div class="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 gap-gutter-md items-stretch">
+        <!-- COMPONENT: card-interactive -->
+        <a href="#apply" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg shadow-sm hover:border-light-primary hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change flex flex-col justify-between gap-gutter-sm">
+          <div class="w-10 h-10 rounded-md bg-light-surface-container-low text-brand-blue flex items-center justify-center">
+            <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">badge</span>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Apply New Pass</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Students (UG/PG) &amp; Regular</p>
+          </div>
+        </a>
+
+        <a href="#apply" data-component-id="card-interactive-renew" data-component-type="card" data-component-variant="interactive" class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg shadow-sm hover:border-light-primary hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change flex flex-col justify-between gap-gutter-sm">
+          <div class="w-10 h-10 rounded-md bg-light-secondary-container text-light-on-secondary-container flex items-center justify-center">
+            <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">autorenew</span>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Renew Pass</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Monthly &amp; Weekly recharge</p>
+          </div>
+        </a>
+
+        <a href="#updates" data-component-id="card-interactive-routes" data-component-type="card" data-component-variant="interactive" class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg shadow-sm hover:border-light-primary hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change flex flex-col justify-between gap-gutter-sm">
+          <div class="w-10 h-10 rounded-md bg-light-surface-container text-light-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">route</span>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Route &amp; Timings</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Live electric bus tracker</p>
+          </div>
+        </a>
+
+        <a href="#payment" data-component-id="card-interactive-scan" data-component-type="card" data-component-variant="interactive" class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg shadow-sm hover:border-light-primary hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change flex flex-col justify-between gap-gutter-sm">
+          <div class="w-10 h-10 rounded-md bg-warning-container text-on-warning-container flex items-center justify-center">
+            <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">qr_code_scanner</span>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Scan &amp; Pay</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Direct conductor ticketing</p>
+          </div>
+        </a>
+      </div>
+
+    </section>
+
+    <!-- Section 2: E-Bus Pass Categories & Instant Application / UPI Payment -->
+    <section id="categories" class="scroll-mt-20 grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg lg:gap-gutter-xl items-start">
+
+      <!-- Left: Pass Categories & Student Tiers -->
+      <div class="lg:col-span-7 bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-gutter-md sm:p-gutter-lg lg:p-gutter-xl shadow-sm flex flex-col gap-gutter-md sm:gap-gutter-lg">
+        <header class="flex flex-wrap items-start justify-between gap-gutter-sm sm:gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs min-w-0">
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">E-Bus Pass Categories</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Official Municipal &amp; Campus Fare Tariffs (2026–27)</p>
+          </div>
+          <span data-design-text-token="label-md" class="shrink-0 whitespace-nowrap px-3 py-1 rounded-full bg-light-surface-container-low text-light-primary font-label text-label-md">Digital Concession Valid</span>
+        </header>
+
+        <!-- Category Tabs -->
+        <div role="tablist" aria-label="Pass Categories" class="grid grid-cols-2 sm:grid-cols-4 items-stretch gap-gutter-xs sm:gap-gutter-sm p-1.5 rounded-xl sm:rounded-full bg-light-surface-container-low border border-light-outline-variant w-full">
+          <button id="tab-student-category" data-category="student" aria-controls="panel-student-category" tabindex="0" type="button" role="tab" aria-selected="true" class="w-full min-h-11 px-2 sm:px-gutter-md py-2.5 rounded-lg sm:rounded-full bg-brand-blue text-light-on-primary font-label text-label-md sm:text-label-lg transition-colors duration-state-change whitespace-nowrap text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-1">
+            <span data-design-text-token="label-lg">Student</span>
+          </button>
+          <button id="tab-daily-category" data-category="daily" aria-controls="panel-daily-category" tabindex="-1" type="button" role="tab" aria-selected="false" class="w-full min-h-11 px-2 sm:px-gutter-md py-2.5 rounded-lg sm:rounded-full text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container font-label text-label-md sm:text-label-lg transition-colors duration-state-change whitespace-nowrap text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-1">
+            <span data-design-text-token="label-lg">Daily</span>
+          </button>
+          <button id="tab-weekly-category" data-category="weekly" aria-controls="panel-weekly-category" tabindex="-1" type="button" role="tab" aria-selected="false" class="w-full min-h-11 px-2 sm:px-gutter-md py-2.5 rounded-lg sm:rounded-full text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container font-label text-label-md sm:text-label-lg transition-colors duration-state-change whitespace-nowrap text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-1">
+            <span data-design-text-token="label-lg">Weekly</span>
+          </button>
+          <button id="tab-monthly-category" data-category="monthly" aria-controls="panel-monthly-category" tabindex="-1" type="button" role="tab" aria-selected="false" class="w-full min-h-11 px-2 sm:px-gutter-md py-2.5 rounded-lg sm:rounded-full text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container font-label text-label-md sm:text-label-lg transition-colors duration-state-change whitespace-nowrap text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-1">
+            <span data-design-text-token="label-lg">Monthly</span>
+          </button>
+        </div>
+
+        <!-- ================= Student Panel ================= -->
+        <div role="tabpanel" id="panel-student-category" aria-labelledby="tab-student-category" data-category-panel="student" class="flex flex-col gap-gutter-md">
+          <!-- Aadhaar Notice -->
+          <div class="p-gutter-sm sm:p-gutter-md rounded-md bg-warning-container text-on-warning-container flex items-start gap-gutter-sm">
+            <span class="material-symbols-outlined text-title-md mt-0.5 shrink-0" aria-hidden="true">info</span>
+            <p data-design-text-token="body-md" class="font-body text-body-md">
+              <strong>Aadhaar Card Verification Required:</strong> Valid Student ID &amp; Aadhaar details must be provided for concession validation.
+            </p>
+          </div>
+
+          <!-- Student Sub-Categories (5 Tiers from Reference) -->
+          <div class="flex flex-col gap-gutter-sm">
+            <div class="flex flex-wrap items-center justify-between gap-gutter-xs">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Student Sub-Categories (5 Tiers)</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Click a tier to apply</span>
+            </div>
+
+            <div class="flex flex-col gap-gutter-sm" id="tier-list">
+              <button type="button" onclick="selectPass(this)" data-pass-name="Primary Wing (Class 1 – 4)" data-price="250" data-discount="75" data-concession="Govt. Student Concession" data-validity="Valid 30 Days" class="pass-option w-full text-left p-gutter-sm sm:p-gutter-md rounded-lg border border-light-outline-variant bg-light-surface-container-lowest hover:border-light-primary transition-colors duration-state-change flex items-center justify-between gap-gutter-sm sm:gap-gutter-md">
+                <div class="flex items-center gap-gutter-sm sm:gap-gutter-md min-w-0">
+                  <span data-design-text-token="label-lg" class="w-12 h-10 sm:w-14 sm:h-11 rounded-md bg-light-surface-container-low text-light-primary font-label text-label-lg flex items-center justify-center shrink-0">1 – 4</span>
+                  <div class="flex flex-col min-w-0">
+                    <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Primary Wing (Class 1 – 4)</span>
+                    <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Valid for all ordinary &amp; feeder bus routes · 75% Govt. Subsidy</span>
+                  </div>
+                </div>
+                <span data-design-text-token="headline-sm" class="font-headline text-title-md sm:text-headline-sm text-light-on-surface tabular-nums shrink-0">₹250</span>
+              </button>
+
+              <button type="button" onclick="selectPass(this)" data-pass-name="Middle School (Class 4 – 8)" data-price="350" data-discount="65" data-concession="Govt. Student Concession" data-validity="Valid 30 Days" class="pass-option w-full text-left p-gutter-sm sm:p-gutter-md rounded-lg border border-light-outline-variant bg-light-surface-container-lowest hover:border-light-primary transition-colors duration-state-change flex items-center justify-between gap-gutter-sm sm:gap-gutter-md">
+                <div class="flex items-center gap-gutter-sm sm:gap-gutter-md min-w-0">
+                  <span data-design-text-token="label-lg" class="w-12 h-10 sm:w-14 sm:h-11 rounded-md bg-light-secondary-container text-light-on-secondary-container font-label text-label-lg flex items-center justify-center shrink-0">4 – 8</span>
+                  <div class="flex flex-col min-w-0">
+                    <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Middle School (Class 4 – 8)</span>
+                    <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Includes standard city &amp; express corridor · 65% Concession</span>
+                  </div>
+                </div>
+                <span data-design-text-token="headline-sm" class="font-headline text-title-md sm:text-headline-sm text-light-on-surface tabular-nums shrink-0">₹350</span>
+              </button>
+
+              <button type="button" onclick="selectPass(this)" data-pass-name="Secondary (Class 8 – 10)" data-price="450" data-discount="55" data-concession="Govt. Student Concession" data-validity="Valid 30 Days" class="pass-option w-full text-left p-gutter-sm sm:p-gutter-md rounded-lg border border-light-outline-variant bg-light-surface-container-lowest hover:border-light-primary transition-colors duration-state-change flex items-center justify-between gap-gutter-sm sm:gap-gutter-md">
+                <div class="flex items-center gap-gutter-sm sm:gap-gutter-md min-w-0">
+                  <span data-design-text-token="label-lg" class="w-12 h-10 sm:w-14 sm:h-11 rounded-md bg-light-surface-container-low text-light-primary font-label text-label-lg flex items-center justify-center shrink-0">8 – 10</span>
+                  <div class="flex flex-col min-w-0">
+                    <div class="flex flex-wrap items-center gap-gutter-sm">
+                      <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Secondary (Class 8 – 10)</span>
+                      <span data-design-text-token="label-md" class="whitespace-nowrap px-2 py-0.5 rounded-full bg-brand-blue text-light-on-primary font-label text-label-md">Most Popular</span>
+                    </div>
+                    <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Unlimited daily rides within city limit · 55% Concession</span>
+                  </div>
+                </div>
+                <span data-design-text-token="headline-sm" class="font-headline text-title-md sm:text-headline-sm text-light-on-surface tabular-nums shrink-0">₹450</span>
+              </button>
+
+              <button type="button" onclick="selectPass(this)" data-pass-name="Undergraduate (UG Candidates)" data-price="600" data-discount="70" data-concession="Govt. Student Concession" data-validity="Valid 30 Days" class="pass-option w-full text-left p-gutter-sm sm:p-gutter-md rounded-lg border-2 border-brand-blue bg-light-surface-container-low transition-colors duration-state-change flex items-center justify-between gap-gutter-sm sm:gap-gutter-md">
+                <div class="flex items-center gap-gutter-sm sm:gap-gutter-md min-w-0">
+                  <span data-design-text-token="label-lg" class="w-12 h-10 sm:w-14 sm:h-11 rounded-md bg-brand-blue text-light-on-primary font-label text-label-lg flex items-center justify-center shrink-0">UG</span>
+                  <div class="flex flex-col min-w-0">
+                    <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Undergraduate (UG Candidates)</span>
+                    <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Full degree college &amp; polytechnic transit pass · Metro Feeder Incl.</span>
+                  </div>
+                </div>
+                <span data-design-text-token="headline-sm" class="font-headline text-title-md sm:text-headline-sm text-brand-blue tabular-nums shrink-0">₹600</span>
+              </button>
+
+              <button type="button" onclick="selectPass(this)" data-pass-name="Postgraduate (PG Scholars)" data-price="700" data-discount="60" data-concession="Govt. Student Concession" data-validity="Valid 30 Days" class="pass-option w-full text-left p-gutter-sm sm:p-gutter-md rounded-lg border border-light-outline-variant bg-light-surface-container-lowest hover:border-light-primary transition-colors duration-state-change flex items-center justify-between gap-gutter-sm sm:gap-gutter-md">
+                <div class="flex items-center gap-gutter-sm sm:gap-gutter-md min-w-0">
+                  <span data-design-text-token="label-lg" class="w-12 h-10 sm:w-14 sm:h-11 rounded-md bg-warning-container text-on-warning-container font-label text-label-lg flex items-center justify-center shrink-0">PG</span>
+                  <div class="flex flex-col min-w-0">
+                    <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Postgraduate (PG Scholars)</span>
+                    <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Inter-campus mobility &amp; research link · AC Bus Permitted</span>
+                  </div>
+                </div>
+                <span data-design-text-token="headline-sm" class="font-headline text-title-md sm:text-headline-sm text-light-on-surface tabular-nums shrink-0">₹700</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- ================= Daily Panel ================= -->
+        <div role="tabpanel" id="panel-daily-category" aria-labelledby="tab-daily-category" data-category-panel="daily" class="flex flex-col gap-gutter-md" style="display: none;">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-xs">
+            <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Daily Passes</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Valid for a single day</span>
+          </div>
+
+          <div class="flex flex-col gap-gutter-sm">
+            <button type="button" onclick="selectPass(this)" data-pass-name="Regular Daily Pass" data-price="120" data-discount="0" data-validity="Valid 1 Day" class="pass-option w-full text-left p-gutter-sm sm:p-gutter-md rounded-lg border border-light-outline-variant bg-light-surface-container-lowest hover:border-light-primary transition-colors duration-state-change flex items-center justify-between gap-gutter-sm sm:gap-gutter-md">
+              <div class="flex items-center gap-gutter-sm sm:gap-gutter-md min-w-0">
+                <span data-design-text-token="label-lg" class="w-12 h-10 sm:w-14 sm:h-11 rounded-md bg-light-surface-container-low text-light-primary font-label text-label-lg flex items-center justify-center shrink-0">DAY</span>
+                <div class="flex flex-col min-w-0">
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Regular Daily Pass</span>
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">All citizens · Unlimited rides until midnight</span>
+                </div>
+              </div>
+              <span data-design-text-token="headline-sm" class="font-headline text-title-md sm:text-headline-sm text-light-on-surface tabular-nums shrink-0">₹120<span class="text-body-md text-light-on-surface-variant font-body">/day</span></span>
+            </button>
+
+            <button type="button" onclick="selectPass(this)" data-pass-name="Senior Daily Pass" data-price="100" data-discount="0" data-validity="Valid 1 Day" class="pass-option w-full text-left p-gutter-sm sm:p-gutter-md rounded-lg border border-light-outline-variant bg-light-surface-container-lowest hover:border-light-primary transition-colors duration-state-change flex items-center justify-between gap-gutter-sm sm:gap-gutter-md">
+              <div class="flex items-center gap-gutter-sm sm:gap-gutter-md min-w-0">
+                <span data-design-text-token="label-lg" class="w-12 h-10 sm:w-14 sm:h-11 rounded-md bg-warning-container text-on-warning-container font-label text-label-lg flex items-center justify-center shrink-0">SNR</span>
+                <div class="flex flex-col min-w-0">
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Senior Daily Pass</span>
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Age 60+ with Aadhaar · All city routes</span>
+                </div>
+              </div>
+              <span data-design-text-token="headline-sm" class="font-headline text-title-md sm:text-headline-sm text-light-on-surface tabular-nums shrink-0">₹100<span class="text-body-md text-light-on-surface-variant font-body">/day</span></span>
+            </button>
+
+            <button type="button" onclick="selectPass(this)" data-pass-name="Student Daily Pass" data-price="120" data-discount="50" data-concession="Student Concession" data-validity="Valid 1 Day" class="pass-option w-full text-left p-gutter-sm sm:p-gutter-md rounded-lg border border-light-outline-variant bg-light-surface-container-lowest hover:border-light-primary transition-colors duration-state-change flex items-center justify-between gap-gutter-sm sm:gap-gutter-md">
+              <div class="flex items-center gap-gutter-sm sm:gap-gutter-md min-w-0">
+                <span data-design-text-token="label-lg" class="w-12 h-10 sm:w-14 sm:h-11 rounded-md bg-light-secondary-container text-light-on-secondary-container font-label text-label-lg flex items-center justify-center shrink-0">STU</span>
+                <div class="flex flex-col min-w-0">
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Student Daily Pass</span>
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Valid Student ID &amp; Aadhaar · 50% concession</span>
+                </div>
+              </div>
+              <span data-design-text-token="headline-sm" class="font-headline text-title-md sm:text-headline-sm text-light-on-surface tabular-nums shrink-0">₹120<span class="text-body-md text-light-on-surface-variant font-body">/day</span></span>
+            </button>
+          </div>
+
+          <div class="p-gutter-sm sm:p-gutter-md rounded-md bg-light-surface-container-low text-light-on-surface-variant flex items-start gap-gutter-sm">
+            <span class="material-symbols-outlined text-title-md mt-0.5 shrink-0" aria-hidden="true">schedule</span>
+            <p data-design-text-token="body-md" class="font-body text-body-md">Daily passes remain valid until midnight on the day of travel and cover ordinary, express, and metro feeder routes.</p>
+          </div>
+        </div>
+
+        <!-- ================= Weekly Panel ================= -->
+        <div role="tabpanel" id="panel-weekly-category" aria-labelledby="tab-weekly-category" data-category-panel="weekly" class="flex flex-col gap-gutter-md" style="display: none;">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-xs">
+            <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Weekly Passes</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Valid for 7 days</span>
+          </div>
+
+          <div class="flex flex-col gap-gutter-sm">
+            <button type="button" onclick="selectPass(this)" data-pass-name="Regular Weekly Pass" data-price="840" data-discount="0" data-validity="Valid 7 Days" class="pass-option w-full text-left p-gutter-sm sm:p-gutter-md rounded-lg border border-light-outline-variant bg-light-surface-container-lowest hover:border-light-primary transition-colors duration-state-change flex items-center justify-between gap-gutter-sm sm:gap-gutter-md">
+              <div class="flex items-center gap-gutter-sm sm:gap-gutter-md min-w-0">
+                <span data-design-text-token="label-lg" class="w-12 h-10 sm:w-14 sm:h-11 rounded-md bg-light-surface-container-low text-light-primary font-label text-label-lg flex items-center justify-center shrink-0">WK</span>
+                <div class="flex flex-col min-w-0">
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Regular Weekly Pass</span>
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">All citizens · Seven days of unlimited city travel</span>
+                </div>
+              </div>
+              <span data-design-text-token="headline-sm" class="font-headline text-title-md sm:text-headline-sm text-light-on-surface tabular-nums shrink-0">₹840<span class="text-body-md text-light-on-surface-variant font-body">/week</span></span>
+            </button>
+
+            <button type="button" onclick="selectPass(this)" data-pass-name="Senior Weekly Pass" data-price="700" data-discount="0" data-validity="Valid 7 Days" class="pass-option w-full text-left p-gutter-sm sm:p-gutter-md rounded-lg border border-light-outline-variant bg-light-surface-container-lowest hover:border-light-primary transition-colors duration-state-change flex items-center justify-between gap-gutter-sm sm:gap-gutter-md">
+              <div class="flex items-center gap-gutter-sm sm:gap-gutter-md min-w-0">
+                <span data-design-text-token="label-lg" class="w-12 h-10 sm:w-14 sm:h-11 rounded-md bg-warning-container text-on-warning-container font-label text-label-lg flex items-center justify-center shrink-0">SNR</span>
+                <div class="flex flex-col min-w-0">
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Senior Weekly Pass</span>
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Age 60+ with Aadhaar · All city routes</span>
+                </div>
+              </div>
+              <span data-design-text-token="headline-sm" class="font-headline text-title-md sm:text-headline-sm text-light-on-surface tabular-nums shrink-0">₹700<span class="text-body-md text-light-on-surface-variant font-body">/week</span></span>
+            </button>
+
+            <button type="button" onclick="selectPass(this)" data-pass-name="Student Weekly Pass" data-price="840" data-discount="50" data-concession="Student Concession" data-validity="Valid 7 Days" class="pass-option w-full text-left p-gutter-sm sm:p-gutter-md rounded-lg border border-light-outline-variant bg-light-surface-container-lowest hover:border-light-primary transition-colors duration-state-change flex items-center justify-between gap-gutter-sm sm:gap-gutter-md">
+              <div class="flex items-center gap-gutter-sm sm:gap-gutter-md min-w-0">
+                <span data-design-text-token="label-lg" class="w-12 h-10 sm:w-14 sm:h-11 rounded-md bg-light-secondary-container text-light-on-secondary-container font-label text-label-lg flex items-center justify-center shrink-0">STU</span>
+                <div class="flex flex-col min-w-0">
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Student Weekly Pass</span>
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Valid Student ID &amp; Aadhaar · 50% concession</span>
+                </div>
+              </div>
+              <span data-design-text-token="headline-sm" class="font-headline text-title-md sm:text-headline-sm text-light-on-surface tabular-nums shrink-0">₹840<span class="text-body-md text-light-on-surface-variant font-body">/week</span></span>
+            </button>
+          </div>
+
+          <div class="p-gutter-sm sm:p-gutter-md rounded-md bg-light-surface-container-low text-light-on-surface-variant flex items-start gap-gutter-sm">
+            <span class="material-symbols-outlined text-title-md mt-0.5 shrink-0" aria-hidden="true">schedule</span>
+            <p data-design-text-token="body-md" class="font-body text-body-md">Weekly passes activate on first scan and stay valid for 7 consecutive days across all municipal and feeder routes.</p>
+          </div>
+        </div>
+
+        <!-- ================= Monthly Panel ================= -->
+        <div role="tabpanel" id="panel-monthly-category" aria-labelledby="tab-monthly-category" data-category-panel="monthly" class="flex flex-col gap-gutter-md" style="display: none;">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-xs">
+            <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Monthly Passes</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Valid for 30 days</span>
+          </div>
+
+          <div class="flex flex-col gap-gutter-sm">
+            <button type="button" onclick="selectPass(this)" data-pass-name="Regular Monthly Pass" data-price="3600" data-discount="0" data-validity="Valid 30 Days" class="pass-option w-full text-left p-gutter-sm sm:p-gutter-md rounded-lg border border-light-outline-variant bg-light-surface-container-lowest hover:border-light-primary transition-colors duration-state-change flex items-center justify-between gap-gutter-sm sm:gap-gutter-md">
+              <div class="flex items-center gap-gutter-sm sm:gap-gutter-md min-w-0">
+                <span data-design-text-token="label-lg" class="w-12 h-10 sm:w-14 sm:h-11 rounded-md bg-light-surface-container-low text-light-primary font-label text-label-lg flex items-center justify-center shrink-0">MO</span>
+                <div class="flex flex-col min-w-0">
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Regular Monthly Pass</span>
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">All citizens · Thirty days of unlimited city travel</span>
+                </div>
+              </div>
+              <span data-design-text-token="headline-sm" class="font-headline text-title-md sm:text-headline-sm text-light-on-surface tabular-nums shrink-0">₹3,600<span class="text-body-md text-light-on-surface-variant font-body">/mo</span></span>
+            </button>
+
+            <button type="button" onclick="selectPass(this)" data-pass-name="Senior Monthly Pass" data-price="3000" data-discount="0" data-validity="Valid 30 Days" class="pass-option w-full text-left p-gutter-sm sm:p-gutter-md rounded-lg border border-light-outline-variant bg-light-surface-container-lowest hover:border-light-primary transition-colors duration-state-change flex items-center justify-between gap-gutter-sm sm:gap-gutter-md">
+              <div class="flex items-center gap-gutter-sm sm:gap-gutter-md min-w-0">
+                <span data-design-text-token="label-lg" class="w-12 h-10 sm:w-14 sm:h-11 rounded-md bg-warning-container text-on-warning-container font-label text-label-lg flex items-center justify-center shrink-0">SNR</span>
+                <div class="flex flex-col min-w-0">
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Senior Monthly Pass</span>
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Age 60+ with Aadhaar · All city routes</span>
+                </div>
+              </div>
+              <span data-design-text-token="headline-sm" class="font-headline text-title-md sm:text-headline-sm text-light-on-surface tabular-nums shrink-0">₹3,000<span class="text-body-md text-light-on-surface-variant font-body">/mo</span></span>
+            </button>
+
+            <button type="button" onclick="selectPass(this)" data-pass-name="Student Monthly Pass" data-price="600" data-discount="70" data-concession="Govt. Student Concession" data-validity="Valid 30 Days" class="pass-option w-full text-left p-gutter-sm sm:p-gutter-md rounded-lg border border-light-outline-variant bg-light-surface-container-lowest hover:border-light-primary transition-colors duration-state-change flex items-center justify-between gap-gutter-sm sm:gap-gutter-md">
+              <div class="flex items-center gap-gutter-sm sm:gap-gutter-md min-w-0">
+                <span data-design-text-token="label-lg" class="w-12 h-10 sm:w-14 sm:h-11 rounded-md bg-light-secondary-container text-light-on-secondary-container font-label text-label-lg flex items-center justify-center shrink-0">STU</span>
+                <div class="flex flex-col min-w-0">
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Student Monthly Pass</span>
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">UG / PG scholars · Aadhaar &amp; student ID verified</span>
+                </div>
+              </div>
+              <span data-design-text-token="headline-sm" class="font-headline text-title-md sm:text-headline-sm text-light-on-surface tabular-nums shrink-0">₹600<span class="text-body-md text-light-on-surface-variant font-body">/mo</span></span>
+            </button>
+          </div>
+
+          <div class="p-gutter-sm sm:p-gutter-md rounded-md bg-light-surface-container-low text-light-on-surface-variant flex items-start gap-gutter-sm">
+            <span class="material-symbols-outlined text-title-md mt-0.5 shrink-0" aria-hidden="true">schedule</span>
+            <p data-design-text-token="body-md" class="font-body text-body-md">Monthly passes activate on first scan and remain valid for 30 consecutive days, including metro feeder connections.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Instant Pass Apply & UPI Checkout -->
+      <aside id="apply" class="lg:col-span-5 bg-light-surface-container-lowest border border-light-outline-variant rounded-xl overflow-hidden shadow-sm flex flex-col">
+        <div class="bg-light-secondary text-light-on-secondary p-gutter-md sm:p-gutter-lg flex flex-wrap items-start sm:items-center justify-between gap-gutter-sm sm:gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs min-w-0">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-secondary-container uppercase tracking-wider">Selected E-Pass</span>
+            <h3 id="selected-tier-title" data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-secondary">Undergraduate (UG Candidates)</h3>
+            <span data-design-text-token="body-md" class="font-body text-body-md text-light-secondary-container">All city routes • Non-AC &amp; AC Electric Fleet</span>
+          </div>
+          <span id="validity-pill" data-design-text-token="label-md" class="px-3 py-1 rounded-full bg-light-on-secondary/15 text-light-on-secondary font-label text-label-md shrink-0 whitespace-nowrap">Valid 30 Days</span>
+        </div>
+
+        <form class="p-gutter-md sm:p-gutter-lg flex flex-col gap-gutter-md" onsubmit="event.preventDefault();document.getElementById('pay-cta-text').textContent='Payment request sent — approve it in your UPI app';">
+          <label class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface uppercase">Full Name *</span>
+            <input type="text" value="Rahul R. Sharma" class="w-full px-gutter-md py-2.5 rounded-DEFAULT bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-body text-body-md focus:bg-light-surface-container-lowest focus:border-light-primary focus-visible:ring-2 focus-visible:ring-light-primary focus:outline-none">
+          </label>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+            <label class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface uppercase">Phone Number *</span>
+              <input type="tel" value="+91 98765 43210" class="w-full px-gutter-md py-2.5 rounded-DEFAULT bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-mono text-mono-md tabular-nums focus:bg-light-surface-container-lowest focus:border-light-primary focus-visible:ring-2 focus-visible:ring-light-primary focus:outline-none">
+            </label>
+            <label class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface uppercase">Aadhaar Number *</span>
+              <input type="text" value="5421 XXXX XXXX 9012" class="w-full px-gutter-md py-2.5 rounded-DEFAULT bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-mono text-mono-md tabular-nums focus:bg-light-surface-container-lowest focus:border-light-primary focus-visible:ring-2 focus-visible:ring-light-primary focus:outline-none">
+            </label>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+            <label class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface uppercase">From (Home Stop)</span>
+              <select class="w-full px-gutter-md py-2.5 rounded-DEFAULT bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-body text-body-md focus:bg-light-surface-container-lowest focus:border-light-primary focus-visible:ring-2 focus-visible:ring-light-primary focus:outline-none">
+                <option>South Campus Colony</option>
+                <option>Central Metro Station</option>
+                <option>North Gate Terminal</option>
+              </select>
+            </label>
+            <label class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface uppercase">To (Institution)</span>
+              <select class="w-full px-gutter-md py-2.5 rounded-DEFAULT bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-body text-body-md focus:bg-light-surface-container-lowest focus:border-light-primary focus-visible:ring-2 focus-visible:ring-light-primary focus:outline-none">
+                <option>City Engineering College</option>
+                <option>University Main Campus</option>
+                <option>Govt. Polytechnic Hub</option>
+              </select>
+            </label>
+          </div>
+
+          <!-- Fare Breakdown -->
+          <div id="payment" class="p-gutter-sm sm:p-gutter-md rounded-lg bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Standard Pass Tariff</span>
+              <span id="fare-base" data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums shrink-0">₹600.00</span>
+            </div>
+            <div id="fare-concession-row" class="flex items-center justify-between gap-gutter-sm">
+              <span id="fare-concession-label" data-design-text-token="body-md" class="font-body text-body-md text-light-secondary">Govt. Student Concession (70%)</span>
+              <span id="fare-discount" data-design-text-token="mono-md" class="font-mono text-mono-md text-light-secondary tabular-nums shrink-0">-₹420.00</span>
+            </div>
+            <div class="pt-gutter-xs mt-gutter-xs border-t border-light-outline-variant flex items-center justify-between gap-gutter-sm">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Amount Payable</span>
+              <span id="fare-total" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-secondary tabular-nums shrink-0">₹180</span>
+            </div>
+          </div>
+
+          <!-- Instant UPI Auto-Detection Strip -->
+          <div class="p-gutter-sm sm:p-gutter-md rounded-lg bg-light-inverse-surface text-light-inverse-on-surface flex flex-col sm:flex-row sm:items-center sm:justify-between gap-gutter-sm sm:gap-gutter-md">
+            <div class="flex items-center gap-gutter-sm sm:gap-gutter-md min-w-0">
+              <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-md bg-light-surface-container-lowest text-light-on-surface flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-headline-sm sm:text-headline-md" aria-hidden="true">qr_code_2</span>
+              </div>
+              <div class="flex flex-col min-w-0">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-secondary-container">UPI Auto-Detection</span>
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-inverse-on-surface truncate">transitpass@icici</span>
+              </div>
+            </div>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-inverse-primary sm:text-right">GPay · PhonePe · Paytm</span>
+          </div>
+
+          <button data-component-id="button-secondary-pay" data-component-type="button" data-component-variant="secondary" type="submit" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-md bg-light-secondary text-light-on-secondary shadow-sm hover:bg-brand-emerald focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-secondary focus-visible:ring-offset-2 transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">lock</span>
+            <span id="pay-cta-text" data-design-text-token="label-lg" class="font-label text-label-lg tabular-nums">Proceed to Payment (₹180)</span>
+          </button>
+        </form>
+      </aside>
+
+    </section>
+
+    <!-- Section 3: Updates & Fleet Highlights + About E-Bus Pass Portal -->
+    <section id="about" class="scroll-mt-20 grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch">
+
+      <article id="updates" class="lg:col-span-6 bg-light-surface-container-lowest border border-light-outline-variant rounded-xl overflow-hidden shadow-sm flex flex-col">
+        <div class="relative">
+          <img src="data:image/webp;base64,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" alt="New zero-emission electric buses at the city corridor" class="w-full h-56 sm:h-64 object-cover">
+          <span data-design-text-token="label-md" class="absolute bottom-3 right-3 px-3 py-1 rounded-full bg-light-secondary text-light-on-secondary font-label text-label-md">100% Electric</span>
+        </div>
+        <div class="p-gutter-lg flex flex-col gap-gutter-sm flex-1">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">Updates &amp; Fleet Highlights</h2>
+            <span data-design-text-token="label-md" class="px-2.5 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-md">5 Updates</span>
+          </div>
+          <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">New Zero-Emission E-Buses Added</h3>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+            35 new air-conditioned zero-emission shuttles are now active across university lines and metro feeder corridors with live GPS tracking.
+          </p>
+        </div>
+      </article>
+
+      <article id="support" class="lg:col-span-6 bg-light-surface-container-lowest border border-light-outline-variant rounded-xl overflow-hidden shadow-sm flex flex-col">
+        <div class="relative">
+          <img src="https://th.bing.com/th/id/OIP.FWjCqs5hm0UddxN3pdWNCQAAAA?w=314&h=162&c=7&r=0&o=7&dpr=1.5&pid=1.7&rm=3" alt="E-Bus Pass portal and transit illustration" class="w-full h-56 sm:h-64 object-cover">
+          <span data-design-text-token="label-md" class="absolute bottom-3 left-3 px-3 py-1 rounded-full bg-light-inverse-surface text-light-inverse-on-surface font-label text-label-md">City Clean Air Green Transit Initiative</span>
+        </div>
+        <div class="p-gutter-lg flex flex-col gap-gutter-sm flex-1">
+          <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">About E-Bus Pass Portal</h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+            The City &amp; College E-Bus Pass Portal is an integrated digital ticketing infrastructure built to provide paperless, economical, and seamless mass transit access across academic clusters and urban corridors—linking Aadhaar verification with instant conductor QR validation.
+          </p>
+        </div>
+      </article>
+
+    </section>
+
+  </main>
+
+  <script>
+    const navToggle = document.getElementById('nav-toggle');
+    const mobileNav = document.getElementById('mobile-nav');
+    const navToggleIcon = document.getElementById('nav-toggle-icon');
+    const hasMobileNav = Boolean(navToggle && mobileNav && navToggleIcon);
+
+    function setMobileNav(open) {
+      if (!hasMobileNav) return;
+      mobileNav.classList.toggle('hidden', !open);
+      navToggle.setAttribute('aria-expanded', String(open));
+      navToggle.setAttribute('aria-label', open ? 'Close navigation menu' : 'Open navigation menu');
+      navToggleIcon.textContent = open ? 'close' : 'menu';
+    }
+
+    if (hasMobileNav) {
+      navToggle.addEventListener('click', () => {
+        setMobileNav(mobileNav.classList.contains('hidden'));
+      });
+
+      mobileNav.querySelectorAll('a').forEach((link) => {
+        link.addEventListener('click', () => setMobileNav(false));
+      });
+
+      window.addEventListener('resize', () => {
+        if (window.innerWidth >= 1024) {
+          setMobileNav(false);
+        }
+      });
+    }
+
+    const categoryTabs = Array.from(document.querySelectorAll('[data-category]'));
+    const categoryPanels = Array.from(document.querySelectorAll('[data-category-panel]'));
+    const tabActiveClasses = ['bg-brand-blue', 'text-light-on-primary'];
+    const tabInactiveClasses = ['text-light-on-surface-variant', 'hover:text-light-on-surface', 'hover:bg-light-surface-container'];
+
+    function selectPass(btn) {
+      const name = btn.dataset.passName;
+      const basePrice = Number(btn.dataset.price);
+      const discountPct = Number(btn.dataset.discount || 0);
+      const concession = btn.dataset.concession || 'Concession';
+      const validity = btn.dataset.validity || 'Valid 30 Days';
+
+      document.querySelectorAll('.pass-option').forEach((el) => {
+        el.classList.remove('border-2', 'border-brand-blue', 'bg-light-surface-container-low');
+        el.classList.add('border', 'border-light-outline-variant', 'bg-light-surface-container-lowest');
+      });
+      btn.classList.remove('border', 'border-light-outline-variant', 'bg-light-surface-container-lowest');
+      btn.classList.add('border-2', 'border-brand-blue', 'bg-light-surface-container-low');
+
+      const hasDiscount = discountPct > 0;
+      const discount = Math.round(basePrice * (discountPct / 100));
+      const total = basePrice - discount;
+
+      document.getElementById('selected-tier-title').textContent = name;
+      document.getElementById('fare-base').textContent = '₹' + basePrice.toFixed(2);
+      document.getElementById('fare-concession-label').textContent = concession + ' (' + discountPct + '%)';
+      document.getElementById('fare-discount').textContent = '-₹' + discount.toFixed(2);
+      document.getElementById('fare-concession-row').style.display = hasDiscount ? '' : 'none';
+      document.getElementById('fare-total').textContent = '₹' + total;
+      document.getElementById('pay-cta-text').textContent = 'Proceed to Payment (₹' + total + ')';
+      document.getElementById('validity-pill').textContent = validity;
+    }
+
+    function activateCategory(key, options = {}) {
+      const { focus = false, selectFirst = false } = options;
+      let activePanel = null;
+
+      categoryTabs.forEach((tab) => {
+        const active = tab.dataset.category === key;
+        tab.setAttribute('aria-selected', String(active));
+        tab.tabIndex = active ? 0 : -1;
+        tabActiveClasses.forEach((cls) => tab.classList.toggle(cls, active));
+        tabInactiveClasses.forEach((cls) => tab.classList.toggle(cls, !active));
+        if (active) {
+          if (focus) tab.focus();
+          activePanel = categoryPanels.find((panel) => panel.dataset.categoryPanel === key);
+        }
+      });
+
+      categoryPanels.forEach((panel) => {
+        panel.style.display = panel.dataset.categoryPanel === key ? '' : 'none';
+      });
+
+      if (selectFirst && activePanel) {
+        const firstPass = activePanel.querySelector('.pass-option');
+        if (firstPass) selectPass(firstPass);
+      }
+    }
+
+    categoryTabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        if (tab.getAttribute('aria-selected') === 'true') return;
+        activateCategory(tab.dataset.category, { selectFirst: true });
+      });
+
+      tab.addEventListener('keydown', (event) => {
+        if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
+        event.preventDefault();
+        const current = categoryTabs.findIndex((item) => item.getAttribute('aria-selected') === 'true');
+        let next = current;
+        if (event.key === 'ArrowRight') next = (current + 1) % categoryTabs.length;
+        if (event.key === 'ArrowLeft') next = (current - 1 + categoryTabs.length) % categoryTabs.length;
+        if (event.key === 'Home') next = 0;
+        if (event.key === 'End') next = categoryTabs.length - 1;
+        activateCategory(categoryTabs[next].dataset.category, { focus: true, selectFirst: true });
+      });
+    });
+
+    /* ================= Profile Sidebar ================= */
+    const profileButton = document.getElementById('profile-menu-button');
+    const profileSidebar = document.getElementById('profile-sidebar');
+    const profileBackdrop = document.getElementById('profile-sidebar-backdrop');
+    const profileClose = document.getElementById('profile-sidebar-close');
+    const profileToast = document.getElementById('profile-toast');
+    let profileToastTimer = null;
+    let lastFocusedElement = null;
+
+    function showProfileToast(message) {
+      profileToast.textContent = message;
+      profileToast.classList.remove('opacity-0', 'translate-y-2');
+      profileToast.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(profileToastTimer);
+      profileToastTimer = setTimeout(() => {
+        profileToast.classList.remove('opacity-100', 'translate-y-0');
+        profileToast.classList.add('opacity-0', 'translate-y-2');
+      }, 2200);
+    }
+
+    function setSidebar(open) {
+      profileSidebar.classList.toggle('translate-x-full', !open);
+      profileSidebar.setAttribute('aria-hidden', String(!open));
+      profileSidebar.inert = !open;
+      profileButton.setAttribute('aria-expanded', String(open));
+      profileButton.setAttribute('aria-label', open ? 'Close profile menu' : 'Open profile menu');
+      profileBackdrop.classList.toggle('opacity-0', !open);
+      profileBackdrop.classList.toggle('pointer-events-none', !open);
+      document.body.classList.toggle('overflow-hidden', open);
+
+      if (open) {
+        lastFocusedElement =
+          document.activeElement && document.activeElement !== document.body
+            ? document.activeElement
+            : profileButton;
+        profileClose.focus();
+      } else if (lastFocusedElement) {
+        lastFocusedElement.focus();
+        lastFocusedElement = null;
+      }
+    }
+
+    profileButton.addEventListener('click', () => {
+      setSidebar(profileSidebar.getAttribute('aria-hidden') === 'true');
+    });
+    profileClose.addEventListener('click', () => setSidebar(false));
+    profileBackdrop.addEventListener('click', () => setSidebar(false));
+
+    profileSidebar.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => setSidebar(false));
+    });
+
+    profileSidebar.addEventListener('keydown', (event) => {
+      if (event.key !== 'Tab') return;
+      const focusable = Array.from(
+        profileSidebar.querySelectorAll('button:not([disabled]), a[href], [tabindex]:not([tabindex="-1"])')
+      ).filter((el) => el.offsetParent !== null);
+      if (!focusable.length) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    });
+
+    // Collapsible language / city submenus
+    profileSidebar.querySelectorAll('[data-submenu-target]').forEach((trigger) => {
+      trigger.addEventListener('click', () => {
+        const submenu = document.getElementById(trigger.dataset.submenuTarget);
+        const expanded = trigger.getAttribute('aria-expanded') === 'true';
+        trigger.setAttribute('aria-expanded', String(!expanded));
+        submenu.classList.toggle('hidden', expanded);
+        submenu.classList.toggle('flex', !expanded);
+        const chevron = trigger.querySelector('.profile-submenu-chevron');
+        if (chevron) chevron.classList.toggle('rotate-180', !expanded);
+      });
+    });
+
+    profileSidebar.querySelectorAll('[data-language-option]').forEach((option) => {
+      option.addEventListener('click', () => {
+        document.getElementById('profile-language-value').textContent = option.dataset.languageOption;
+        showProfileToast('Language changed to ' + option.dataset.languageOption);
+      });
+    });
+
+    profileSidebar.querySelectorAll('[data-city-option]').forEach((option) => {
+      option.addEventListener('click', () => {
+        document.getElementById('profile-city-value').textContent = option.dataset.cityOption;
+        showProfileToast('City switched to ' + option.dataset.cityOption);
+      });
+    });
+
+    profileSidebar.querySelectorAll('[data-profile-action]').forEach((item) => {
+      item.addEventListener('click', () => {
+        showProfileToast(item.dataset.profileAction + ' — coming soon');
+      });
+    });
+
+    // Escape closes the sidebar first, then the mobile nav
+    document.addEventListener('keydown', (event) => {
+      if (event.key !== 'Escape') return;
+      if (profileSidebar.getAttribute('aria-hidden') === 'false') {
+        setSidebar(false);
+      } else if (hasMobileNav && !mobileNav.classList.contains('hidden')) {
+        setMobileNav(false);
+      }
+    });
+
+    // Reflect city / profile saved from the account pages
+    try {
+      const savedCity = JSON.parse(localStorage.getItem('ebus-city') || 'null');
+      if (savedCity) {
+        const cityValue = document.getElementById('profile-city-value');
+        if (cityValue) cityValue.textContent = savedCity;
+      }
+
+      const savedProfile = JSON.parse(localStorage.getItem('ebus-profile') || 'null');
+      if (savedProfile) {
+        if (savedProfile.fullName) {
+          document.querySelectorAll('#header-profile-name, #profile-sidebar-title').forEach((el) => {
+            el.textContent = savedProfile.fullName;
+          });
+        }
+        if (savedProfile.studentId) {
+          const headerId = document.getElementById('header-profile-id');
+          if (headerId) headerId.textContent = 'UG Student · ' + savedProfile.studentId;
+          const sidebarId = document.getElementById('profile-sidebar-id');
+          if (sidebarId) sidebarId.textContent = 'UG Student · ' + savedProfile.studentId;
+          const footerId = document.getElementById('profile-footer-id');
+          if (footerId) footerId.textContent = 'E-Bus Pass v2.6 · ' + savedProfile.studentId;
+        }
+        if (savedProfile.avatar) {
+          document.querySelectorAll('[data-profile-avatar]').forEach((img) => {
+            img.src = savedProfile.avatar;
+          });
+        }
+      }
+    } catch (_) {}
+  </script>
+
+
+</body></html>

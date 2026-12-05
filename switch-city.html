@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Switch City — E-Bus Pass</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-blue': '#1447E6',
+        'brand-emerald': '#0B894C',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'light-primary': '#0032B6',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1447E6',
+        'light-on-primary-container': '#C9D0FF',
+        'light-secondary': '#006D3B',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#8DF9B0',
+        'light-on-secondary-container': '#00743F',
+        'light-tertiary': '#811F00',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#AA2C00',
+        'light-on-tertiary-container': '#FFC6B6',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FBF8FF',
+        'light-on-background': '#1A1B24',
+        'light-surface': '#FBF8FF',
+        'light-surface-dim': '#D9D9E6',
+        'light-surface-bright': '#FBF8FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F3F2FF',
+        'light-surface-container': '#EDEDFA',
+        'light-surface-container-high': '#E8E7F4',
+        'light-surface-container-highest': '#E2E1EE',
+        'light-on-surface': '#1A1B24',
+        'light-surface-variant': '#E0E1F5',
+        'light-on-surface-variant': '#434655',
+        'light-outline': '#747687',
+        'light-outline-variant': '#C4C5D8',
+        'light-inverse-surface': '#2E3039',
+        'light-inverse-on-surface': '#F0EFFD',
+        'light-inverse-primary': '#B9C3FF',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Wix Madefor Display"', 'sans-serif'],
+        'headline': ['"Wix Madefor Display"', 'sans-serif'],
+        'title': ['"Radio Canada Big"', 'sans-serif'],
+        'body': ['"Radio Canada Big"', 'sans-serif'],
+        'label': ['"Radio Canada Big"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@600;700&amp;family=Radio+Canada+Big:wght@400;600;700&amp;family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased min-h-screen flex flex-col">
+
+  <header class="bg-light-surface-container-lowest border-b border-light-outline-variant sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-gutter-md sm:px-gutter-lg lg:px-page-margin h-16 flex items-center justify-between gap-gutter-sm">
+      <a href="portal.html" class="flex items-center gap-gutter-sm min-w-0 rounded-DEFAULT focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+        <span class="w-10 h-10 rounded-md bg-brand-blue text-light-on-primary flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">directions_bus</span>
+        </span>
+        <span class="flex flex-col min-w-0">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-secondary uppercase tracking-wider">Smart Transit</span>
+          <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface truncate">E-Bus Pass</span>
+        </span>
+      </a>
+      <div class="flex items-center gap-gutter-xs sm:gap-gutter-sm">
+        <a href="portal.html" class="inline-flex items-center gap-gutter-xs px-3 sm:px-gutter-md py-2 rounded-DEFAULT text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-md sm:text-label-lg transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+          <span class="hidden sm:inline">Dashboard</span>
+        </a>
+        <a href="login.html" aria-label="Sign out" title="Sign out" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">logout</span>
+        </a>
+        <img id="header-avatar" src="https://lh3.googleusercontent.com/aida/ALJJyrAfoKzDEDQNZraJR8nqPJXzpxmerw26-YR7EPN9s5GM9E6QflWziAZ7GY-tfa2_kQOyeRcKKD_nDVQ6o8cWMiNZANpJbAFj1k_3ruyuWVGUXplnyOaDk_myF2xTJ158AHOnN9Q8CQNfk-HYA22oVMg2hJW0smjfO5SGOPWEuUGJdOzpBJIHDnT8FEOTHVs5Vt-p4cKQU6vnR2eEoUEd4rvPB2etL6k0KrjJba5dLbKhYyt6trAhGTJA" alt="Profile photo" class="w-9 h-9 rounded-full object-cover border border-light-outline-variant shrink-0">
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 w-full max-w-7xl mx-auto px-gutter-md sm:px-gutter-lg lg:px-page-margin py-gutter-lg sm:py-gutter-xl">
+    <div class="grid grid-cols-1 lg:grid-cols-[240px_minmax(0,1fr)] gap-gutter-lg lg:gap-gutter-xl items-start">
+
+      <nav aria-label="Account pages" class="lg:sticky lg:top-24 bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-gutter-sm flex flex-row lg:flex-col gap-gutter-xs overflow-x-auto">
+        <p data-design-text-token="label-md" class="hidden lg:block px-3 pt-1 pb-1 font-label text-label-md text-light-on-surface-variant uppercase tracking-wider">My Account</p>
+        <a href="my-passes.html" class="inline-flex items-center gap-gutter-sm px-3 py-2.5 rounded-lg text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg whitespace-nowrap transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">confirmation_number</span>
+          <span>My Passes</span>
+        </a>
+        <button type="button" data-toast="Saved Places — coming soon" class="inline-flex items-center gap-gutter-sm px-3 py-2.5 rounded-lg text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg whitespace-nowrap transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">bookmark</span>
+          <span>Saved Places</span>
+        </button>
+        <a href="switch-city.html" aria-current="page" class="inline-flex items-center gap-gutter-sm px-3 py-2.5 rounded-lg bg-light-surface-container-low text-light-primary font-label text-label-lg whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">location_city</span>
+          <span>Switch City</span>
+        </a>
+        <a href="account-settings.html" class="inline-flex items-center gap-gutter-sm px-3 py-2.5 rounded-lg text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg whitespace-nowrap transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">manage_accounts</span>
+          <span>Account Settings</span>
+        </a>
+        <div class="hidden lg:block border-t border-light-outline-variant my-gutter-xs"></div>
+        <a href="portal.html" class="inline-flex items-center gap-gutter-sm px-3 py-2.5 rounded-lg text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg whitespace-nowrap transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">space_dashboard</span>
+          <span>Back to Dashboard</span>
+        </a>
+      </nav>
+
+      <section aria-labelledby="page-title" class="flex flex-col gap-gutter-lg min-w-0">
+        <div class="flex flex-col gap-gutter-xs">
+          <h1 id="page-title" data-design-text-token="headline-lg" class="font-headline text-headline-md sm:text-headline-lg text-light-on-surface">Switch City</h1>
+          <p data-design-text-token="body-lg" class="font-body text-body-md sm:text-body-lg text-light-on-surface-variant">Choose the city you are travelling in. Your pass catalogue, routes and fares will update for that city.</p>
+        </div>
+
+        <!-- Current city -->
+        <div class="p-gutter-md sm:p-gutter-lg rounded-xl bg-brand-blue text-light-on-primary shadow-sm flex flex-col sm:flex-row sm:items-center sm:justify-between gap-gutter-md">
+          <div class="flex items-center gap-gutter-md min-w-0">
+            <span class="w-12 h-12 rounded-lg bg-light-on-primary/15 flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">location_on</span>
+            </span>
+            <div class="flex flex-col min-w-0">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-primary-container uppercase tracking-wider">Current City</span>
+              <span id="current-city" class="font-headline text-headline-sm sm:text-headline-md truncate">Mumbai</span>
+              <span id="current-city-meta" class="font-body text-body-md text-light-primary-container">Maharashtra · 42 routes</span>
+            </div>
+          </div>
+          <span class="inline-flex items-center gap-gutter-xs self-start sm:self-auto px-3 py-1 rounded-full bg-light-on-primary/15 font-label text-label-md">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">verified</span>
+            Service active
+          </span>
+        </div>
+
+        <!-- Search -->
+        <div class="flex flex-col gap-gutter-sm">
+          <label for="city-search" class="font-label text-label-lg text-light-on-surface">Find your city</label>
+          <div class="relative">
+            <span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-title-md text-light-on-surface-variant pointer-events-none" aria-hidden="true">search</span>
+            <input id="city-search" type="search" inputmode="search" autocomplete="off" placeholder="Search by city or state (e.g. Pune, Kerala)…" class="w-full pl-11 pr-4 py-3 rounded-md border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface placeholder:text-light-on-surface-variant font-body text-body-md focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
+          </div>
+          <p id="result-count" class="font-label text-label-md text-light-on-surface-variant" aria-live="polite">26 cities available</p>
+        </div>
+
+        <div id="city-grid" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-gutter-sm sm:gap-gutter-md"></div>
+        <p id="city-empty" class="hidden p-gutter-xl text-center font-body text-body-md text-light-on-surface-variant bg-light-surface-container-lowest border border-dashed border-light-outline-variant rounded-xl">No cities found. Try a different search.</p>
+
+        <div class="p-gutter-sm sm:p-gutter-md rounded-md bg-light-surface-container-low text-light-on-surface-variant flex items-start gap-gutter-sm">
+          <span class="material-symbols-outlined text-title-md mt-0.5 shrink-0" aria-hidden="true">info</span>
+          <p data-design-text-token="body-md" class="font-body text-body-md">City availability is expanding. More Indian cities will be added as municipal transport partners go live.</p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="border-t border-light-outline-variant bg-light-surface-container-lowest">
+    <div class="max-w-7xl mx-auto px-gutter-md sm:px-gutter-lg lg:px-page-margin py-gutter-md flex flex-col sm:flex-row sm:items-center sm:justify-between gap-gutter-sm">
+      <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">E-Bus Pass v2.6 · Smart Transit</p>
+      <div class="flex items-center gap-gutter-md">
+        <a href="my-passes.html" class="font-label text-label-md text-light-on-surface-variant hover:text-light-on-surface">My Passes</a>
+        <a href="account-settings.html" class="font-label text-label-md text-light-on-surface-variant hover:text-light-on-surface">Account Settings</a>
+      </div>
+    </div>
+  </footer>
+
+  <div id="toast" role="status" aria-live="polite" class="fixed bottom-6 left-1/2 z-50 -translate-x-1/2 translate-y-2 px-gutter-lg py-2.5 rounded-full bg-light-inverse-surface text-light-inverse-on-surface font-label text-label-lg shadow-lg opacity-0 pointer-events-none transition-all duration-300"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const getStore = (key, fallback) => {
+        try {
+          const raw = localStorage.getItem(key);
+          return raw ? JSON.parse(raw) : fallback;
+        } catch (_) { return fallback; }
+      };
+      const setStore = (key, value) => {
+        try { localStorage.setItem(key, JSON.stringify(value)); } catch (_) {}
+      };
+
+      const cityData = [
+        { name: 'Mumbai', state: 'Maharashtra', routes: 42, operators: 'BEST · NMMT · Metro', popular: true },
+        { name: 'Delhi', state: 'Delhi NCR', routes: 58, operators: 'DTC · DIMTS · Metro', popular: true },
+        { name: 'Bengaluru', state: 'Karnataka', routes: 47, operators: 'BMTC · Namma Metro', popular: true },
+        { name: 'Hyderabad', state: 'Telangana', routes: 36, operators: 'TSRTC · Metro Rail', popular: true },
+        { name: 'Chennai', state: 'Tamil Nadu', routes: 34, operators: 'MTC · Chennai Metro' },
+        { name: 'Kolkata', state: 'West Bengal', routes: 31, operators: 'WBTC · Metro Railway' },
+        { name: 'Pune', state: 'Maharashtra', routes: 28, operators: 'PMPML · Pune Metro' },
+        { name: 'Ahmedabad', state: 'Gujarat', routes: 26, operators: 'AMTS · BRTS · Metro' },
+        { name: 'Jaipur', state: 'Rajasthan', routes: 22, operators: 'JCTSL · Jaipur Metro' },
+        { name: 'Lucknow', state: 'Uttar Pradesh', routes: 21, operators: 'UPSRTC · Lucknow Metro' },
+        { name: 'Surat', state: 'Gujarat', routes: 19, operators: 'SMC City Bus' },
+        { name: 'Kochi', state: 'Kerala', routes: 18, operators: 'KSRTC · Kochi Metro' },
+        { name: 'Indore', state: 'Madhya Pradesh', routes: 17, operators: 'iBus · AICTSL' },
+        { name: 'Bhopal', state: 'Madhya Pradesh', routes: 16, operators: 'BCLL City Bus' },
+        { name: 'Chandigarh', state: 'Chandigarh UT', routes: 15, operators: 'CTU · Metro Feeder' },
+        { name: 'Nagpur', state: 'Maharashtra', routes: 15, operators: 'NMC City Bus · Metro' },
+        { name: 'Patna', state: 'Bihar', routes: 14, operators: 'BSPTCL City Bus' },
+        { name: 'Visakhapatnam', state: 'Andhra Pradesh', routes: 14, operators: 'APSRTC City Bus' },
+        { name: 'Coimbatore', state: 'Tamil Nadu', routes: 13, operators: 'TNSTC City Bus' },
+        { name: 'Guwahati', state: 'Assam', routes: 12, operators: 'ASTC City Bus' },
+        { name: 'Bhubaneswar', state: 'Odisha', routes: 12, operators: 'BMTA · Mo Bus' },
+        { name: 'Thiruvananthapuram', state: 'Kerala', routes: 11, operators: 'KSRTC City Bus' },
+        { name: 'Vadodara', state: 'Gujarat', routes: 11, operators: 'VMC City Bus' },
+        { name: 'Nashik', state: 'Maharashtra', routes: 10, operators: 'NMC City Bus' },
+        { name: 'Madurai', state: 'Tamil Nadu', routes: 10, operators: 'TNSTC City Bus' },
+        { name: 'Raipur', state: 'Chhattisgarh', routes: 9, operators: 'Raipur City Bus' }
+      ];
+
+      const profile = getStore('ebus-profile', {});
+      if (profile && profile.avatar) {
+        const avatar = document.getElementById('header-avatar');
+        if (avatar) avatar.src = profile.avatar;
+      }
+
+      let currentCity = getStore('ebus-city', 'Mumbai');
+      if (!cityData.some((c) => c.name === currentCity)) currentCity = 'Mumbai';
+
+      const toast = document.getElementById('toast');
+      let toastTimer = null;
+      function showToast(message) {
+        toast.textContent = message;
+        toast.classList.remove('opacity-0', 'translate-y-2');
+        toast.classList.add('opacity-100', 'translate-y-0');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toast.classList.remove('opacity-100', 'translate-y-0');
+          toast.classList.add('opacity-0', 'translate-y-2');
+        }, 2400);
+      }
+
+      document.querySelectorAll('[data-toast]').forEach((el) => {
+        el.addEventListener('click', () => showToast(el.dataset.toast));
+      });
+
+      const grid = document.getElementById('city-grid');
+      const empty = document.getElementById('city-empty');
+      const search = document.getElementById('city-search');
+      const resultCount = document.getElementById('result-count');
+
+      function findCity(name) {
+        return cityData.find((c) => c.name === name);
+      }
+
+      function updateCurrent() {
+        const city = findCity(currentCity) || cityData[0];
+        document.getElementById('current-city').textContent = city.name;
+        document.getElementById('current-city-meta').textContent = city.state + ' · ' + city.routes + ' routes';
+      }
+
+      function render() {
+        const query = search.value.trim().toLowerCase();
+        const visible = cityData.filter((city) =>
+          !query || city.name.toLowerCase().includes(query) || city.state.toLowerCase().includes(query)
+        );
+
+        resultCount.textContent = visible.length + (visible.length === 1 ? ' city available' : ' cities available');
+        empty.classList.toggle('hidden', visible.length > 0);
+
+        grid.innerHTML = visible.map((city) => {
+          const isCurrent = city.name === currentCity;
+          return '<article class="relative flex flex-col gap-gutter-sm p-gutter-md sm:p-gutter-lg rounded-xl border '
+            + (isCurrent ? 'border-brand-blue bg-light-surface-container-low ring-1 ring-brand-blue' : 'border-light-outline-variant bg-light-surface-container-lowest')
+            + ' shadow-sm">'
+            + '<div class="flex items-start justify-between gap-gutter-sm">'
+            +   '<div class="flex flex-col min-w-0">'
+            +     '<div class="flex flex-wrap items-center gap-gutter-sm">'
+            +       '<h2 class="font-title text-title-md text-light-on-surface">' + city.name + '</h2>'
+            +       (city.popular ? '<span class="px-2 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">Popular</span>' : '')
+            +       (isCurrent ? '<span class="px-2 py-0.5 rounded-full bg-brand-blue text-light-on-primary font-label text-label-sm">Current</span>' : '')
+            +     '</div>'
+            +     '<span class="font-body text-body-md text-light-on-surface-variant">' + city.state + '</span>'
+            +   '</div>'
+            +   '<span class="material-symbols-outlined text-title-md text-light-on-surface-variant shrink-0" aria-hidden="true">location_city</span>'
+            + '</div>'
+            + '<div class="flex flex-col gap-1 pt-gutter-sm border-t border-light-outline-variant">'
+            +   '<span class="font-label text-label-md text-light-on-surface-variant uppercase tracking-wider">' + city.routes + ' routes</span>'
+            +   '<span class="font-body text-body-md text-light-on-surface-variant">' + city.operators + '</span>'
+            + '</div>'
+            + '<button type="button" data-city="' + city.name + '" '
+            +   (isCurrent ? 'disabled' : '')
+            +   ' class="mt-auto inline-flex items-center justify-center gap-gutter-xs w-full px-3 py-2.5 rounded-md font-label text-label-lg transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary '
+            +   (isCurrent
+                  ? 'bg-light-surface-container text-light-on-surface-variant cursor-default'
+                  : 'bg-brand-blue text-light-on-primary hover:bg-light-primary')
+            +   '">'
+            +   '<span class="material-symbols-outlined text-title-md" aria-hidden="true">' + (isCurrent ? 'check_circle' : 'swap_horiz') + '</span>'
+            +   (isCurrent ? 'Currently selected' : 'Switch to ' + city.name)
+            + '</button>'
+            + '</article>';
+        }).join('');
+
+        grid.querySelectorAll('[data-city]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const name = btn.dataset.city;
+            if (name === currentCity) return;
+            currentCity = name;
+            setStore('ebus-city', name);
+            const city = findCity(name);
+            updateCurrent();
+            render();
+            showToast('City switched to ' + name + ' · ' + (city ? city.routes : '') + ' routes available');
+          });
+        });
+      }
+
+      search.addEventListener('input', render);
+      updateCurrent();
+      render();
+    })();
+  </script>
+</body>
+</html>
