@@ -115,6 +115,7 @@ globalThis.tailwind.config = {
   </style>
 </head>
 <body class="bg-light-surface text-light-on-surface font-body antialiased min-h-screen flex flex-col">
+  <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2 focus:rounded-md focus:bg-light-surface-container-lowest focus:text-light-primary focus:shadow-lg">Skip to main content</a>
 
   <header class="bg-light-surface-container-lowest border-b border-light-outline-variant sticky top-0 z-30">
     <div class="max-w-7xl mx-auto px-gutter-md sm:px-gutter-lg lg:px-page-margin h-16 flex items-center justify-between gap-gutter-sm">
@@ -135,12 +136,12 @@ globalThis.tailwind.config = {
         <a href="login.html" aria-label="Sign out" title="Sign out" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change">
           <span class="material-symbols-outlined text-title-md" aria-hidden="true">logout</span>
         </a>
-        <img id="header-avatar" src="https://lh3.googleusercontent.com/aida/ALJJyrAfoKzDEDQNZraJR8nqPJXzpxmerw26-YR7EPN9s5GM9E6QflWziAZ7GY-tfa2_kQOyeRcKKD_nDVQ6o8cWMiNZANpJbAFj1k_3ruyuWVGUXplnyOaDk_myF2xTJ158AHOnN9Q8CQNfk-HYA22oVMg2hJW0smjfO5SGOPWEuUGJdOzpBJIHDnT8FEOTHVs5Vt-p4cKQU6vnR2eEoUEd4rvPB2etL6k0KrjJba5dLbKhYyt6trAhGTJA" alt="Profile photo" class="w-9 h-9 rounded-full object-cover border border-light-outline-variant shrink-0">
+        <img id="header-avatar" src="https://images.unsplash.com/photo-1633332755192-727a05c4013d?auto=format&fit=crop&w=96&h=96&q=70" alt="Profile photo" class="w-9 h-9 rounded-full object-cover border border-light-outline-variant shrink-0" onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2096%2096'%3E%3Crect%20width%3D'96'%20height%3D'96'%20fill%3D'%23EDEDFA'%2F%3E%3Ccircle%20cx%3D'48'%20cy%3D'38'%20r%3D'18'%20fill%3D'%23C4C5D8'%2F%3E%3Cellipse%20cx%3D'48'%20cy%3D'96'%20rx%3D'34'%20ry%3D'28'%20fill%3D'%23C4C5D8'%2F%3E%3C%2Fsvg%3E'">
       </div>
     </div>
   </header>
 
-  <main class="flex-1 w-full max-w-7xl mx-auto px-gutter-md sm:px-gutter-lg lg:px-page-margin py-gutter-lg sm:py-gutter-xl">
+  <main id="main-content" class="flex-1 w-full max-w-7xl mx-auto px-gutter-md sm:px-gutter-lg lg:px-page-margin py-gutter-lg sm:py-gutter-xl">
     <div class="grid grid-cols-1 lg:grid-cols-[240px_minmax(0,1fr)] gap-gutter-lg lg:gap-gutter-xl items-start">
 
       <nav aria-label="Account pages" class="lg:sticky lg:top-24 bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-gutter-sm flex flex-row lg:flex-col gap-gutter-xs overflow-x-auto">

@@ -153,6 +153,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
 </head>
 <body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2 focus:rounded-md focus:bg-light-surface-container-lowest focus:text-light-primary focus:shadow-lg">Skip to sign in</a>
 
   <div class="min-h-[1024px] grid grid-cols-1 lg:grid-cols-12" data-stitch-vh="min-h-[1024px]===min-h-screen">
 
@@ -180,7 +181,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
         <div class="rounded-lg overflow-hidden border border-light-on-primary/20 bg-light-primary shadow-sm">
           <div class="relative">
-            <img src="https://lh3.googleusercontent.com/aida/ALJJyrA9ghVFNAldlTzbTvf2pVKYutwSefYIYjrl2axXoRU7lLFngSzwqvJAq_fB3Ouv2OGm-xjJi15zPX8A4Cz_CxJifWPQgbutyrlrCCHv71-5bBYOyLzpYgX93VRcQ_Uz1-ogL2O9VfzQXtmTTIU4j9Zqw9KeRHTASyWohgqWzQM2wn20NorA_QziNKhjGloBO5zH0N4xMZSfsvIkpC4HYB0p3RUnBJmcEkosjw-D8kvXAyMpTWZ7aXt0KE59Mw" alt="Zero-emission electric city buses at the university transit hub" class="w-full h-48 object-cover">
+            <img src="https://images.unsplash.com/photo-1570125909232-eb263c188f7e?auto=format&fit=crop&w=1200&q=75" alt="Zero-emission electric city buses at the university transit hub" class="w-full h-48 object-cover" loading="lazy" onerror="this.onerror=null;this.style.display='none';this.parentElement.classList.add('bg-light-primary')">
             <div class="px-gutter-md py-gutter-sm bg-light-primary flex items-center justify-between gap-gutter-sm">
               <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-primary">100% Electric Campus Fleet</span>
               <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-primary-container tabular-nums">35 New Shuttles</span>
@@ -211,7 +212,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     </aside>
 
     <!-- Right Authentication Workspace -->
-    <main class="lg:col-span-7 bg-light-surface flex flex-col items-center justify-center p-gutter-lg lg:p-gutter-xl">
+    <main id="main-content" class="lg:col-span-7 bg-light-surface flex flex-col items-center justify-center p-gutter-lg lg:p-gutter-xl">
       <div class="w-full max-w-lg flex flex-col gap-gutter-lg">
 
         <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-gutter-xl shadow-sm flex flex-col gap-gutter-lg">
@@ -235,43 +236,68 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
             <!-- Student Login Form Panel -->
             <div role="tabpanel" id="panel-student-role" aria-labelledby="tab-student-role" tabindex="0" class="flex flex-col gap-gutter-md">
-              <form class="flex flex-col gap-gutter-md" onsubmit="event.preventDefault();location.href='portal.html';">
-                <!-- COMPONENT: input-field-icon -->
+              <p id="student-role-desc" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">For students and commuters to access passes, renewals, and QR boarding.</p>
+              <form id="student-login-form" class="flex flex-col gap-gutter-md" novalidate>
                 <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-xs">
                   <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface uppercase tracking-wide">Username / Student ID</span>
                   <div class="relative flex items-center">
                     <span aria-hidden="true" class="material-symbols-outlined absolute left-3 text-light-on-surface-variant text-title-md pointer-events-none">badge</span>
-                    <input type="text" placeholder="e.g. STU2024891" autocomplete="username" class="w-full pl-10 pr-gutter-md py-2.5 rounded-DEFAULT bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-body text-body-md placeholder:text-light-on-surface-variant focus:bg-light-surface-container-lowest focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none transition-colors duration-state-change">
+                    <input id="student-id" name="student-id" type="text" placeholder="e.g. STU2024891" autocomplete="username" autocapitalize="characters" spellcheck="false" required aria-describedby="student-id-error" class="w-full pl-10 pr-gutter-md py-2.5 rounded-DEFAULT bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-body text-body-md placeholder:text-light-on-surface-variant focus:bg-light-surface-container-lowest focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none transition-colors duration-state-change">
                   </div>
+                  <p id="student-id-error" class="hidden font-body text-body-md text-light-error" role="status" aria-live="polite"></p>
                 </label>
 
                 <label data-component-id="input-field-password" data-component-type="input-field" data-component-variant="password" class="flex flex-col gap-gutter-xs">
                   <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface uppercase tracking-wide">Password</span>
                   <div class="relative flex items-center">
                     <span aria-hidden="true" class="material-symbols-outlined absolute left-3 text-light-on-surface-variant text-title-md pointer-events-none">lock</span>
-                    <input id="student-password" type="password" value="••••••••••••" autocomplete="current-password" class="w-full pl-10 pr-10 py-2.5 rounded-DEFAULT bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-body text-body-md placeholder:text-light-on-surface-variant focus:bg-light-surface-container-lowest focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none transition-colors duration-state-change">
-                    <button type="button" aria-label="Toggle password visibility" onclick="togglePassword(&#39;student-password&#39;, this)" class="absolute right-3 text-light-on-surface-variant hover:text-light-on-surface focus-visible:outline-none">
+                    <input id="student-password" name="student-password" type="password" placeholder="Enter your password" autocomplete="current-password" required aria-describedby="student-password-error student-caps-hint" class="w-full pl-10 pr-12 py-2.5 rounded-DEFAULT bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-body text-body-md placeholder:text-light-on-surface-variant focus:bg-light-surface-container-lowest focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none transition-colors duration-state-change">
+                    <button type="button" id="toggle-student-password" aria-label="Show password" aria-pressed="false" aria-controls="student-password" class="absolute right-2 inline-flex items-center justify-center w-9 h-9 rounded-sm text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
                       <span class="material-symbols-outlined text-title-md" aria-hidden="true">visibility</span>
                     </button>
                   </div>
+                  <p id="student-caps-hint" class="hidden font-body text-body-md text-warning" aria-live="polite">Caps Lock is on.</p>
+                  <p id="student-password-error" class="hidden font-body text-body-md text-light-error" role="status" aria-live="polite"></p>
                 </label>
 
                 <div class="flex items-center justify-between gap-gutter-sm">
                   <label class="inline-flex items-center gap-gutter-sm cursor-pointer">
-                    <input type="checkbox" class="rounded-sm border-light-outline-variant text-brand-blue focus:ring-light-primary">
-                    <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Remember me</span>
+                    <input id="remember-student-id" type="checkbox" class="rounded-sm border-light-outline-variant text-brand-blue focus:ring-light-primary">
+                    <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Remember Student ID</span>
                   </label>
-                  <a href="#forgot-password" class="font-label text-label-lg text-brand-blue hover:text-light-primary transition-colors duration-state-change">
-                    <span data-design-text-token="label-lg">Forgot Password?</span>
-                  </a>
+                  <button type="button" id="forgot-password-btn" class="font-label text-label-lg text-brand-blue hover:text-light-primary transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded-sm">
+                    <span data-design-text-token="label-lg">Forgot password?</span>
+                  </button>
                 </div>
 
-                <!-- COMPONENT: button-primary -->
-                <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-md bg-brand-blue text-light-on-primary shadow-sm hover:bg-light-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 active:scale-[0.99] transition-colors duration-state-change ease-state-change">
-                  <span data-design-text-token="label-lg" class="font-label text-label-lg">Sign In / Access Pass</span>
-                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
-                </button>
+                <div id="student-feedback" class="hidden rounded-md border px-gutter-md py-gutter-sm font-body text-body-md" role="status" aria-live="polite"></div>
+
+                <div class="flex flex-col sm:flex-row gap-gutter-sm">
+                  <button id="fill-demo-creds" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-3 rounded-md bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-label text-label-lg hover:bg-light-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">auto_fix_high</span>
+                    <span>Fill demo credentials</span>
+                  </button>
+                  <button id="student-submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="flex-1 inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-md bg-brand-blue text-light-on-primary shadow-sm hover:bg-light-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 active:scale-[0.99] transition-colors duration-state-change ease-state-change disabled:opacity-70 disabled:cursor-not-allowed">
+                    <span id="student-submit-label" data-design-text-token="label-lg" class="font-label text-label-lg">Sign In / Access Pass</span>
+                    <span id="student-submit-icon" class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+                  </button>
+                </div>
               </form>
+
+              <div id="recovery-panel" class="hidden rounded-lg border border-light-outline-variant bg-light-surface-container-low p-gutter-md flex flex-col gap-gutter-sm" aria-label="Password recovery help">
+                <div class="flex items-start gap-gutter-sm">
+                  <span class="material-symbols-outlined text-light-primary text-title-md mt-0.5" aria-hidden="true">help</span>
+                  <div class="flex flex-col gap-gutter-xs">
+                    <p class="font-title text-title-md text-light-on-surface">Password recovery</p>
+                    <p class="font-body text-body-md text-light-on-surface-variant">For account security, password resets are verified by your campus or transit office.</p>
+                    <ul class="list-disc pl-5 font-body text-body-md text-light-on-surface-variant">
+                      <li>Use Campus SSO if your college provided one.</li>
+                      <li>Call helpdesk: <a class="text-brand-blue underline" href="tel:1800425287">1800-425-BUS</a> (8am – 6pm).</li>
+                      <li>Email support: <a class="text-brand-blue underline" href="mailto:support@ebuspass.gov.in">support@ebuspass.gov.in</a>.</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
 
               <div class="flex items-center gap-gutter-md py-gutter-xs">
                 <div class="h-px flex-1 bg-light-outline-variant"></div>
@@ -280,81 +306,122 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               </div>
 
               <div class="grid grid-cols-2 gap-gutter-md">
-                <!-- COMPONENT: button-tertiary -->
-                <button data-component-id="button-tertiary" data-component-type="button" data-component-variant="tertiary" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2.5 rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change ease-state-change">
+                <button id="campus-sso-btn" data-component-id="button-tertiary" data-component-type="button" data-component-variant="tertiary" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2.5 rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change ease-state-change">
                   <span class="material-symbols-outlined text-brand-blue text-title-md" aria-hidden="true">school</span>
                   <span data-design-text-token="label-lg" class="font-label text-label-lg">Campus SSO</span>
                 </button>
 
-                <button data-component-id="button-tertiary-otp" data-component-type="button" data-component-variant="tertiary" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2.5 rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change ease-state-change">
+                <button id="mobile-otp-btn" data-component-id="button-tertiary-otp" data-component-type="button" data-component-variant="tertiary" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2.5 rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change ease-state-change">
                   <span class="material-symbols-outlined text-light-secondary text-title-md" aria-hidden="true">smartphone</span>
                   <span data-design-text-token="label-lg" class="font-label text-label-lg">Mobile OTP</span>
                 </button>
               </div>
+              <p id="alt-signin-feedback" class="hidden rounded-md border px-gutter-md py-gutter-sm font-body text-body-md" role="status" aria-live="polite"></p>
             </div>
 
             <!-- Admin Login Form Panel -->
             <div role="tabpanel" id="panel-admin-role" aria-labelledby="tab-admin-role" tabindex="0" hidden class="flex flex-col gap-gutter-md">
+              <p id="admin-role-desc" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">For transit officers and nodal admins to manage verifications and routes.</p>
               <div class="p-gutter-md rounded-md bg-light-surface-container-low border border-light-outline-variant flex items-start gap-gutter-sm">
                 <span class="material-symbols-outlined text-light-primary text-title-md mt-0.5 shrink-0" aria-hidden="true">shield_person</span>
                 <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">
-                  Transit Authority &amp; College Nodal Officer sign-in for pass approvals, Aadhaar audits, and route management.
+                  Use your official employee credentials. Admin access is monitored for security.
                 </p>
               </div>
 
-              <form class="flex flex-col gap-gutter-md" onsubmit="event.preventDefault();location.href='portal.html';">
+              <form id="admin-login-form" class="flex flex-col gap-gutter-md" novalidate>
                 <label class="flex flex-col gap-gutter-xs">
                   <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface uppercase tracking-wide">Admin Employee ID / Official Email</span>
                   <div class="relative flex items-center">
                     <span aria-hidden="true" class="material-symbols-outlined absolute left-3 text-light-on-surface-variant text-title-md pointer-events-none">admin_panel_settings</span>
-                    <input type="text" placeholder="e.g. ADM-MTC-1042" autocomplete="username" class="w-full pl-10 pr-gutter-md py-2.5 rounded-DEFAULT bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-body text-body-md placeholder:text-light-on-surface-variant focus:bg-light-surface-container-lowest focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none transition-colors duration-state-change">
+                    <input id="admin-id" type="text" placeholder="e.g. ADM-MTC-1042" autocomplete="username" required aria-describedby="admin-id-error" class="w-full pl-10 pr-gutter-md py-2.5 rounded-DEFAULT bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-body text-body-md placeholder:text-light-on-surface-variant focus:bg-light-surface-container-lowest focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none transition-colors duration-state-change">
                   </div>
+                  <p id="admin-id-error" class="hidden font-body text-body-md text-light-error" role="status" aria-live="polite"></p>
                 </label>
 
                 <label class="flex flex-col gap-gutter-xs">
                   <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface uppercase tracking-wide">Depot / Institution Code</span>
                   <div class="relative flex items-center">
                     <span aria-hidden="true" class="material-symbols-outlined absolute left-3 text-light-on-surface-variant text-title-md pointer-events-none">apartment</span>
-                    <input type="text" placeholder="e.g. CENTRAL-DEPOT-01" class="w-full pl-10 pr-gutter-md py-2.5 rounded-DEFAULT bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-mono text-mono-md placeholder:text-light-on-surface-variant focus:bg-light-surface-container-lowest focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none transition-colors duration-state-change">
+                    <input id="admin-depot" type="text" placeholder="e.g. CENTRAL-DEPOT-01" required aria-describedby="admin-depot-error" class="w-full pl-10 pr-gutter-md py-2.5 rounded-DEFAULT bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-mono text-mono-md placeholder:text-light-on-surface-variant focus:bg-light-surface-container-lowest focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none transition-colors duration-state-change">
                   </div>
+                  <p id="admin-depot-error" class="hidden font-body text-body-md text-light-error" role="status" aria-live="polite"></p>
                 </label>
 
                 <label class="flex flex-col gap-gutter-xs">
                   <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface uppercase tracking-wide">Admin Password</span>
                   <div class="relative flex items-center">
                     <span aria-hidden="true" class="material-symbols-outlined absolute left-3 text-light-on-surface-variant text-title-md pointer-events-none">lock</span>
-                    <input id="admin-password" type="password" value="••••••••••••" autocomplete="current-password" class="w-full pl-10 pr-10 py-2.5 rounded-DEFAULT bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-body text-body-md placeholder:text-light-on-surface-variant focus:bg-light-surface-container-lowest focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none transition-colors duration-state-change">
-                    <button type="button" aria-label="Toggle admin password visibility" onclick="togglePassword(&#39;admin-password&#39;, this)" class="absolute right-3 text-light-on-surface-variant hover:text-light-on-surface focus-visible:outline-none">
+                    <input id="admin-password" type="password" placeholder="Enter admin password" autocomplete="current-password" required aria-describedby="admin-password-error admin-caps-hint" class="w-full pl-10 pr-12 py-2.5 rounded-DEFAULT bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-body text-body-md placeholder:text-light-on-surface-variant focus:bg-light-surface-container-lowest focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none transition-colors duration-state-change">
+                    <button type="button" id="toggle-admin-password" aria-label="Show password" aria-pressed="false" aria-controls="admin-password" class="absolute right-2 inline-flex items-center justify-center w-9 h-9 rounded-sm text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
                       <span class="material-symbols-outlined text-title-md" aria-hidden="true">visibility</span>
                     </button>
                   </div>
+                  <p id="admin-caps-hint" class="hidden font-body text-body-md text-warning" aria-live="polite">Caps Lock is on.</p>
+                  <p id="admin-password-error" class="hidden font-body text-body-md text-light-error" role="status" aria-live="polite"></p>
                 </label>
 
                 <div class="flex items-center justify-between gap-gutter-sm">
                   <label class="inline-flex items-center gap-gutter-sm cursor-pointer">
-                    <input type="checkbox" class="rounded-sm border-light-outline-variant text-brand-blue focus:ring-light-primary">
-                    <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Trust this workstation</span>
+                    <input id="remember-admin-id" type="checkbox" class="rounded-sm border-light-outline-variant text-brand-blue focus:ring-light-primary">
+                    <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Remember admin ID</span>
                   </label>
-                  <a href="#reset-admin-pin" class="font-label text-label-lg text-brand-blue hover:text-light-primary transition-colors duration-state-change">
-                    <span data-design-text-token="label-lg">Reset Admin PIN?</span>
-                  </a>
+                  <button type="button" id="reset-admin-pin-btn" class="font-label text-label-lg text-brand-blue hover:text-light-primary transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded-sm">
+                    <span data-design-text-token="label-lg">Reset admin PIN?</span>
+                  </button>
                 </div>
 
-                <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="submit" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-md bg-light-secondary text-light-on-secondary shadow-sm hover:bg-brand-emerald focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-secondary focus-visible:ring-offset-2 active:scale-[0.99] transition-colors duration-state-change ease-state-change">
+                <div id="admin-feedback" class="hidden rounded-md border px-gutter-md py-gutter-sm font-body text-body-md" role="status" aria-live="polite"></div>
+
+                <button id="admin-submit" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="submit" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-md bg-light-secondary text-light-on-secondary shadow-sm hover:bg-brand-emerald focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-secondary focus-visible:ring-offset-2 active:scale-[0.99] transition-colors duration-state-change ease-state-change disabled:opacity-70 disabled:cursor-not-allowed">
                   <span class="material-symbols-outlined text-title-md" aria-hidden="true">verified_user</span>
-                  <span data-design-text-token="label-lg" class="font-label text-label-lg">Sign In to Admin Console</span>
+                  <span id="admin-submit-label" data-design-text-token="label-lg" class="font-label text-label-lg">Sign In to Admin Console</span>
                 </button>
               </form>
+
+              <div id="admin-recovery-panel" class="hidden rounded-lg border border-light-outline-variant bg-light-surface-container-low p-gutter-md flex flex-col gap-gutter-sm" aria-label="Admin PIN recovery help">
+                <div class="flex items-start gap-gutter-sm">
+                  <span class="material-symbols-outlined text-light-primary text-title-md mt-0.5" aria-hidden="true">support_agent</span>
+                  <div class="flex flex-col gap-gutter-xs">
+                    <p class="font-title text-title-md text-light-on-surface">Admin PIN reset</p>
+                    <p class="font-body text-body-md text-light-on-surface-variant">Admin resets require depot verification. Contact your transit authority IT desk or call <a class="text-brand-blue underline" href="tel:1800425287">1800-425-BUS</a>.</p>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
         </div>
 
-        <div class="px-gutter-lg py-gutter-md rounded-lg bg-light-surface-container-low border border-light-outline-variant flex items-center justify-between gap-gutter-md">
-          <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">New commuter or student?</span>
-          <a href="#register" class="font-label text-label-lg text-brand-blue hover:text-light-primary transition-colors duration-state-change">
+        <div class="px-gutter-lg py-gutter-md rounded-lg bg-light-surface-container-low border border-light-outline-variant flex items-start justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">New commuter or student?</span>
+            <span class="font-body text-body-md text-light-on-surface-variant">Create a pass application using your student details and Aadhaar.</span>
+          </div>
+          <button type="button" id="register-btn" class="shrink-0 font-label text-label-lg text-brand-blue hover:text-light-primary transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded-sm">
             <span data-design-text-token="label-lg">Register for bus pass</span>
-          </a>
+          </button>
         </div>
+
+        <div id="register-panel" class="hidden px-gutter-lg py-gutter-md rounded-lg bg-light-surface-container-lowest border border-light-outline-variant flex flex-col gap-gutter-sm" aria-label="Registration help">
+          <p class="font-title text-title-md text-light-on-surface">How to register</p>
+          <ol class="list-decimal pl-5 font-body text-body-md text-light-on-surface-variant space-y-1">
+            <li>Sign in with the Student ID issued by your campus/transit office (or request one at the helpdesk).</li>
+            <li>Open <span class="font-label text-label-lg text-light-on-surface">Apply New Pass</span> on the dashboard and fill your details.</li>
+            <li>Complete Aadhaar verification and UPI payment to receive your digital pass.</li>
+          </ol>
+          <div class="flex flex-wrap items-center gap-gutter-sm pt-gutter-xs">
+            <a href="portal.html#apply" class="inline-flex items-center gap-gutter-xs px-3 py-2 rounded-DEFAULT bg-brand-blue text-light-on-primary font-label text-label-md hover:bg-light-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">open_in_new</span>
+              Open application form
+            </a>
+            <a href="tel:1800425287" class="inline-flex items-center gap-gutter-xs px-3 py-2 rounded-DEFAULT border border-light-outline-variant text-light-on-surface font-label text-label-md hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">call</span>
+              Call helpdesk
+            </a>
+          </div>
+        </div>
+
+        <p class="font-body text-body-md text-light-on-surface-variant text-center">By signing in, you agree to use this official portal for authorized transit services. Never share your password or OTP.</p>
 
       </div>
     </main>
@@ -362,50 +429,281 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   </div>
 
   <script>
-    const studentTab = document.getElementById('tab-student-role');
-    const adminTab = document.getElementById('tab-admin-role');
-    const studentPanel = document.getElementById('panel-student-role');
-    const adminPanel = document.getElementById('panel-admin-role');
+    (function () {
+      'use strict';
+      const studentTab = document.getElementById('tab-student-role');
+      const adminTab = document.getElementById('tab-admin-role');
+      const studentPanel = document.getElementById('panel-student-role');
+      const adminPanel = document.getElementById('panel-admin-role');
 
-    function activateRole(role) {
-      const isStudent = role === 'student';
-      studentTab.setAttribute('aria-selected', String(isStudent));
-      adminTab.setAttribute('aria-selected', String(!isStudent));
-      studentTab.tabIndex = isStudent ? 0 : -1;
-      adminTab.tabIndex = !isStudent ? 0 : -1;
-
-      if (isStudent) {
-        studentTab.classList.add('bg-light-surface-container-lowest', 'text-light-primary', 'shadow-sm');
-        studentTab.classList.remove('text-light-on-surface-variant');
-        adminTab.classList.remove('bg-light-surface-container-lowest', 'text-light-primary', 'shadow-sm');
-        adminTab.classList.add('text-light-on-surface-variant');
-        studentPanel.hidden = false;
-        adminPanel.hidden = true;
-      } else {
-        adminTab.classList.add('bg-light-surface-container-lowest', 'text-light-primary', 'shadow-sm');
-        adminTab.classList.remove('text-light-on-surface-variant');
-        studentTab.classList.remove('bg-light-surface-container-lowest', 'text-light-primary', 'shadow-sm');
-        studentTab.classList.add('text-light-on-surface-variant');
-        adminPanel.hidden = false;
-        studentPanel.hidden = true;
+      function setFeedback(el, message, type) {
+        if (!el) return;
+        if (!message) {
+          el.className = 'hidden rounded-md border px-gutter-md py-gutter-sm font-body text-body-md';
+          el.textContent = '';
+          return;
+        }
+        const base = 'rounded-md border px-gutter-md py-gutter-sm font-body text-body-md ';
+        const styles = {
+          error: 'bg-light-error-container text-light-on-error-container border-light-error/20',
+          success: 'bg-light-secondary-container text-light-on-secondary-container border-light-secondary/20',
+          info: 'bg-light-surface-container-low text-light-on-surface border-light-outline-variant'
+        };
+        el.className = base + (styles[type] || styles.info);
+        el.textContent = message;
       }
-    }
 
-    studentTab.addEventListener('click', () => activateRole('student'));
-    adminTab.addEventListener('click', () => activateRole('admin'));
-
-    function togglePassword(inputId, btn) {
-      const input = document.getElementById(inputId);
-      const icon = btn.querySelector('.material-symbols-outlined');
-      if (input.type === 'password') {
-        input.type = 'text';
-        icon.textContent = 'visibility_off';
-      } else {
-        input.type = 'password';
-        icon.textContent = 'visibility';
+      function setFieldError(input, errorEl, message) {
+        if (errorEl) {
+          errorEl.textContent = message || '';
+          errorEl.classList.toggle('hidden', !message);
+        }
+        if (input) {
+          input.setAttribute('aria-invalid', message ? 'true' : 'false');
+          input.classList.toggle('border-light-error', !!message);
+          input.classList.toggle('focus:border-light-error', !!message);
+          input.classList.toggle('focus:ring-light-error/20', !!message);
+        }
       }
-    }
+
+      function activateRole(role, options) {
+        const opts = options || {};
+        const isStudent = role === 'student';
+        studentTab.setAttribute('aria-selected', String(isStudent));
+        adminTab.setAttribute('aria-selected', String(!isStudent));
+        studentTab.tabIndex = isStudent ? 0 : -1;
+        adminTab.tabIndex = !isStudent ? 0 : -1;
+
+        if (isStudent) {
+          studentTab.classList.add('bg-light-surface-container-lowest', 'text-light-primary', 'shadow-sm');
+          studentTab.classList.remove('text-light-on-surface-variant');
+          adminTab.classList.remove('bg-light-surface-container-lowest', 'text-light-primary', 'shadow-sm');
+          adminTab.classList.add('text-light-on-surface-variant');
+          studentPanel.hidden = false;
+          adminPanel.hidden = true;
+        } else {
+          adminTab.classList.add('bg-light-surface-container-lowest', 'text-light-primary', 'shadow-sm');
+          adminTab.classList.remove('text-light-on-surface-variant');
+          studentTab.classList.remove('bg-light-surface-container-lowest', 'text-light-primary', 'shadow-sm');
+          studentTab.classList.add('text-light-on-surface-variant');
+          adminPanel.hidden = false;
+          studentPanel.hidden = true;
+        }
+        if (opts.focus) (isStudent ? studentTab : adminTab).focus();
+      }
+
+      studentTab.addEventListener('click', () => activateRole('student'));
+      adminTab.addEventListener('click', () => activateRole('admin'));
+      [studentTab, adminTab].forEach((tab, index, tabs) => {
+        tab.addEventListener('keydown', (event) => {
+          if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
+            event.preventDefault();
+            const next = event.key === 'ArrowRight' ? tabs[(index + 1) % tabs.length] : tabs[(index - 1 + tabs.length) % tabs.length];
+            activateRole(next === studentTab ? 'student' : 'admin', { focus: true });
+          }
+        });
+      });
+
+      function wirePasswordToggle(inputId, buttonId) {
+        const input = document.getElementById(inputId);
+        const btn = document.getElementById(buttonId);
+        if (!input || !btn) return;
+        btn.addEventListener('click', () => {
+          const showing = input.type === 'password';
+          input.type = showing ? 'text' : 'password';
+          btn.setAttribute('aria-label', showing ? 'Hide password' : 'Show password');
+          btn.setAttribute('aria-pressed', String(showing));
+          const icon = btn.querySelector('.material-symbols-outlined');
+          if (icon) icon.textContent = showing ? 'visibility_off' : 'visibility';
+          input.focus({ preventScroll: true });
+        });
+      }
+      wirePasswordToggle('student-password', 'toggle-student-password');
+      wirePasswordToggle('admin-password', 'toggle-admin-password');
+
+      function wireCapsHint(inputId, hintId) {
+        const input = document.getElementById(inputId);
+        const hint = document.getElementById(hintId);
+        if (!input || !hint) return;
+        const update = (event) => {
+          const caps = event.getModifierState && event.getModifierState('CapsLock');
+          hint.classList.toggle('hidden', !caps);
+        };
+        input.addEventListener('keyup', update);
+        input.addEventListener('keydown', update);
+        input.addEventListener('blur', () => hint.classList.add('hidden'));
+      }
+      wireCapsHint('student-password', 'student-caps-hint');
+      wireCapsHint('admin-password', 'admin-caps-hint');
+
+      function setLoading(button, labelEl, loading, loadingText, defaultText) {
+        button.disabled = loading;
+        if (labelEl) labelEl.textContent = loading ? loadingText : defaultText;
+        button.setAttribute('aria-busy', String(loading));
+      }
+
+      function isValidStudentId(value) {
+        return /^[A-Za-z0-9._-]{4,}$/.test(value.trim());
+      }
+
+      // Student form
+      const studentForm = document.getElementById('student-login-form');
+      const studentId = document.getElementById('student-id');
+      const studentPassword = document.getElementById('student-password');
+      const studentFeedback = document.getElementById('student-feedback');
+      const studentSubmit = document.getElementById('student-submit');
+      const studentSubmitLabel = document.getElementById('student-submit-label');
+      const rememberStudent = document.getElementById('remember-student-id');
+
+      try {
+        const remembered = JSON.parse(localStorage.getItem('ebus-remember-student') || 'null');
+        if (remembered && remembered.remember && remembered.username) {
+          studentId.value = remembered.username;
+          rememberStudent.checked = true;
+        }
+      } catch (_) {}
+
+      function validateStudent(show) {
+        let ok = true;
+        const idVal = studentId.value.trim();
+        const passVal = studentPassword.value;
+        if (!idVal) {
+          if (show) setFieldError(studentId, document.getElementById('student-id-error'), 'Enter your Student ID or username.');
+          ok = false;
+        } else if (!isValidStudentId(idVal)) {
+          if (show) setFieldError(studentId, document.getElementById('student-id-error'), 'Use a valid ID (letters/numbers, at least 4 characters).');
+          ok = false;
+        } else {
+          setFieldError(studentId, document.getElementById('student-id-error'), '');
+        }
+        if (!passVal) {
+          if (show) setFieldError(studentPassword, document.getElementById('student-password-error'), 'Enter your password.');
+          ok = false;
+        } else if (passVal.length < 6) {
+          if (show) setFieldError(studentPassword, document.getElementById('student-password-error'), 'Password must be at least 6 characters.');
+          ok = false;
+        } else {
+          setFieldError(studentPassword, document.getElementById('student-password-error'), '');
+        }
+        return ok;
+      }
+
+      studentId.addEventListener('input', () => validateStudent(false));
+      studentPassword.addEventListener('input', () => validateStudent(false));
+
+      studentForm.addEventListener('submit', (event) => {
+        event.preventDefault();
+        setFeedback(studentFeedback, '', 'info');
+        if (!validateStudent(true)) {
+          setFeedback(studentFeedback, 'Please fix the highlighted fields to continue.', 'error');
+          (studentId.getAttribute('aria-invalid') === 'true' ? studentId : studentPassword).focus();
+          return;
+        }
+        try {
+          localStorage.setItem('ebus-remember-student', JSON.stringify({
+            username: studentId.value.trim(),
+            remember: rememberStudent.checked
+          }));
+        } catch (_) {}
+        setLoading(studentSubmit, studentSubmitLabel, true, 'Signing in…', 'Sign In / Access Pass');
+        setFeedback(studentFeedback, 'Signing you in securely…', 'success');
+        setTimeout(() => { window.location.href = 'portal.html'; }, 500);
+      });
+
+      // Admin form
+      const adminForm = document.getElementById('admin-login-form');
+      const adminId = document.getElementById('admin-id');
+      const adminDepot = document.getElementById('admin-depot');
+      const adminPassword = document.getElementById('admin-password');
+      const adminFeedback = document.getElementById('admin-feedback');
+      const adminSubmit = document.getElementById('admin-submit');
+      const adminSubmitLabel = document.getElementById('admin-submit-label');
+      const rememberAdmin = document.getElementById('remember-admin-id');
+
+      try {
+        const rememberedAdmin = JSON.parse(localStorage.getItem('ebus-remember-admin') || 'null');
+        if (rememberedAdmin && rememberedAdmin.remember && rememberedAdmin.username) {
+          adminId.value = rememberedAdmin.username;
+          rememberAdmin.checked = true;
+        }
+      } catch (_) {}
+
+      function validateAdmin(show) {
+        let ok = true;
+        if (!adminId.value.trim()) { if (show) setFieldError(adminId, document.getElementById('admin-id-error'), 'Enter your admin ID or official email.'); ok = false; }
+        else setFieldError(adminId, document.getElementById('admin-id-error'), '');
+        if (!adminDepot.value.trim()) { if (show) setFieldError(adminDepot, document.getElementById('admin-depot-error'), 'Enter your depot or institution code.'); ok = false; }
+        else setFieldError(adminDepot, document.getElementById('admin-depot-error'), '');
+        if (!adminPassword.value) { if (show) setFieldError(adminPassword, document.getElementById('admin-password-error'), 'Enter your admin password.'); ok = false; }
+        else if (adminPassword.value.length < 6) { if (show) setFieldError(adminPassword, document.getElementById('admin-password-error'), 'Password must be at least 6 characters.'); ok = false; }
+        else setFieldError(adminPassword, document.getElementById('admin-password-error'), '');
+        return ok;
+      }
+      [adminId, adminDepot, adminPassword].forEach((el) => el.addEventListener('input', () => validateAdmin(false)));
+
+      adminForm.addEventListener('submit', (event) => {
+        event.preventDefault();
+        setFeedback(adminFeedback, '', 'info');
+        if (!validateAdmin(true)) {
+          setFeedback(adminFeedback, 'Please fix the highlighted fields to continue.', 'error');
+          const firstInvalid = [adminId, adminDepot, adminPassword].find((el) => el.getAttribute('aria-invalid') === 'true');
+          if (firstInvalid) firstInvalid.focus();
+          return;
+        }
+        try {
+          localStorage.setItem('ebus-remember-admin', JSON.stringify({ username: adminId.value.trim(), remember: rememberAdmin.checked }));
+        } catch (_) {}
+        setLoading(adminSubmit, adminSubmitLabel, true, 'Verifying access…', 'Sign In to Admin Console');
+        setFeedback(adminFeedback, 'Verifying admin credentials…', 'success');
+        setTimeout(() => { window.location.href = 'portal.html'; }, 500);
+      });
+
+      // Recovery / registration / alt sign-in feedback
+      const recoveryPanel = document.getElementById('recovery-panel');
+      const adminRecoveryPanel = document.getElementById('admin-recovery-panel');
+      const registerPanel = document.getElementById('register-panel');
+      const altFeedback = document.getElementById('alt-signin-feedback');
+
+      document.getElementById('forgot-password-btn').addEventListener('click', () => {
+        const open = recoveryPanel.classList.toggle('hidden');
+        if (!open) {
+          setFeedback(studentFeedback, 'Password recovery help is shown below.', 'info');
+          recoveryPanel.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+        } else {
+          setFeedback(studentFeedback, '', 'info');
+        }
+      });
+      document.getElementById('reset-admin-pin-btn').addEventListener('click', () => {
+        const open = adminRecoveryPanel.classList.toggle('hidden');
+        if (!open) {
+          setFeedback(adminFeedback, 'Admin PIN reset help is shown below.', 'info');
+          adminRecoveryPanel.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+        } else {
+          setFeedback(adminFeedback, '', 'info');
+        }
+      });
+      document.getElementById('register-btn').addEventListener('click', () => {
+        const open = registerPanel.classList.toggle('hidden');
+        if (!open) {
+          registerPanel.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+        }
+      });
+
+      document.getElementById('campus-sso-btn').addEventListener('click', () => {
+        setFeedback(altFeedback, 'Campus SSO is not connected in this demo. Use your Student ID and password, or contact your campus IT office.', 'info');
+      });
+      document.getElementById('mobile-otp-btn').addEventListener('click', () => {
+        setFeedback(altFeedback, 'Mobile OTP sign-in is not available in this demo. Use your Student ID and password for now.', 'info');
+      });
+
+      document.getElementById('fill-demo-creds').addEventListener('click', () => {
+        studentId.value = 'STU2024891';
+        studentPassword.value = 'demo123';
+        setFieldError(studentId, document.getElementById('student-id-error'), '');
+        setFieldError(studentPassword, document.getElementById('student-password-error'), '');
+        setFeedback(studentFeedback, 'Demo credentials filled. Click "Sign In / Access Pass" to continue.', 'info');
+        studentPassword.focus({ preventScroll: true });
+      });
+    })();
   </script>
-
-
 </body></html>
