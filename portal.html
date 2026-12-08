@@ -1,7 +1,7 @@
-<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+﻿<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>E-Bus Pass Web Portal — City &amp; College E-Pass</title>
+  <title>E-Bus Pass Web Portal — Home</title>
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
   <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
 globalThis.tailwind = globalThis.tailwind || {};
@@ -170,18 +170,24 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         </div>
 
         <nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-gutter-sm">
-          <a href="#home" class="inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded-DEFAULT bg-light-surface-container-low text-light-primary font-label text-label-lg">
+          <a href="portal.html" class="inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded-DEFAULT bg-light-surface-container-low text-light-primary font-label text-label-lg transition-colors duration-state-change">
             <span class="material-symbols-outlined text-title-md" aria-hidden="true">home</span>
             <span data-design-text-token="label-lg">Home</span>
           </a>
-          <a href="#categories" class="inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded-DEFAULT text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container-low font-label text-label-lg transition-colors duration-state-change">
-            <span data-design-text-token="label-lg">Categories</span>
+          <a href="about.html" class="inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded-DEFAULT text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container-low font-label text-label-lg transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">About</span>
           </a>
-          <a href="#apply" class="inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded-DEFAULT text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container-low font-label text-label-lg transition-colors duration-state-change">
+          <a href="apply.html" class="inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded-DEFAULT text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container-low font-label text-label-lg transition-colors duration-state-change">
             <span data-design-text-token="label-lg">Apply &amp; Pay</span>
           </a>
-          <a href="#about" class="inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded-DEFAULT text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container-low font-label text-label-lg transition-colors duration-state-change">
-            <span data-design-text-token="label-lg">About</span>
+          <a href="categories.html" class="inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded-DEFAULT text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container-low font-label text-label-lg transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Categories</span>
+          </a>
+          <a href="feedback.html" class="inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded-DEFAULT text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container-low font-label text-label-lg transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Feedback</span>
+          </a>
+          <a href="contact.html" class="inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded-DEFAULT text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container-low font-label text-label-lg transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Contact Us</span>
           </a>
         </nav>
 
@@ -202,13 +208,15 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
       <!-- Mobile nav -->
       <nav aria-label="Mobile Navigation" class="md:hidden flex items-center gap-gutter-xs pb-3 overflow-x-auto">
-        <a href="#home" class="inline-flex items-center gap-gutter-xs px-3 py-2 rounded-DEFAULT bg-light-surface-container-low text-light-primary font-label text-label-md whitespace-nowrap">
+        <a href="portal.html" class="inline-flex items-center gap-gutter-xs px-3 py-2 rounded-DEFAULT bg-light-surface-container-low text-light-primary font-label text-label-md whitespace-nowrap">
           <span class="material-symbols-outlined text-body-lg" aria-hidden="true">home</span>
           <span>Home</span>
         </a>
-        <a href="#categories" class="inline-flex items-center px-3 py-2 rounded-DEFAULT text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-md whitespace-nowrap">Categories</a>
-        <a href="#apply" class="inline-flex items-center px-3 py-2 rounded-DEFAULT text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-md whitespace-nowrap">Apply &amp; Pay</a>
-        <a href="#about" class="inline-flex items-center px-3 py-2 rounded-DEFAULT text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-md whitespace-nowrap">About</a>
+        <a href="about.html" class="inline-flex items-center px-3 py-2 rounded-DEFAULT text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-md whitespace-nowrap">About</a>
+        <a href="apply.html" class="inline-flex items-center px-3 py-2 rounded-DEFAULT text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-md whitespace-nowrap">Apply &amp; Pay</a>
+        <a href="categories.html" class="inline-flex items-center px-3 py-2 rounded-DEFAULT text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-md whitespace-nowrap">Categories</a>
+        <a href="feedback.html" class="inline-flex items-center px-3 py-2 rounded-DEFAULT text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-md whitespace-nowrap">Feedback</a>
+        <a href="contact.html" class="inline-flex items-center px-3 py-2 rounded-DEFAULT text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-md whitespace-nowrap">Contact Us</a>
       </nav>
     </div>
   </header>
@@ -251,7 +259,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <span class="flex-1 text-left">Saved Places</span>
           <span class="material-symbols-outlined text-title-md text-light-outline" aria-hidden="true">chevron_right</span>
         </button>
-        <a href="#payment" class="profile-menu-item w-full inline-flex items-center gap-gutter-md px-3 py-2.5 rounded-lg font-label text-label-lg text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+        <a href="apply.html#payment" class="profile-menu-item w-full inline-flex items-center gap-gutter-md px-3 py-2.5 rounded-lg font-label text-label-lg text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
           <span class="material-symbols-outlined text-title-md text-light-on-surface-variant" aria-hidden="true">credit_card</span>
           <span class="flex-1 text-left">Payment Methods</span>
           <span class="material-symbols-outlined text-title-md text-light-outline" aria-hidden="true">chevron_right</span>
@@ -277,9 +285,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           </button>
           <div id="profile-language-submenu" class="hidden flex-col gap-gutter-xs pt-gutter-xs pl-10">
             <button type="button" data-language-option="English" class="profile-submenu-option w-full text-left px-3 py-2 rounded-DEFAULT font-label text-label-lg text-light-on-surface hover:bg-light-surface-container-low transition-colors">English</button>
-            <button type="button" data-language-option="हिन्दी" class="profile-submenu-option w-full text-left px-3 py-2 rounded-DEFAULT font-label text-label-lg text-light-on-surface hover:bg-light-surface-container-low transition-colors">हिन्दी</button>
-            <button type="button" data-language-option="मराठी" class="profile-submenu-option w-full text-left px-3 py-2 rounded-DEFAULT font-label text-label-lg text-light-on-surface hover:bg-light-surface-container-low transition-colors">मराठी</button>
-            <button type="button" data-language-option="தமிழ்" class="profile-submenu-option w-full text-left px-3 py-2 rounded-DEFAULT font-label text-label-lg text-light-on-surface hover:bg-light-surface-container-low transition-colors">தமிழ்</button>
+            <button type="button" data-language-option="हिन्दी" class="profile-submenu-option w-full text-left px-3 py-2 rounded-DEFAULT font-label text-label-lg text-light-on-surface hover:bg-light-surface-container-low transition-colors">हिन्दी (Hindi)</button>
+            <button type="button" data-language-option="मराठी" class="profile-submenu-option w-full text-left px-3 py-2 rounded-DEFAULT font-label text-label-lg text-light-on-surface hover:bg-light-surface-container-low transition-colors">मराठी (Marathi)</button>
+            <button type="button" data-language-option="தமிழ்" class="profile-submenu-option w-full text-left px-3 py-2 rounded-DEFAULT font-label text-label-lg text-light-on-surface hover:bg-light-surface-container-low transition-colors">தமிழ் (Tamil)</button>
+            <button type="button" data-language-option="తెలుగు" class="profile-submenu-option w-full text-left px-3 py-2 rounded-DEFAULT font-label text-label-lg text-light-on-surface hover:bg-light-surface-container-low transition-colors">తెలుగు (Telugu)</button>
+            <button type="button" data-language-option="ಕನ್ನಡ" class="profile-submenu-option w-full text-left px-3 py-2 rounded-DEFAULT font-label text-label-lg text-light-on-surface hover:bg-light-surface-container-low transition-colors">ಕನ್ನಡ (Kannada)</button>
+            <button type="button" data-language-option="বাংলা" class="profile-submenu-option w-full text-left px-3 py-2 rounded-DEFAULT font-label text-label-lg text-light-on-surface hover:bg-light-surface-container-low transition-colors">বাংলা (Bengali)</button>
           </div>
         </div>
 
@@ -292,7 +303,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <span class="material-symbols-outlined text-title-md text-light-outline mt-0.5" aria-hidden="true">chevron_right</span>
         </a>
 
-        <a href="#updates" class="profile-menu-item w-full inline-flex items-center gap-gutter-md px-3 py-2.5 rounded-lg font-label text-label-lg text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+        <a href="about.html#updates" class="profile-menu-item w-full inline-flex items-center gap-gutter-md px-3 py-2.5 rounded-lg font-label text-label-lg text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
           <span class="material-symbols-outlined text-title-md text-light-on-surface-variant" aria-hidden="true">notifications</span>
           <span class="flex-1 text-left">Notifications</span>
           <span class="material-symbols-outlined text-title-md text-light-outline" aria-hidden="true">chevron_right</span>
@@ -302,7 +313,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <!-- Support & Legal -->
       <nav aria-label="Support and legal menu" class="flex flex-col gap-gutter-xs">
         <p data-design-text-token="label-md" class="px-3 pt-1 font-label text-label-md text-light-on-surface-variant uppercase tracking-wider">Support &amp; Legal</p>
-        <a href="#support" class="profile-menu-item w-full inline-flex items-center gap-gutter-md px-3 py-2.5 rounded-lg font-label text-label-lg text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+        <a href="contact.html" class="profile-menu-item w-full inline-flex items-center gap-gutter-md px-3 py-2.5 rounded-lg font-label text-label-lg text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
           <span class="material-symbols-outlined text-title-md text-light-on-surface-variant" aria-hidden="true">help</span>
           <span class="flex-1 text-left">Help &amp; Support</span>
           <span class="material-symbols-outlined text-title-md text-light-outline" aria-hidden="true">chevron_right</span>
@@ -328,469 +339,122 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
   <main id="main-content" class="flex-1 max-w-7xl w-full mx-auto px-gutter-md sm:px-gutter-lg lg:px-page-margin py-gutter-lg sm:py-gutter-xl flex flex-col gap-gutter-lg sm:gap-section">
 
-    <!-- Section 1: Active Pass & Quick Services -->
-    <section id="home" class="scroll-mt-20 grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch">
-
-      <!-- Active Student Pass Hero Card -->
-      <article class="lg:col-span-7 bg-brand-blue text-light-on-primary rounded-xl p-gutter-xl shadow-sm flex flex-col justify-between gap-gutter-lg">
-        <div class="flex items-start justify-between gap-gutter-md">
-          <div class="flex flex-col gap-gutter-sm">
-            <span data-design-text-token="label-md" class="inline-flex items-center gap-gutter-xs self-start px-3 py-1 rounded-full bg-light-primary text-light-secondary-container font-label text-label-md uppercase tracking-wider">
-              Active Student Pass
-            </span>
-            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-md lg:text-headline-lg text-light-on-primary text-balance">
-              Campus Shuttle • Green Line
-            </h1>
-            <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-primary-container">
-              Route 14: Central Metro ⇄ University Campus
-            </p>
-          </div>
-          <div class="w-12 h-12 rounded-md bg-light-primary border border-light-on-primary/20 flex items-center justify-center shrink-0">
-            <span class="material-symbols-outlined text-headline-md text-light-on-primary" aria-hidden="true">qr_code_2</span>
-          </div>
-        </div>
-
-        <div class="pt-gutter-md border-t border-light-on-primary/20 flex flex-wrap items-end justify-between gap-gutter-md">
-          <div class="flex flex-wrap items-center gap-gutter-xl">
-            <div class="flex flex-col gap-gutter-xs">
-              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-primary-container">Valid Through</span>
-              <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-primary tabular-nums">31 Dec 2026</span>
+    <section id="home" class="scroll-mt-20">
+      <div class="bg-brand-blue text-light-on-primary rounded-xl overflow-hidden shadow-sm">
+        <div class="grid grid-cols-1 lg:grid-cols-12 items-stretch">
+          <div class="lg:col-span-7 p-gutter-xl flex flex-col justify-center gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-sm max-w-3xl">
+              <span data-design-text-token="label-md" class="inline-flex items-center gap-gutter-xs self-start px-3 py-1 rounded-full bg-light-primary text-light-secondary-container font-label text-label-md uppercase tracking-wider">City &amp; College E-Bus Pass Portal</span>
+              <h1 data-design-text-token="headline-lg" class="font-headline text-headline-md lg:text-headline-lg text-light-on-primary text-balance">Paperless, affordable bus passes for students and citizens</h1>
+              <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-primary-container max-w-2xl">Apply for a new pass, renew online, and travel across city and campus routes with a secure digital QR pass.</p>
             </div>
-            <div class="flex flex-col gap-gutter-xs">
-              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-primary-container">Student ID / Aadhaar</span>
-              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-primary tabular-nums">•••• 8921</span>
-            </div>
-            <div class="flex flex-col gap-gutter-xs">
-              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-primary-container">Pass Number</span>
-              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-primary tabular-nums">#EBP-2026-UG-8832</span>
+            <div class="flex flex-wrap gap-gutter-sm">
+              <a href="apply.html" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-md bg-light-secondary text-light-on-secondary shadow-sm hover:bg-brand-emerald focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-on-primary transition-colors duration-state-change font-label text-label-lg">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">badge</span>
+                <span>Apply for a Pass</span>
+              </a>
+              <a href="categories.html" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-md bg-light-primary/30 text-light-on-primary border border-light-on-primary/30 hover:bg-light-primary/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-on-primary transition-colors duration-state-change font-label text-label-lg">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">category</span>
+                <span>View Categories</span>
+              </a>
             </div>
           </div>
-
-          <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-md bg-light-secondary text-light-on-secondary shadow-sm hover:bg-brand-emerald focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-on-primary transition-colors duration-state-change ease-state-change">
-            <span class="material-symbols-outlined text-title-md" aria-hidden="true">qr_code_scanner</span>
-            <span data-design-text-token="label-lg" class="font-label text-label-lg">Show Boarding QR</span>
-          </button>
-        </div>
-      </article>
-
-      <!-- Pass Management & Services 2x2 Grid -->
-      <div class="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 gap-gutter-md items-stretch">
-        <!-- COMPONENT: card-interactive -->
-        <a href="#apply" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg shadow-sm hover:border-light-primary hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change flex flex-col justify-between gap-gutter-sm">
-          <div class="w-10 h-10 rounded-md bg-light-surface-container-low text-brand-blue flex items-center justify-center">
-            <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">badge</span>
-          </div>
-          <div class="flex flex-col gap-gutter-xs">
-            <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Apply New Pass</h2>
-            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Students (UG/PG) &amp; Regular</p>
-          </div>
-        </a>
-
-        <a href="#apply" data-component-id="card-interactive-renew" data-component-type="card" data-component-variant="interactive" class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg shadow-sm hover:border-light-primary hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change flex flex-col justify-between gap-gutter-sm">
-          <div class="w-10 h-10 rounded-md bg-light-secondary-container text-light-on-secondary-container flex items-center justify-center">
-            <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">autorenew</span>
-          </div>
-          <div class="flex flex-col gap-gutter-xs">
-            <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Renew Pass</h2>
-            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Monthly &amp; Weekly recharge</p>
-          </div>
-        </a>
-
-        <a href="#updates" data-component-id="card-interactive-routes" data-component-type="card" data-component-variant="interactive" class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg shadow-sm hover:border-light-primary hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change flex flex-col justify-between gap-gutter-sm">
-          <div class="w-10 h-10 rounded-md bg-light-surface-container text-light-primary flex items-center justify-center">
-            <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">route</span>
-          </div>
-          <div class="flex flex-col gap-gutter-xs">
-            <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Route &amp; Timings</h2>
-            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Live electric bus tracker</p>
-          </div>
-        </a>
-
-        <a href="#payment" data-component-id="card-interactive-scan" data-component-type="card" data-component-variant="interactive" class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg shadow-sm hover:border-light-primary hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change flex flex-col justify-between gap-gutter-sm">
-          <div class="w-10 h-10 rounded-md bg-warning-container text-on-warning-container flex items-center justify-center">
-            <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">qr_code_scanner</span>
-          </div>
-          <div class="flex flex-col gap-gutter-xs">
-            <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Scan &amp; Pay</h2>
-            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Direct conductor ticketing</p>
-          </div>
-        </a>
-      </div>
-
-    </section>
-
-    <!-- Section 2: E-Bus Pass Categories & Instant Application / UPI Payment -->
-    <section id="categories" class="scroll-mt-20 grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg lg:gap-gutter-xl items-start">
-
-      <!-- Left: Pass Categories & Student Tiers -->
-      <div class="lg:col-span-7 bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-gutter-md sm:p-gutter-lg lg:p-gutter-xl shadow-sm flex flex-col gap-gutter-md sm:gap-gutter-lg">
-        <header class="flex flex-wrap items-start justify-between gap-gutter-sm sm:gap-gutter-md">
-          <div class="flex flex-col gap-gutter-xs min-w-0">
-            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">E-Bus Pass Categories</h2>
-            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Official Municipal &amp; Campus Fare Tariffs (2026–27)</p>
-          </div>
-          <span data-design-text-token="label-md" class="shrink-0 whitespace-nowrap px-3 py-1 rounded-full bg-light-surface-container-low text-light-primary font-label text-label-md">Digital Concession Valid</span>
-        </header>
-
-        <!-- Category Tabs -->
-        <div role="tablist" aria-label="Pass Categories" class="grid grid-cols-2 sm:grid-cols-4 items-stretch gap-gutter-xs sm:gap-gutter-sm p-1.5 rounded-xl sm:rounded-full bg-light-surface-container-low border border-light-outline-variant w-full">
-          <button id="tab-student-category" data-category="student" aria-controls="panel-student-category" tabindex="0" type="button" role="tab" aria-selected="true" class="w-full min-h-11 px-2 sm:px-gutter-md py-2.5 rounded-lg sm:rounded-full bg-brand-blue text-light-on-primary font-label text-label-md sm:text-label-lg transition-colors duration-state-change whitespace-nowrap text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-1">
-            <span data-design-text-token="label-lg">Student</span>
-          </button>
-          <button id="tab-daily-category" data-category="daily" aria-controls="panel-daily-category" tabindex="-1" type="button" role="tab" aria-selected="false" class="w-full min-h-11 px-2 sm:px-gutter-md py-2.5 rounded-lg sm:rounded-full text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container font-label text-label-md sm:text-label-lg transition-colors duration-state-change whitespace-nowrap text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-1">
-            <span data-design-text-token="label-lg">Daily</span>
-          </button>
-          <button id="tab-weekly-category" data-category="weekly" aria-controls="panel-weekly-category" tabindex="-1" type="button" role="tab" aria-selected="false" class="w-full min-h-11 px-2 sm:px-gutter-md py-2.5 rounded-lg sm:rounded-full text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container font-label text-label-md sm:text-label-lg transition-colors duration-state-change whitespace-nowrap text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-1">
-            <span data-design-text-token="label-lg">Weekly</span>
-          </button>
-          <button id="tab-monthly-category" data-category="monthly" aria-controls="panel-monthly-category" tabindex="-1" type="button" role="tab" aria-selected="false" class="w-full min-h-11 px-2 sm:px-gutter-md py-2.5 rounded-lg sm:rounded-full text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container font-label text-label-md sm:text-label-lg transition-colors duration-state-change whitespace-nowrap text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-1">
-            <span data-design-text-token="label-lg">Monthly</span>
-          </button>
-        </div>
-
-        <!-- ================= Student Panel ================= -->
-        <div role="tabpanel" id="panel-student-category" aria-labelledby="tab-student-category" data-category-panel="student" class="flex flex-col gap-gutter-md">
-          <!-- Aadhaar Notice -->
-          <div class="p-gutter-sm sm:p-gutter-md rounded-md bg-warning-container text-on-warning-container flex items-start gap-gutter-sm">
-            <span class="material-symbols-outlined text-title-md mt-0.5 shrink-0" aria-hidden="true">info</span>
-            <p data-design-text-token="body-md" class="font-body text-body-md">
-              <strong>Aadhaar Card Verification Required:</strong> Valid Student ID &amp; Aadhaar details must be provided for concession validation.
-            </p>
-          </div>
-
-          <!-- Student Sub-Categories (5 Tiers from Reference) -->
-          <div class="flex flex-col gap-gutter-sm">
-            <div class="flex flex-wrap items-center justify-between gap-gutter-xs">
-              <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Student Sub-Categories (5 Tiers)</span>
-              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Click a tier to apply</span>
+          <div class="lg:col-span-5 relative min-h-[240px] sm:min-h-[300px] lg:min-h-full">
+            <img src="https://images.unsplash.com/photo-1570125909232-eb263c188f7e?auto=format&fit=crop&w=1200&q=75" alt="Electric bus on a city route" class="absolute inset-0 w-full h-full object-cover" loading="lazy">
+            <div class="absolute inset-0 bg-gradient-to-t from-brand-blue/40 via-transparent to-transparent lg:bg-gradient-to-r lg:from-brand-blue/30"></div>
+            <div class="absolute bottom-gutter-md left-gutter-md right-gutter-md">
+              <span class="inline-flex items-center gap-gutter-xs px-3 py-1.5 rounded-full bg-light-surface-container-lowest/90 text-light-on-surface font-label text-label-md shadow-sm">
+                <span class="material-symbols-outlined text-body-lg text-light-secondary" aria-hidden="true">electric_bus</span>
+                Clean, smart city commuting
+              </span>
             </div>
-
-            <div class="flex flex-col gap-gutter-sm" id="tier-list">
-              <button type="button" onclick="selectPass(this)" data-pass-name="Primary Wing (Class 1 – 4)" data-price="250" data-discount="75" data-concession="Govt. Student Concession" data-validity="Valid 30 Days" class="pass-option w-full text-left p-gutter-sm sm:p-gutter-md rounded-lg border border-light-outline-variant bg-light-surface-container-lowest hover:border-light-primary transition-colors duration-state-change flex items-center justify-between gap-gutter-sm sm:gap-gutter-md">
-                <div class="flex items-center gap-gutter-sm sm:gap-gutter-md min-w-0">
-                  <span data-design-text-token="label-lg" class="w-12 h-10 sm:w-14 sm:h-11 rounded-md bg-light-surface-container-low text-light-primary font-label text-label-lg flex items-center justify-center shrink-0">1 – 4</span>
-                  <div class="flex flex-col min-w-0">
-                    <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Primary Wing (Class 1 – 4)</span>
-                    <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Valid for all ordinary &amp; feeder bus routes · 75% Govt. Subsidy</span>
-                  </div>
-                </div>
-                <span data-design-text-token="headline-sm" class="font-headline text-title-md sm:text-headline-sm text-light-on-surface tabular-nums shrink-0">₹250</span>
-              </button>
-
-              <button type="button" onclick="selectPass(this)" data-pass-name="Middle School (Class 4 – 8)" data-price="350" data-discount="65" data-concession="Govt. Student Concession" data-validity="Valid 30 Days" class="pass-option w-full text-left p-gutter-sm sm:p-gutter-md rounded-lg border border-light-outline-variant bg-light-surface-container-lowest hover:border-light-primary transition-colors duration-state-change flex items-center justify-between gap-gutter-sm sm:gap-gutter-md">
-                <div class="flex items-center gap-gutter-sm sm:gap-gutter-md min-w-0">
-                  <span data-design-text-token="label-lg" class="w-12 h-10 sm:w-14 sm:h-11 rounded-md bg-light-secondary-container text-light-on-secondary-container font-label text-label-lg flex items-center justify-center shrink-0">4 – 8</span>
-                  <div class="flex flex-col min-w-0">
-                    <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Middle School (Class 4 – 8)</span>
-                    <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Includes standard city &amp; express corridor · 65% Concession</span>
-                  </div>
-                </div>
-                <span data-design-text-token="headline-sm" class="font-headline text-title-md sm:text-headline-sm text-light-on-surface tabular-nums shrink-0">₹350</span>
-              </button>
-
-              <button type="button" onclick="selectPass(this)" data-pass-name="Secondary (Class 8 – 10)" data-price="450" data-discount="55" data-concession="Govt. Student Concession" data-validity="Valid 30 Days" class="pass-option w-full text-left p-gutter-sm sm:p-gutter-md rounded-lg border border-light-outline-variant bg-light-surface-container-lowest hover:border-light-primary transition-colors duration-state-change flex items-center justify-between gap-gutter-sm sm:gap-gutter-md">
-                <div class="flex items-center gap-gutter-sm sm:gap-gutter-md min-w-0">
-                  <span data-design-text-token="label-lg" class="w-12 h-10 sm:w-14 sm:h-11 rounded-md bg-light-surface-container-low text-light-primary font-label text-label-lg flex items-center justify-center shrink-0">8 – 10</span>
-                  <div class="flex flex-col min-w-0">
-                    <div class="flex flex-wrap items-center gap-gutter-sm">
-                      <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Secondary (Class 8 – 10)</span>
-                      <span data-design-text-token="label-md" class="whitespace-nowrap px-2 py-0.5 rounded-full bg-brand-blue text-light-on-primary font-label text-label-md">Most Popular</span>
-                    </div>
-                    <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Unlimited daily rides within city limit · 55% Concession</span>
-                  </div>
-                </div>
-                <span data-design-text-token="headline-sm" class="font-headline text-title-md sm:text-headline-sm text-light-on-surface tabular-nums shrink-0">₹450</span>
-              </button>
-
-              <button type="button" onclick="selectPass(this)" data-pass-name="Undergraduate (UG Candidates)" data-price="600" data-discount="70" data-concession="Govt. Student Concession" data-validity="Valid 30 Days" class="pass-option w-full text-left p-gutter-sm sm:p-gutter-md rounded-lg border-2 border-brand-blue bg-light-surface-container-low transition-colors duration-state-change flex items-center justify-between gap-gutter-sm sm:gap-gutter-md">
-                <div class="flex items-center gap-gutter-sm sm:gap-gutter-md min-w-0">
-                  <span data-design-text-token="label-lg" class="w-12 h-10 sm:w-14 sm:h-11 rounded-md bg-brand-blue text-light-on-primary font-label text-label-lg flex items-center justify-center shrink-0">UG</span>
-                  <div class="flex flex-col min-w-0">
-                    <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Undergraduate (UG Candidates)</span>
-                    <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Full degree college &amp; polytechnic transit pass · Metro Feeder Incl.</span>
-                  </div>
-                </div>
-                <span data-design-text-token="headline-sm" class="font-headline text-title-md sm:text-headline-sm text-brand-blue tabular-nums shrink-0">₹600</span>
-              </button>
-
-              <button type="button" onclick="selectPass(this)" data-pass-name="Postgraduate (PG Scholars)" data-price="700" data-discount="60" data-concession="Govt. Student Concession" data-validity="Valid 30 Days" class="pass-option w-full text-left p-gutter-sm sm:p-gutter-md rounded-lg border border-light-outline-variant bg-light-surface-container-lowest hover:border-light-primary transition-colors duration-state-change flex items-center justify-between gap-gutter-sm sm:gap-gutter-md">
-                <div class="flex items-center gap-gutter-sm sm:gap-gutter-md min-w-0">
-                  <span data-design-text-token="label-lg" class="w-12 h-10 sm:w-14 sm:h-11 rounded-md bg-warning-container text-on-warning-container font-label text-label-lg flex items-center justify-center shrink-0">PG</span>
-                  <div class="flex flex-col min-w-0">
-                    <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Postgraduate (PG Scholars)</span>
-                    <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Inter-campus mobility &amp; research link · AC Bus Permitted</span>
-                  </div>
-                </div>
-                <span data-design-text-token="headline-sm" class="font-headline text-title-md sm:text-headline-sm text-light-on-surface tabular-nums shrink-0">₹700</span>
-              </button>
-            </div>
-          </div>
-        </div>
-
-        <!-- ================= Daily Panel ================= -->
-        <div role="tabpanel" id="panel-daily-category" aria-labelledby="tab-daily-category" data-category-panel="daily" class="flex flex-col gap-gutter-md" style="display: none;">
-          <div class="flex flex-wrap items-center justify-between gap-gutter-xs">
-            <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Daily Passes</span>
-            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Valid for a single day</span>
-          </div>
-
-          <div class="flex flex-col gap-gutter-sm">
-            <button type="button" onclick="selectPass(this)" data-pass-name="Regular Daily Pass" data-price="120" data-discount="0" data-validity="Valid 1 Day" class="pass-option w-full text-left p-gutter-sm sm:p-gutter-md rounded-lg border border-light-outline-variant bg-light-surface-container-lowest hover:border-light-primary transition-colors duration-state-change flex items-center justify-between gap-gutter-sm sm:gap-gutter-md">
-              <div class="flex items-center gap-gutter-sm sm:gap-gutter-md min-w-0">
-                <span data-design-text-token="label-lg" class="w-12 h-10 sm:w-14 sm:h-11 rounded-md bg-light-surface-container-low text-light-primary font-label text-label-lg flex items-center justify-center shrink-0">DAY</span>
-                <div class="flex flex-col min-w-0">
-                  <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Regular Daily Pass</span>
-                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">All citizens · Unlimited rides until midnight</span>
-                </div>
-              </div>
-              <span data-design-text-token="headline-sm" class="font-headline text-title-md sm:text-headline-sm text-light-on-surface tabular-nums shrink-0">₹120<span class="text-body-md text-light-on-surface-variant font-body">/day</span></span>
-            </button>
-
-            <button type="button" onclick="selectPass(this)" data-pass-name="Senior Daily Pass" data-price="100" data-discount="0" data-validity="Valid 1 Day" class="pass-option w-full text-left p-gutter-sm sm:p-gutter-md rounded-lg border border-light-outline-variant bg-light-surface-container-lowest hover:border-light-primary transition-colors duration-state-change flex items-center justify-between gap-gutter-sm sm:gap-gutter-md">
-              <div class="flex items-center gap-gutter-sm sm:gap-gutter-md min-w-0">
-                <span data-design-text-token="label-lg" class="w-12 h-10 sm:w-14 sm:h-11 rounded-md bg-warning-container text-on-warning-container font-label text-label-lg flex items-center justify-center shrink-0">SNR</span>
-                <div class="flex flex-col min-w-0">
-                  <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Senior Daily Pass</span>
-                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Age 60+ with Aadhaar · All city routes</span>
-                </div>
-              </div>
-              <span data-design-text-token="headline-sm" class="font-headline text-title-md sm:text-headline-sm text-light-on-surface tabular-nums shrink-0">₹100<span class="text-body-md text-light-on-surface-variant font-body">/day</span></span>
-            </button>
-
-            <button type="button" onclick="selectPass(this)" data-pass-name="Student Daily Pass" data-price="120" data-discount="50" data-concession="Student Concession" data-validity="Valid 1 Day" class="pass-option w-full text-left p-gutter-sm sm:p-gutter-md rounded-lg border border-light-outline-variant bg-light-surface-container-lowest hover:border-light-primary transition-colors duration-state-change flex items-center justify-between gap-gutter-sm sm:gap-gutter-md">
-              <div class="flex items-center gap-gutter-sm sm:gap-gutter-md min-w-0">
-                <span data-design-text-token="label-lg" class="w-12 h-10 sm:w-14 sm:h-11 rounded-md bg-light-secondary-container text-light-on-secondary-container font-label text-label-lg flex items-center justify-center shrink-0">STU</span>
-                <div class="flex flex-col min-w-0">
-                  <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Student Daily Pass</span>
-                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Valid Student ID &amp; Aadhaar · 50% concession</span>
-                </div>
-              </div>
-              <span data-design-text-token="headline-sm" class="font-headline text-title-md sm:text-headline-sm text-light-on-surface tabular-nums shrink-0">₹120<span class="text-body-md text-light-on-surface-variant font-body">/day</span></span>
-            </button>
-          </div>
-
-          <div class="p-gutter-sm sm:p-gutter-md rounded-md bg-light-surface-container-low text-light-on-surface-variant flex items-start gap-gutter-sm">
-            <span class="material-symbols-outlined text-title-md mt-0.5 shrink-0" aria-hidden="true">schedule</span>
-            <p data-design-text-token="body-md" class="font-body text-body-md">Daily passes remain valid until midnight on the day of travel and cover ordinary, express, and metro feeder routes.</p>
-          </div>
-        </div>
-
-        <!-- ================= Weekly Panel ================= -->
-        <div role="tabpanel" id="panel-weekly-category" aria-labelledby="tab-weekly-category" data-category-panel="weekly" class="flex flex-col gap-gutter-md" style="display: none;">
-          <div class="flex flex-wrap items-center justify-between gap-gutter-xs">
-            <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Weekly Passes</span>
-            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Valid for 7 days</span>
-          </div>
-
-          <div class="flex flex-col gap-gutter-sm">
-            <button type="button" onclick="selectPass(this)" data-pass-name="Regular Weekly Pass" data-price="840" data-discount="0" data-validity="Valid 7 Days" class="pass-option w-full text-left p-gutter-sm sm:p-gutter-md rounded-lg border border-light-outline-variant bg-light-surface-container-lowest hover:border-light-primary transition-colors duration-state-change flex items-center justify-between gap-gutter-sm sm:gap-gutter-md">
-              <div class="flex items-center gap-gutter-sm sm:gap-gutter-md min-w-0">
-                <span data-design-text-token="label-lg" class="w-12 h-10 sm:w-14 sm:h-11 rounded-md bg-light-surface-container-low text-light-primary font-label text-label-lg flex items-center justify-center shrink-0">WK</span>
-                <div class="flex flex-col min-w-0">
-                  <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Regular Weekly Pass</span>
-                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">All citizens · Seven days of unlimited city travel</span>
-                </div>
-              </div>
-              <span data-design-text-token="headline-sm" class="font-headline text-title-md sm:text-headline-sm text-light-on-surface tabular-nums shrink-0">₹840<span class="text-body-md text-light-on-surface-variant font-body">/week</span></span>
-            </button>
-
-            <button type="button" onclick="selectPass(this)" data-pass-name="Senior Weekly Pass" data-price="700" data-discount="0" data-validity="Valid 7 Days" class="pass-option w-full text-left p-gutter-sm sm:p-gutter-md rounded-lg border border-light-outline-variant bg-light-surface-container-lowest hover:border-light-primary transition-colors duration-state-change flex items-center justify-between gap-gutter-sm sm:gap-gutter-md">
-              <div class="flex items-center gap-gutter-sm sm:gap-gutter-md min-w-0">
-                <span data-design-text-token="label-lg" class="w-12 h-10 sm:w-14 sm:h-11 rounded-md bg-warning-container text-on-warning-container font-label text-label-lg flex items-center justify-center shrink-0">SNR</span>
-                <div class="flex flex-col min-w-0">
-                  <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Senior Weekly Pass</span>
-                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Age 60+ with Aadhaar · All city routes</span>
-                </div>
-              </div>
-              <span data-design-text-token="headline-sm" class="font-headline text-title-md sm:text-headline-sm text-light-on-surface tabular-nums shrink-0">₹700<span class="text-body-md text-light-on-surface-variant font-body">/week</span></span>
-            </button>
-
-            <button type="button" onclick="selectPass(this)" data-pass-name="Student Weekly Pass" data-price="840" data-discount="50" data-concession="Student Concession" data-validity="Valid 7 Days" class="pass-option w-full text-left p-gutter-sm sm:p-gutter-md rounded-lg border border-light-outline-variant bg-light-surface-container-lowest hover:border-light-primary transition-colors duration-state-change flex items-center justify-between gap-gutter-sm sm:gap-gutter-md">
-              <div class="flex items-center gap-gutter-sm sm:gap-gutter-md min-w-0">
-                <span data-design-text-token="label-lg" class="w-12 h-10 sm:w-14 sm:h-11 rounded-md bg-light-secondary-container text-light-on-secondary-container font-label text-label-lg flex items-center justify-center shrink-0">STU</span>
-                <div class="flex flex-col min-w-0">
-                  <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Student Weekly Pass</span>
-                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Valid Student ID &amp; Aadhaar · 50% concession</span>
-                </div>
-              </div>
-              <span data-design-text-token="headline-sm" class="font-headline text-title-md sm:text-headline-sm text-light-on-surface tabular-nums shrink-0">₹840<span class="text-body-md text-light-on-surface-variant font-body">/week</span></span>
-            </button>
-          </div>
-
-          <div class="p-gutter-sm sm:p-gutter-md rounded-md bg-light-surface-container-low text-light-on-surface-variant flex items-start gap-gutter-sm">
-            <span class="material-symbols-outlined text-title-md mt-0.5 shrink-0" aria-hidden="true">schedule</span>
-            <p data-design-text-token="body-md" class="font-body text-body-md">Weekly passes activate on first scan and stay valid for 7 consecutive days across all municipal and feeder routes.</p>
-          </div>
-        </div>
-
-        <!-- ================= Monthly Panel ================= -->
-        <div role="tabpanel" id="panel-monthly-category" aria-labelledby="tab-monthly-category" data-category-panel="monthly" class="flex flex-col gap-gutter-md" style="display: none;">
-          <div class="flex flex-wrap items-center justify-between gap-gutter-xs">
-            <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Monthly Passes</span>
-            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Valid for 30 days</span>
-          </div>
-
-          <div class="flex flex-col gap-gutter-sm">
-            <button type="button" onclick="selectPass(this)" data-pass-name="Regular Monthly Pass" data-price="3600" data-discount="0" data-validity="Valid 30 Days" class="pass-option w-full text-left p-gutter-sm sm:p-gutter-md rounded-lg border border-light-outline-variant bg-light-surface-container-lowest hover:border-light-primary transition-colors duration-state-change flex items-center justify-between gap-gutter-sm sm:gap-gutter-md">
-              <div class="flex items-center gap-gutter-sm sm:gap-gutter-md min-w-0">
-                <span data-design-text-token="label-lg" class="w-12 h-10 sm:w-14 sm:h-11 rounded-md bg-light-surface-container-low text-light-primary font-label text-label-lg flex items-center justify-center shrink-0">MO</span>
-                <div class="flex flex-col min-w-0">
-                  <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Regular Monthly Pass</span>
-                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">All citizens · Thirty days of unlimited city travel</span>
-                </div>
-              </div>
-              <span data-design-text-token="headline-sm" class="font-headline text-title-md sm:text-headline-sm text-light-on-surface tabular-nums shrink-0">₹3,600<span class="text-body-md text-light-on-surface-variant font-body">/mo</span></span>
-            </button>
-
-            <button type="button" onclick="selectPass(this)" data-pass-name="Senior Monthly Pass" data-price="3000" data-discount="0" data-validity="Valid 30 Days" class="pass-option w-full text-left p-gutter-sm sm:p-gutter-md rounded-lg border border-light-outline-variant bg-light-surface-container-lowest hover:border-light-primary transition-colors duration-state-change flex items-center justify-between gap-gutter-sm sm:gap-gutter-md">
-              <div class="flex items-center gap-gutter-sm sm:gap-gutter-md min-w-0">
-                <span data-design-text-token="label-lg" class="w-12 h-10 sm:w-14 sm:h-11 rounded-md bg-warning-container text-on-warning-container font-label text-label-lg flex items-center justify-center shrink-0">SNR</span>
-                <div class="flex flex-col min-w-0">
-                  <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Senior Monthly Pass</span>
-                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Age 60+ with Aadhaar · All city routes</span>
-                </div>
-              </div>
-              <span data-design-text-token="headline-sm" class="font-headline text-title-md sm:text-headline-sm text-light-on-surface tabular-nums shrink-0">₹3,000<span class="text-body-md text-light-on-surface-variant font-body">/mo</span></span>
-            </button>
-
-            <button type="button" onclick="selectPass(this)" data-pass-name="Student Monthly Pass" data-price="600" data-discount="70" data-concession="Govt. Student Concession" data-validity="Valid 30 Days" class="pass-option w-full text-left p-gutter-sm sm:p-gutter-md rounded-lg border border-light-outline-variant bg-light-surface-container-lowest hover:border-light-primary transition-colors duration-state-change flex items-center justify-between gap-gutter-sm sm:gap-gutter-md">
-              <div class="flex items-center gap-gutter-sm sm:gap-gutter-md min-w-0">
-                <span data-design-text-token="label-lg" class="w-12 h-10 sm:w-14 sm:h-11 rounded-md bg-light-secondary-container text-light-on-secondary-container font-label text-label-lg flex items-center justify-center shrink-0">STU</span>
-                <div class="flex flex-col min-w-0">
-                  <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Student Monthly Pass</span>
-                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">UG / PG scholars · Aadhaar &amp; student ID verified</span>
-                </div>
-              </div>
-              <span data-design-text-token="headline-sm" class="font-headline text-title-md sm:text-headline-sm text-light-on-surface tabular-nums shrink-0">₹600<span class="text-body-md text-light-on-surface-variant font-body">/mo</span></span>
-            </button>
-          </div>
-
-          <div class="p-gutter-sm sm:p-gutter-md rounded-md bg-light-surface-container-low text-light-on-surface-variant flex items-start gap-gutter-sm">
-            <span class="material-symbols-outlined text-title-md mt-0.5 shrink-0" aria-hidden="true">schedule</span>
-            <p data-design-text-token="body-md" class="font-body text-body-md">Monthly passes activate on first scan and remain valid for 30 consecutive days, including metro feeder connections.</p>
           </div>
         </div>
       </div>
-
-      <!-- Right: Instant Pass Apply & UPI Checkout -->
-      <aside id="apply" class="lg:col-span-5 bg-light-surface-container-lowest border border-light-outline-variant rounded-xl overflow-hidden shadow-sm flex flex-col">
-        <div class="bg-light-secondary text-light-on-secondary p-gutter-md sm:p-gutter-lg flex flex-wrap items-start sm:items-center justify-between gap-gutter-sm sm:gap-gutter-md">
-          <div class="flex flex-col gap-gutter-xs min-w-0">
-            <span data-design-text-token="label-md" class="font-label text-label-md text-light-secondary-container uppercase tracking-wider">Selected E-Pass</span>
-            <h3 id="selected-tier-title" data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-secondary">Undergraduate (UG Candidates)</h3>
-            <span data-design-text-token="body-md" class="font-body text-body-md text-light-secondary-container">All city routes • Non-AC &amp; AC Electric Fleet</span>
-          </div>
-          <span id="validity-pill" data-design-text-token="label-md" class="px-3 py-1 rounded-full bg-light-on-secondary/15 text-light-on-secondary font-label text-label-md shrink-0 whitespace-nowrap">Valid 30 Days</span>
-        </div>
-
-        <form class="p-gutter-md sm:p-gutter-lg flex flex-col gap-gutter-md" onsubmit="event.preventDefault();document.getElementById('pay-cta-text').textContent='Payment request sent — approve it in your UPI app';">
-          <label class="flex flex-col gap-gutter-xs">
-            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface uppercase">Full Name *</span>
-            <input type="text" value="Rahul R. Sharma" class="w-full px-gutter-md py-2.5 rounded-DEFAULT bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-body text-body-md focus:bg-light-surface-container-lowest focus:border-light-primary focus-visible:ring-2 focus-visible:ring-light-primary focus:outline-none">
-          </label>
-
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
-            <label class="flex flex-col gap-gutter-xs">
-              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface uppercase">Phone Number *</span>
-              <input type="tel" value="+91 98765 43210" class="w-full px-gutter-md py-2.5 rounded-DEFAULT bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-mono text-mono-md tabular-nums focus:bg-light-surface-container-lowest focus:border-light-primary focus-visible:ring-2 focus-visible:ring-light-primary focus:outline-none">
-            </label>
-            <label class="flex flex-col gap-gutter-xs">
-              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface uppercase">Aadhaar Number *</span>
-              <input type="text" value="5421 XXXX XXXX 9012" class="w-full px-gutter-md py-2.5 rounded-DEFAULT bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-mono text-mono-md tabular-nums focus:bg-light-surface-container-lowest focus:border-light-primary focus-visible:ring-2 focus-visible:ring-light-primary focus:outline-none">
-            </label>
-          </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
-            <label class="flex flex-col gap-gutter-xs">
-              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface uppercase">From (Home Stop)</span>
-              <select class="w-full px-gutter-md py-2.5 rounded-DEFAULT bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-body text-body-md focus:bg-light-surface-container-lowest focus:border-light-primary focus-visible:ring-2 focus-visible:ring-light-primary focus:outline-none">
-                <option>South Campus Colony</option>
-                <option>Central Metro Station</option>
-                <option>North Gate Terminal</option>
-              </select>
-            </label>
-            <label class="flex flex-col gap-gutter-xs">
-              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface uppercase">To (Institution)</span>
-              <select class="w-full px-gutter-md py-2.5 rounded-DEFAULT bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-body text-body-md focus:bg-light-surface-container-lowest focus:border-light-primary focus-visible:ring-2 focus-visible:ring-light-primary focus:outline-none">
-                <option>City Engineering College</option>
-                <option>University Main Campus</option>
-                <option>Govt. Polytechnic Hub</option>
-              </select>
-            </label>
-          </div>
-
-          <!-- Fare Breakdown -->
-          <div id="payment" class="p-gutter-sm sm:p-gutter-md rounded-lg bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-gutter-xs">
-            <div class="flex items-center justify-between gap-gutter-sm">
-              <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Standard Pass Tariff</span>
-              <span id="fare-base" data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums shrink-0">₹600.00</span>
-            </div>
-            <div id="fare-concession-row" class="flex items-center justify-between gap-gutter-sm">
-              <span id="fare-concession-label" data-design-text-token="body-md" class="font-body text-body-md text-light-secondary">Govt. Student Concession (70%)</span>
-              <span id="fare-discount" data-design-text-token="mono-md" class="font-mono text-mono-md text-light-secondary tabular-nums shrink-0">-₹420.00</span>
-            </div>
-            <div class="pt-gutter-xs mt-gutter-xs border-t border-light-outline-variant flex items-center justify-between gap-gutter-sm">
-              <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Amount Payable</span>
-              <span id="fare-total" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-secondary tabular-nums shrink-0">₹180</span>
-            </div>
-          </div>
-
-          <!-- Instant UPI Auto-Detection Strip -->
-          <div class="p-gutter-sm sm:p-gutter-md rounded-lg bg-light-inverse-surface text-light-inverse-on-surface flex flex-col sm:flex-row sm:items-center sm:justify-between gap-gutter-sm sm:gap-gutter-md">
-            <div class="flex items-center gap-gutter-sm sm:gap-gutter-md min-w-0">
-              <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-md bg-light-surface-container-lowest text-light-on-surface flex items-center justify-center shrink-0">
-                <span class="material-symbols-outlined text-headline-sm sm:text-headline-md" aria-hidden="true">qr_code_2</span>
-              </div>
-              <div class="flex flex-col min-w-0">
-                <span data-design-text-token="label-md" class="font-label text-label-md text-light-secondary-container">UPI Auto-Detection</span>
-                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-inverse-on-surface truncate">transitpass@icici</span>
-              </div>
-            </div>
-            <span data-design-text-token="label-md" class="font-label text-label-md text-light-inverse-primary sm:text-right">GPay · PhonePe · Paytm</span>
-          </div>
-
-          <button data-component-id="button-secondary-pay" data-component-type="button" data-component-variant="secondary" type="submit" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-md bg-light-secondary text-light-on-secondary shadow-sm hover:bg-brand-emerald focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-secondary focus-visible:ring-offset-2 transition-colors duration-state-change ease-state-change">
-            <span class="material-symbols-outlined text-title-md" aria-hidden="true">lock</span>
-            <span id="pay-cta-text" data-design-text-token="label-lg" class="font-label text-label-lg tabular-nums">Proceed to Payment (₹180)</span>
-          </button>
-        </form>
-      </aside>
-
     </section>
 
-    <!-- Section 3: Updates & Fleet Highlights + About E-Bus Pass Portal -->
-    <section id="about" class="scroll-mt-20 grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch">
+    <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-gutter-md items-stretch">
+      <a href="about.html" class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg shadow-sm hover:border-light-primary hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change flex flex-col gap-gutter-sm">
+        <div class="w-10 h-10 rounded-md bg-light-surface-container-low text-brand-blue flex items-center justify-center"><span class="material-symbols-outlined text-headline-sm" aria-hidden="true">info</span></div>
+        <div class="flex flex-col gap-gutter-xs"><h2 class="font-title text-title-md text-light-on-surface">About</h2><p class="font-body text-body-md text-light-on-surface-variant">Learn about the E-Bus Pass portal and our green transit initiative.</p></div>
+      </a>
+      <a href="apply.html" class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg shadow-sm hover:border-light-primary hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change flex flex-col gap-gutter-sm">
+        <div class="w-10 h-10 rounded-md bg-light-surface-container-low text-brand-blue flex items-center justify-center"><span class="material-symbols-outlined text-headline-sm" aria-hidden="true">edit_document</span></div>
+        <div class="flex flex-col gap-gutter-xs"><h2 class="font-title text-title-md text-light-on-surface">Apply &amp; Pay</h2><p class="font-body text-body-md text-light-on-surface-variant">Submit your application and pay securely via UPI.</p></div>
+      </a>
+      <a href="categories.html" class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg shadow-sm hover:border-light-primary hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change flex flex-col gap-gutter-sm">
+        <div class="w-10 h-10 rounded-md bg-light-surface-container-low text-brand-blue flex items-center justify-center"><span class="material-symbols-outlined text-headline-sm" aria-hidden="true">category</span></div>
+        <div class="flex flex-col gap-gutter-xs"><h2 class="font-title text-title-md text-light-on-surface">Categories</h2><p class="font-body text-body-md text-light-on-surface-variant">Browse student, daily, weekly, and monthly pass options.</p></div>
+      </a>
+      <a href="feedback.html" class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg shadow-sm hover:border-light-primary hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change flex flex-col gap-gutter-sm">
+        <div class="w-10 h-10 rounded-md bg-light-secondary-container text-light-on-secondary-container flex items-center justify-center"><span class="material-symbols-outlined text-headline-sm" aria-hidden="true">rate_review</span></div>
+        <div class="flex flex-col gap-gutter-xs"><h2 class="font-title text-title-md text-light-on-surface">Feedback</h2><p class="font-body text-body-md text-light-on-surface-variant">Share your experience and help us improve the service.</p></div>
+      </a>
+      <a href="contact.html" class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg shadow-sm hover:border-light-primary hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change flex flex-col gap-gutter-sm">
+        <div class="w-10 h-10 rounded-md bg-light-surface-container-low text-brand-blue flex items-center justify-center"><span class="material-symbols-outlined text-headline-sm" aria-hidden="true">support_agent</span></div>
+        <div class="flex flex-col gap-gutter-xs"><h2 class="font-title text-title-md text-light-on-surface">Contact Us</h2><p class="font-body text-body-md text-light-on-surface-variant">Get help from the E-Bus Pass support team.</p></div>
+      </a>
+      <a href="my-passes.html" class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg shadow-sm hover:border-light-primary hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change flex flex-col gap-gutter-sm">
+        <div class="w-10 h-10 rounded-md bg-light-surface-container-low text-brand-blue flex items-center justify-center"><span class="material-symbols-outlined text-headline-sm" aria-hidden="true">confirmation_number</span></div>
+        <div class="flex flex-col gap-gutter-xs"><h2 class="font-title text-title-md text-light-on-surface">My Passes</h2><p class="font-body text-body-md text-light-on-surface-variant">View and manage your active bus passes.</p></div>
+      </a>
+    </section>
 
-      <article id="updates" class="lg:col-span-6 bg-light-surface-container-lowest border border-light-outline-variant rounded-xl overflow-hidden shadow-sm flex flex-col">
-        <div class="relative">
-          <img src="https://images.unsplash.com/photo-1570125909232-eb263c188f7e?auto=format&fit=crop&w=1200&q=75" alt="New zero-emission electric buses at the city corridor" class="w-full h-56 sm:h-64 object-cover" loading="lazy">
-          <span data-design-text-token="label-md" class="absolute bottom-3 right-3 px-3 py-1 rounded-full bg-light-secondary text-light-on-secondary font-label text-label-md">100% Electric</span>
+    <!-- How it works -->
+    <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-gutter-lg shadow-sm">
+      <div class="flex flex-col gap-gutter-xs mb-gutter-md">
+        <span data-design-text-token="label-md" class="font-label text-label-md text-light-secondary uppercase tracking-wider">Simple &amp; fast</span>
+        <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">How it works</h2>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Get your digital bus pass in three easy steps.</p>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md">
+        <div class="p-gutter-md rounded-lg bg-light-surface-container-low flex flex-col gap-gutter-sm">
+          <div class="w-10 h-10 rounded-full bg-brand-blue text-light-on-primary flex items-center justify-center font-label text-label-lg">1</div>
+          <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Choose a pass</h3>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Pick the category that fits you—student, daily, weekly, or monthly.</p>
         </div>
-        <div class="p-gutter-lg flex flex-col gap-gutter-sm flex-1">
-          <div class="flex items-center justify-between gap-gutter-sm">
-            <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">Updates &amp; Fleet Highlights</h2>
-            <span data-design-text-token="label-md" class="px-2.5 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-md">5 Updates</span>
-          </div>
-          <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">New Zero-Emission E-Buses Added</h3>
-          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
-            35 new air-conditioned zero-emission shuttles are now active across university lines and metro feeder corridors with live GPS tracking.
-          </p>
+        <div class="p-gutter-md rounded-lg bg-light-surface-container-low flex flex-col gap-gutter-sm">
+          <div class="w-10 h-10 rounded-full bg-brand-blue text-light-on-primary flex items-center justify-center font-label text-label-lg">2</div>
+          <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Apply &amp; pay</h3>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Fill in your details and pay securely using UPI or supported payment options.</p>
         </div>
-      </article>
+        <div class="p-gutter-md rounded-lg bg-light-surface-container-low flex flex-col gap-gutter-sm">
+          <div class="w-10 h-10 rounded-full bg-brand-blue text-light-on-primary flex items-center justify-center font-label text-label-lg">3</div>
+          <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Scan &amp; ride</h3>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Show your QR pass while boarding and travel paperless across routes.</p>
+        </div>
+      </div>
+    </section>
 
-      <article id="support" class="lg:col-span-6 bg-light-surface-container-lowest border border-light-outline-variant rounded-xl overflow-hidden shadow-sm flex flex-col">
-        <div class="relative">
-          <img src="https://chargedevs.com/wp-content/uploads/2024/01/AdobeStock_305433246.jpg" alt="E-Bus Pass portal and transit illustration" class="w-full h-56 sm:h-64 object-cover" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('bg-light-surface-container')">
-          <span data-design-text-token="label-md" class="absolute bottom-3 left-3 px-3 py-1 rounded-full bg-light-inverse-surface text-light-inverse-on-surface font-label text-label-md">City Clean Air Green Transit Initiative</span>
+    <!-- Why choose -->
+    <section class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md">
+      <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex items-start gap-gutter-md">
+        <div class="w-10 h-10 rounded-md bg-light-secondary-container text-light-on-secondary-container flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">eco</span>
         </div>
-        <div class="p-gutter-lg flex flex-col gap-gutter-sm flex-1">
-          <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">About E-Bus Pass Portal</h2>
-          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
-            The City &amp; College E-Bus Pass Portal is an integrated digital ticketing infrastructure built to provide paperless, economical, and seamless mass transit access across academic clusters and urban corridors—linking Aadhaar verification with instant conductor QR validation.
-          </p>
+        <div class="flex flex-col gap-gutter-xs">
+          <h3 class="font-title text-title-md text-light-on-surface">Green &amp; paperless</h3>
+          <p class="font-body text-body-md text-light-on-surface-variant">Support clean-air transit with a fully digital pass—no printing, no queues.</p>
         </div>
-      </article>
-
+      </div>
+      <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex items-start gap-gutter-md">
+        <div class="w-10 h-10 rounded-md bg-light-surface-container-low text-brand-blue flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">verified_user</span>
+        </div>
+        <div class="flex flex-col gap-gutter-xs">
+          <h3 class="font-title text-title-md text-light-on-surface">Secure &amp; verified</h3>
+          <p class="font-body text-body-md text-light-on-surface-variant">Aadhaar-linked verification and QR validation keep your pass safe and authentic.</p>
+        </div>
+      </div>
+      <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex items-start gap-gutter-md">
+        <div class="w-10 h-10 rounded-md bg-warning-container text-on-warning-container flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">savings</span>
+        </div>
+        <div class="flex flex-col gap-gutter-xs">
+          <h3 class="font-title text-title-md text-light-on-surface">Affordable fares</h3>
+          <p class="font-body text-body-md text-light-on-surface-variant">Student concessions and pass plans that make daily commuting economical.</p>
+        </div>
+      </div>
     </section>
 
   </main>
@@ -831,6 +495,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     const tabInactiveClasses = ['text-light-on-surface-variant', 'hover:text-light-on-surface', 'hover:bg-light-surface-container'];
 
     function selectPass(btn) {
+      if (!btn) return;
       const name = btn.dataset.passName;
       const basePrice = Number(btn.dataset.price);
       const discountPct = Number(btn.dataset.discount || 0);
@@ -848,14 +513,18 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       const discount = Math.round(basePrice * (discountPct / 100));
       const total = basePrice - discount;
 
-      document.getElementById('selected-tier-title').textContent = name;
-      document.getElementById('fare-base').textContent = '₹' + basePrice.toFixed(2);
-      document.getElementById('fare-concession-label').textContent = concession + ' (' + discountPct + '%)';
-      document.getElementById('fare-discount').textContent = '-₹' + discount.toFixed(2);
-      document.getElementById('fare-concession-row').style.display = hasDiscount ? '' : 'none';
-      document.getElementById('fare-total').textContent = '₹' + total;
-      document.getElementById('pay-cta-text').textContent = 'Proceed to Payment (₹' + total + ')';
-      document.getElementById('validity-pill').textContent = validity;
+      const setText = (id, value) => { const el = document.getElementById(id); if (el) el.textContent = value; };
+      setText('selected-tier-title', name);
+      setText('fare-base', '₹' + basePrice.toFixed(2));
+      setText('fare-concession-label', concession + ' (' + discountPct + '%)');
+      setText('fare-discount', '-₹' + discount.toFixed(2));
+      const row = document.getElementById('fare-concession-row');
+      if (row) row.style.display = hasDiscount ? '' : 'none';
+      setText('fare-total', '₹' + total);
+      setText('pay-cta-text', 'Proceed to Payment (₹' + total + ')');
+      setText('validity-pill', validity);
+
+      try { localStorage.setItem('ebus-selected-pass', JSON.stringify({ name, basePrice, discountPct, concession, validity })); } catch (_) {}
     }
 
     function activateCategory(key, options = {}) {
@@ -1049,3 +718,5 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
 
 </body></html>
+
+

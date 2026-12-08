@@ -1,0 +1,761 @@
+﻿<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>E-Bus Pass — About</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-blue': '#1447E6',
+        'brand-emerald': '#0B894C',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'light-primary': '#0032B6',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1447E6',
+        'light-on-primary-container': '#C9D0FF',
+        'light-secondary': '#006D3B',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#8DF9B0',
+        'light-on-secondary-container': '#00743F',
+        'light-tertiary': '#811F00',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#AA2C00',
+        'light-on-tertiary-container': '#FFC6B6',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FBF8FF',
+        'light-on-background': '#1A1B24',
+        'light-surface': '#FBF8FF',
+        'light-surface-dim': '#D9D9E6',
+        'light-surface-bright': '#FBF8FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F3F2FF',
+        'light-surface-container': '#EDEDFA',
+        'light-surface-container-high': '#E8E7F4',
+        'light-surface-container-highest': '#E2E1EE',
+        'light-on-surface': '#1A1B24',
+        'light-surface-variant': '#E0E1F5',
+        'light-on-surface-variant': '#434655',
+        'light-outline': '#747687',
+        'light-outline-variant': '#C4C5D8',
+        'light-inverse-surface': '#2E3039',
+        'light-inverse-on-surface': '#F0EFFD',
+        'light-inverse-primary': '#B9C3FF',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#B9C3FF',
+        'dark-on-primary': '#002388',
+        'dark-primary-container': '#1447E6',
+        'dark-on-primary-container': '#C9D0FF',
+        'dark-secondary': '#71DC95',
+        'dark-on-secondary': '#00391C',
+        'dark-secondary-container': '#03864A',
+        'dark-on-secondary-container': '#F6FFF4',
+        'dark-tertiary': '#FFB5A0',
+        'dark-on-tertiary': '#601500',
+        'dark-tertiary-container': '#AA2C00',
+        'dark-on-tertiary-container': '#FFC6B6',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#11131C',
+        'dark-on-background': '#E2E1EE',
+        'dark-surface': '#11131C',
+        'dark-surface-dim': '#11131C',
+        'dark-surface-bright': '#373942',
+        'dark-surface-container-lowest': '#0C0E16',
+        'dark-surface-container-low': '#1A1B24',
+        'dark-surface-container': '#1E1F28',
+        'dark-surface-container-high': '#282933',
+        'dark-surface-container-highest': '#33343E',
+        'dark-on-surface': '#E2E1EE',
+        'dark-surface-variant': '#434655',
+        'dark-on-surface-variant': '#C4C5D8',
+        'dark-outline': '#8E90A1',
+        'dark-outline-variant': '#434655',
+        'dark-inverse-surface': '#E2E1EE',
+        'dark-inverse-on-surface': '#2E3039',
+        'dark-inverse-primary': '#1C4BEA',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Wix Madefor Display"', 'sans-serif'],
+        'headline': ['"Wix Madefor Display"', 'sans-serif'],
+        'title': ['"Radio Canada Big"', 'sans-serif'],
+        'body': ['"Radio Canada Big"', 'sans-serif'],
+        'label': ['"Radio Canada Big"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@600;700&amp;family=Radio+Canada+Big:wght@400;600;700&amp;family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+  <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2 focus:rounded-md focus:bg-light-surface-container-lowest focus:text-light-primary focus:shadow-lg">Skip to main content</a>
+
+  <!-- Top Navigation Shell -->
+  <header class="bg-light-surface-container-lowest border-b border-light-outline-variant sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-gutter-lg lg:px-page-margin">
+      <div class="h-16 flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md min-w-0">
+          <div class="w-10 h-10 rounded-md bg-brand-blue text-light-on-primary flex items-center justify-center shrink-0 overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&fit=crop&w=1200&q=75" alt="E-Bus fleet" class="w-full h-full object-cover" loading="lazy" onerror="this.style.display='none'">
+          </div>
+          <div class="flex flex-col min-w-0">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-secondary uppercase tracking-wider">Smart Transit</span>
+            <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface truncate">E-Bus Pass</span>
+          </div>
+        </div>
+
+        <nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-gutter-sm">
+          <a href="portal.html" class="inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded-DEFAULT text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container-low font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">home</span>
+            <span data-design-text-token="label-lg">Home</span>
+          </a>
+          <a href="about.html" class="inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded-DEFAULT bg-light-surface-container-low text-light-primary font-label text-label-lg transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">About</span>
+          </a>
+          <a href="apply.html" class="inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded-DEFAULT text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container-low font-label text-label-lg transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Apply &amp; Pay</span>
+          </a>
+          <a href="categories.html" class="inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded-DEFAULT text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container-low font-label text-label-lg transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Categories</span>
+          </a>
+          <a href="feedback.html" class="inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded-DEFAULT text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container-low font-label text-label-lg transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Feedback</span>
+          </a>
+          <a href="contact.html" class="inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded-DEFAULT text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container-low font-label text-label-lg transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Contact Us</span>
+          </a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-sm sm:gap-gutter-md">
+          <a href="login.html" aria-label="Sign out" title="Sign out" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change shrink-0">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">logout</span>
+          </a>
+          <button id="profile-menu-button" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="profile-sidebar" aria-label="Open profile menu" class="flex items-center gap-gutter-sm pl-gutter-sm pr-1 py-1 border-l border-light-outline-variant rounded-full text-left hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change min-w-0">
+            <img data-profile-avatar src="https://images.unsplash.com/photo-1633332755192-727a05c4013d?auto=format&fit=crop&w=96&h=96&q=70" alt="Rahul R. Sharma profile photo" class="w-9 h-9 rounded-full object-cover border border-light-outline-variant shrink-0" onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2096%2096'%3E%3Crect%20width%3D'96'%20height%3D'96'%20fill%3D'%23EDEDFA'%2F%3E%3Ccircle%20cx%3D'48'%20cy%3D'38'%20r%3D'18'%20fill%3D'%23C4C5D8'%2F%3E%3Cellipse%20cx%3D'48'%20cy%3D'96'%20rx%3D'34'%20ry%3D'28'%20fill%3D'%23C4C5D8'%2F%3E%3C%2Fsvg%3E'">
+            <div class="hidden sm:flex flex-col min-w-0">
+              <span id="header-profile-name" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface truncate">Rahul R. Sharma</span>
+              <span id="header-profile-id" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant truncate">UG Student &bull; STU2024891</span>
+            </div>
+            <span class="material-symbols-outlined hidden sm:inline text-title-md text-light-on-surface-variant" aria-hidden="true">expand_more</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile nav -->
+      <nav aria-label="Mobile Navigation" class="md:hidden flex items-center gap-gutter-xs pb-3 overflow-x-auto">
+        <a href="portal.html" class="inline-flex items-center gap-gutter-xs px-3 py-2 rounded-DEFAULT text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-md whitespace-nowrap">
+          <span class="material-symbols-outlined text-body-lg" aria-hidden="true">home</span>
+          <span>Home</span>
+        </a>
+        <a href="about.html" class="inline-flex items-center px-3 py-2 rounded-DEFAULT bg-light-surface-container-low text-light-primary font-label text-label-md whitespace-nowrap">About</a>
+        <a href="apply.html" class="inline-flex items-center px-3 py-2 rounded-DEFAULT text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-md whitespace-nowrap">Apply &amp; Pay</a>
+        <a href="categories.html" class="inline-flex items-center px-3 py-2 rounded-DEFAULT text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-md whitespace-nowrap">Categories</a>
+        <a href="feedback.html" class="inline-flex items-center px-3 py-2 rounded-DEFAULT text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-md whitespace-nowrap">Feedback</a>
+        <a href="contact.html" class="inline-flex items-center px-3 py-2 rounded-DEFAULT text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-md whitespace-nowrap">Contact Us</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ================= Profile Sidebar ================= -->
+  <div id="profile-sidebar-backdrop" class="fixed inset-0 z-40 bg-light-scrim/50 opacity-0 pointer-events-none transition-opacity duration-300" aria-hidden="true"></div>
+
+  <aside id="profile-sidebar" role="dialog" aria-modal="true" aria-labelledby="profile-sidebar-title" aria-hidden="true" inert class="fixed inset-y-0 right-0 z-50 w-80 max-w-[90vw] bg-light-surface-container-lowest border-l border-light-outline-variant shadow-xl flex flex-col translate-x-full transition-transform duration-300 ease-surface-enter">
+    <header class="px-gutter-md sm:px-gutter-lg py-gutter-md border-b border-light-outline-variant flex items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm min-w-0">
+        <img data-profile-avatar src="https://images.unsplash.com/photo-1633332755192-727a05c4013d?auto=format&fit=crop&w=96&h=96&q=70" alt="Rahul R. Sharma profile photo" class="w-11 h-11 rounded-full object-cover border border-light-outline-variant shrink-0" onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2096%2096'%3E%3Crect%20width%3D'96'%20height%3D'96'%20fill%3D'%23EDEDFA'%2F%3E%3Ccircle%20cx%3D'48'%20cy%3D'38'%20r%3D'18'%20fill%3D'%23C4C5D8'%2F%3E%3Cellipse%20cx%3D'48'%20cy%3D'96'%20rx%3D'34'%20ry%3D'28'%20fill%3D'%23C4C5D8'%2F%3E%3C%2Fsvg%3E'">
+        <div class="flex flex-col min-w-0">
+          <h2 id="profile-sidebar-title" data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface truncate">Rahul R. Sharma</h2>
+          <span id="profile-sidebar-id" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant truncate">UG Student · STU2024891</span>
+        </div>
+      </div>
+      <button id="profile-sidebar-close" type="button" aria-label="Close profile menu" class="inline-flex items-center justify-center w-10 h-10 shrink-0 rounded-full text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+      </button>
+    </header>
+
+    <div class="flex-1 overflow-y-auto px-gutter-md sm:px-gutter-lg py-gutter-md flex flex-col gap-gutter-md">
+      <!-- Active pass summary -->
+      <a href="my-passes.html" class="p-gutter-md rounded-lg bg-brand-blue text-light-on-primary flex flex-col gap-gutter-xs hover:bg-light-primary transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+        <span data-design-text-token="label-md" class="font-label text-label-md text-light-primary-container uppercase tracking-wider">Active Pass</span>
+        <span data-design-text-token="title-md" class="font-title text-title-md">Campus Shuttle • Green Line</span>
+        <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-primary-container tabular-nums">#EBP-2026-UG-8832</span>
+      </a>
+
+      <!-- Account -->
+      <nav aria-label="Account menu" class="flex flex-col gap-gutter-xs">
+        <p data-design-text-token="label-md" class="px-3 pt-1 font-label text-label-md text-light-on-surface-variant uppercase tracking-wider">Account</p>
+        <a href="my-passes.html" class="profile-menu-item w-full inline-flex items-center gap-gutter-md px-3 py-2.5 rounded-lg font-label text-label-lg text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+          <span class="material-symbols-outlined text-title-md text-light-on-surface-variant" aria-hidden="true">confirmation_number</span>
+          <span class="flex-1 text-left">My Passes</span>
+          <span class="material-symbols-outlined text-title-md text-light-outline" aria-hidden="true">chevron_right</span>
+        </a>
+        <button type="button" data-profile-action="Saved Places" class="profile-menu-item w-full inline-flex items-center gap-gutter-md px-3 py-2.5 rounded-lg font-label text-label-lg text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+          <span class="material-symbols-outlined text-title-md text-light-on-surface-variant" aria-hidden="true">bookmark</span>
+          <span class="flex-1 text-left">Saved Places</span>
+          <span class="material-symbols-outlined text-title-md text-light-outline" aria-hidden="true">chevron_right</span>
+        </button>
+        <a href="apply.html#payment" class="profile-menu-item w-full inline-flex items-center gap-gutter-md px-3 py-2.5 rounded-lg font-label text-label-lg text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+          <span class="material-symbols-outlined text-title-md text-light-on-surface-variant" aria-hidden="true">credit_card</span>
+          <span class="flex-1 text-left">Payment Methods</span>
+          <span class="material-symbols-outlined text-title-md text-light-outline" aria-hidden="true">chevron_right</span>
+        </a>
+        <a href="account-settings.html" class="profile-menu-item w-full inline-flex items-center gap-gutter-md px-3 py-2.5 rounded-lg font-label text-label-lg text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+          <span class="material-symbols-outlined text-title-md text-light-on-surface-variant" aria-hidden="true">manage_accounts</span>
+          <span class="flex-1 text-left">Account Settings</span>
+          <span class="material-symbols-outlined text-title-md text-light-outline" aria-hidden="true">chevron_right</span>
+        </a>
+      </nav>
+
+      <!-- Preferences -->
+      <nav aria-label="Preference menu" class="flex flex-col gap-gutter-xs">
+        <p data-design-text-token="label-md" class="px-3 pt-1 font-label text-label-md text-light-on-surface-variant uppercase tracking-wider">Preferences</p>
+        <div>
+          <button type="button" data-submenu-target="profile-language-submenu" aria-expanded="false" aria-controls="profile-language-submenu" class="w-full inline-flex items-start gap-gutter-md px-3 py-2.5 rounded-lg font-label text-label-lg text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+            <span class="material-symbols-outlined text-title-md text-light-on-surface-variant mt-0.5" aria-hidden="true">language</span>
+            <span class="flex flex-1 flex-col min-w-0 text-left">
+              <span>Change Language</span>
+              <span id="profile-language-value" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">English</span>
+            </span>
+            <span class="profile-submenu-chevron material-symbols-outlined text-title-md text-light-outline mt-0.5 transition-transform" aria-hidden="true">expand_more</span>
+          </button>
+          <div id="profile-language-submenu" class="hidden flex-col gap-gutter-xs pt-gutter-xs pl-10">
+            <button type="button" data-language-option="English" class="profile-submenu-option w-full text-left px-3 py-2 rounded-DEFAULT font-label text-label-lg text-light-on-surface hover:bg-light-surface-container-low transition-colors">English</button>
+            <button type="button" data-language-option="हिन्दी" class="profile-submenu-option w-full text-left px-3 py-2 rounded-DEFAULT font-label text-label-lg text-light-on-surface hover:bg-light-surface-container-low transition-colors">हिन्दी (Hindi)</button>
+            <button type="button" data-language-option="मराठी" class="profile-submenu-option w-full text-left px-3 py-2 rounded-DEFAULT font-label text-label-lg text-light-on-surface hover:bg-light-surface-container-low transition-colors">मराठी (Marathi)</button>
+            <button type="button" data-language-option="தமிழ்" class="profile-submenu-option w-full text-left px-3 py-2 rounded-DEFAULT font-label text-label-lg text-light-on-surface hover:bg-light-surface-container-low transition-colors">தமிழ் (Tamil)</button>
+            <button type="button" data-language-option="తెలుగు" class="profile-submenu-option w-full text-left px-3 py-2 rounded-DEFAULT font-label text-label-lg text-light-on-surface hover:bg-light-surface-container-low transition-colors">తెలుగు (Telugu)</button>
+            <button type="button" data-language-option="ಕನ್ನಡ" class="profile-submenu-option w-full text-left px-3 py-2 rounded-DEFAULT font-label text-label-lg text-light-on-surface hover:bg-light-surface-container-low transition-colors">ಕನ್ನಡ (Kannada)</button>
+            <button type="button" data-language-option="বাংলা" class="profile-submenu-option w-full text-left px-3 py-2 rounded-DEFAULT font-label text-label-lg text-light-on-surface hover:bg-light-surface-container-low transition-colors">বাংলা (Bengali)</button>
+          </div>
+        </div>
+
+        <a href="switch-city.html" class="profile-menu-item w-full inline-flex items-start gap-gutter-md px-3 py-2.5 rounded-lg font-label text-label-lg text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+          <span class="material-symbols-outlined text-title-md text-light-on-surface-variant mt-0.5" aria-hidden="true">location_city</span>
+          <span class="flex flex-1 flex-col min-w-0 text-left">
+            <span>Switch City</span>
+            <span id="profile-city-value" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Mumbai</span>
+          </span>
+          <span class="material-symbols-outlined text-title-md text-light-outline mt-0.5" aria-hidden="true">chevron_right</span>
+        </a>
+
+        <a href="about.html#updates" class="profile-menu-item w-full inline-flex items-center gap-gutter-md px-3 py-2.5 rounded-lg font-label text-label-lg text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+          <span class="material-symbols-outlined text-title-md text-light-on-surface-variant" aria-hidden="true">notifications</span>
+          <span class="flex-1 text-left">Notifications</span>
+          <span class="material-symbols-outlined text-title-md text-light-outline" aria-hidden="true">chevron_right</span>
+        </a>
+      </nav>
+
+      <!-- Support & Legal -->
+      <nav aria-label="Support and legal menu" class="flex flex-col gap-gutter-xs">
+        <p data-design-text-token="label-md" class="px-3 pt-1 font-label text-label-md text-light-on-surface-variant uppercase tracking-wider">Support &amp; Legal</p>
+        <a href="contact.html" class="profile-menu-item w-full inline-flex items-center gap-gutter-md px-3 py-2.5 rounded-lg font-label text-label-lg text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+          <span class="material-symbols-outlined text-title-md text-light-on-surface-variant" aria-hidden="true">help</span>
+          <span class="flex-1 text-left">Help &amp; Support</span>
+          <span class="material-symbols-outlined text-title-md text-light-outline" aria-hidden="true">chevron_right</span>
+        </a>
+        <button type="button" data-profile-action="Privacy Policy" class="profile-menu-item w-full inline-flex items-center gap-gutter-md px-3 py-2.5 rounded-lg font-label text-label-lg text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+          <span class="material-symbols-outlined text-title-md text-light-on-surface-variant" aria-hidden="true">privacy_tip</span>
+          <span class="flex-1 text-left">Privacy Policy</span>
+          <span class="material-symbols-outlined text-title-md text-light-outline" aria-hidden="true">chevron_right</span>
+        </button>
+      </nav>
+    </div>
+
+    <footer class="p-gutter-md sm:p-gutter-lg border-t border-light-outline-variant">
+      <a href="login.html" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-2.5 rounded-md border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-title-md text-light-error" aria-hidden="true">logout</span>
+        <span data-design-text-token="label-lg" class="font-label text-label-lg">Sign Out</span>
+      </a>
+      <p id="profile-footer-id" data-design-text-token="body-md" class="mt-gutter-sm text-center font-body text-body-md text-light-on-surface-variant">E-Bus Pass v2.6 · STU2024891</p>
+    </footer>
+  </aside>
+
+  <div id="profile-toast" role="status" aria-live="polite" class="fixed bottom-6 left-1/2 z-[60] -translate-x-1/2 translate-y-2 px-gutter-lg py-2.5 rounded-full bg-light-inverse-surface text-light-inverse-on-surface font-label text-label-lg shadow-lg opacity-0 pointer-events-none transition-all duration-300"></div>
+
+  <main id="main-content" class="flex-1 max-w-7xl w-full mx-auto px-gutter-md sm:px-gutter-lg lg:px-page-margin py-gutter-lg sm:py-gutter-xl flex flex-col gap-gutter-lg sm:gap-section">
+
+    <!-- About: hero/intro -->
+    <section id="about" class="scroll-mt-20 bg-light-surface-container-lowest border border-light-outline-variant rounded-xl overflow-hidden shadow-sm">
+      <div class="grid grid-cols-1 lg:grid-cols-12">
+        <div class="lg:col-span-7 p-gutter-lg sm:p-gutter-xl flex flex-col justify-center gap-gutter-sm">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-secondary uppercase tracking-wider">About the portal</span>
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-md lg:text-headline-lg text-light-on-surface">Making everyday bus travel simpler and greener</h1>
+          <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant max-w-2xl">
+            The City &amp; College E-Bus Pass Portal is a digital platform for applying, renewing, and managing bus passes. It connects students and commuters with affordable, paperless travel across city and campus routes.
+          </p>
+          <div class="mt-gutter-sm flex flex-wrap gap-gutter-sm">
+            <a href="apply.html" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-2.5 rounded-md bg-brand-blue text-light-on-primary font-label text-label-lg hover:bg-light-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">badge</span>
+              <span>Apply for a Pass</span>
+            </a>
+            <a href="categories.html" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-2.5 rounded-md border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-lg hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change">
+              <span>View Categories</span>
+            </a>
+          </div>
+        </div>
+        <div class="lg:col-span-5 relative min-h-[220px] bg-light-surface-container-low">
+          <img src="https://images.unsplash.com/photo-1570125909232-eb263c188f7e?auto=format&fit=crop&w=1200&q=75" alt="Electric city buses on a transit route" class="absolute inset-0 w-full h-full object-cover" loading="lazy">
+          <div class="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent lg:bg-gradient-to-r"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Impact / highlights -->
+    <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md">
+      <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg shadow-sm">
+        <p class="font-headline text-headline-md text-brand-blue">100%</p>
+        <p class="font-label text-label-lg text-light-on-surface mt-gutter-xs">Digital process</p>
+        <p class="font-body text-body-md text-light-on-surface-variant mt-gutter-xs">Apply, pay, and carry your pass on your phone.</p>
+      </div>
+      <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg shadow-sm">
+        <p class="font-headline text-headline-md text-brand-blue">Fast</p>
+        <p class="font-label text-label-lg text-light-on-surface mt-gutter-xs">Quick verification</p>
+        <p class="font-body text-body-md text-light-on-surface-variant mt-gutter-xs">Aadhaar-linked checks and QR-based validation.</p>
+      </div>
+      <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg shadow-sm">
+        <p class="font-headline text-headline-md text-brand-blue">Affordable</p>
+        <p class="font-label text-label-lg text-light-on-surface mt-gutter-xs">Concessions for students</p>
+        <p class="font-body text-body-md text-light-on-surface-variant mt-gutter-xs">Pass options designed for daily campus and city travel.</p>
+      </div>
+      <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg shadow-sm">
+        <p class="font-headline text-headline-md text-brand-blue">Greener</p>
+        <p class="font-label text-label-lg text-light-on-surface mt-gutter-xs">Clean transit support</p>
+        <p class="font-body text-body-md text-light-on-surface-variant mt-gutter-xs">Encouraging public transport through easy access.</p>
+      </div>
+    </section>
+
+    <!-- Section 3: Updates & Fleet Highlights + About E-Bus Pass Portal -->
+    <section class="scroll-mt-20 grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch">
+
+      <article id="updates" class="lg:col-span-6 bg-light-surface-container-lowest border border-light-outline-variant rounded-xl overflow-hidden shadow-sm flex flex-col">
+        <div class="relative">
+          <img src="https://images.unsplash.com/photo-1570125909232-eb263c188f7e?auto=format&fit=crop&w=1200&q=75" alt="New zero-emission electric buses at the city corridor" class="w-full h-56 sm:h-64 object-cover" loading="lazy">
+          <span data-design-text-token="label-md" class="absolute bottom-3 right-3 px-3 py-1 rounded-full bg-light-secondary text-light-on-secondary font-label text-label-md">100% Electric</span>
+        </div>
+        <div class="p-gutter-lg flex flex-col gap-gutter-sm flex-1">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">Updates &amp; Fleet Highlights</h2>
+            <span data-design-text-token="label-md" class="px-2.5 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-md">5 Updates</span>
+          </div>
+          <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">New Zero-Emission E-Buses Added</h3>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+            35 new air-conditioned zero-emission shuttles are now active across university lines and metro feeder corridors with live GPS tracking.
+          </p>
+          <ul class="mt-gutter-xs flex flex-col gap-gutter-xs">
+            <li class="flex items-start gap-gutter-sm font-body text-body-md text-light-on-surface-variant"><span class="material-symbols-outlined text-title-md text-light-secondary mt-0.5" aria-hidden="true">check_circle</span><span>More frequent service on peak-hour campus routes.</span></li>
+            <li class="flex items-start gap-gutter-sm font-body text-body-md text-light-on-surface-variant"><span class="material-symbols-outlined text-title-md text-light-secondary mt-0.5" aria-hidden="true">check_circle</span><span>Live tracking and improved stop information for commuters.</span></li>
+            <li class="flex items-start gap-gutter-sm font-body text-body-md text-light-on-surface-variant"><span class="material-symbols-outlined text-title-md text-light-secondary mt-0.5" aria-hidden="true">check_circle</span><span>Quieter, cleaner rides supporting the city's clean-air goals.</span></li>
+          </ul>
+        </div>
+      </article>
+
+      <article id="support" class="lg:col-span-6 bg-light-surface-container-lowest border border-light-outline-variant rounded-xl overflow-hidden shadow-sm flex flex-col">
+        <div class="relative">
+          <img src="https://chargedevs.com/wp-content/uploads/2024/01/AdobeStock_305433246.jpg" alt="E-Bus Pass portal and transit illustration" class="w-full h-56 sm:h-64 object-cover" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('bg-light-surface-container')">
+          <span data-design-text-token="label-md" class="absolute bottom-3 left-3 px-3 py-1 rounded-full bg-light-inverse-surface text-light-inverse-on-surface font-label text-label-md">City Clean Air Green Transit Initiative</span>
+        </div>
+        <div class="p-gutter-lg flex flex-col gap-gutter-sm flex-1">
+          <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">What the portal offers</h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+            The City &amp; College E-Bus Pass Portal is an integrated digital ticketing platform built to provide paperless, economical, and seamless mass transit access across academic clusters and urban corridors.
+          </p>
+          <ul class="mt-gutter-xs flex flex-col gap-gutter-xs">
+            <li class="flex items-start gap-gutter-sm font-body text-body-md text-light-on-surface-variant"><span class="material-symbols-outlined text-title-md text-light-primary mt-0.5" aria-hidden="true">badge</span><span>Online application and renewal for student and regular passes.</span></li>
+            <li class="flex items-start gap-gutter-sm font-body text-body-md text-light-on-surface-variant"><span class="material-symbols-outlined text-title-md text-light-primary mt-0.5" aria-hidden="true">payments</span><span>Secure UPI payments with clear fare breakdowns.</span></li>
+            <li class="flex items-start gap-gutter-sm font-body text-body-md text-light-on-surface-variant"><span class="material-symbols-outlined text-title-md text-light-primary mt-0.5" aria-hidden="true">qr_code_2</span><span>Instant QR-based pass validation for boarding.</span></li>
+          </ul>
+        </div>
+      </article>
+
+    </section>
+
+    <!-- Mission / values -->
+    <section class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md">
+      <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-sm">
+        <div class="w-10 h-10 rounded-md bg-light-surface-container-low text-brand-blue flex items-center justify-center">
+          <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">target</span>
+        </div>
+        <h3 class="font-title text-title-md text-light-on-surface">Our mission</h3>
+        <p class="font-body text-body-md text-light-on-surface-variant">Provide reliable, affordable, and accessible bus travel for students and citizens through a simple digital experience.</p>
+      </div>
+      <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-sm">
+        <div class="w-10 h-10 rounded-md bg-light-secondary-container text-light-on-secondary-container flex items-center justify-center">
+          <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">groups</span>
+        </div>
+        <h3 class="font-title text-title-md text-light-on-surface">Built for commuters</h3>
+        <p class="font-body text-body-md text-light-on-surface-variant">Designed around real routes and daily needs—from campus shuttles to city corridors—with clear pass options.</p>
+      </div>
+      <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-sm">
+        <div class="w-10 h-10 rounded-md bg-warning-container text-on-warning-container flex items-center justify-center">
+          <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">lock</span>
+        </div>
+        <h3 class="font-title text-title-md text-light-on-surface">Safe &amp; transparent</h3>
+        <p class="font-body text-body-md text-light-on-surface-variant">Secure verification, clear fare breakdowns, and instant digital passes you can trust at every boarding.</p>
+      </div>
+    </section>
+
+    <!-- How it works / commitment -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch">
+      <div class="lg:col-span-7 bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-md text-light-secondary uppercase tracking-wider">How the portal helps</span>
+          <h2 class="font-headline text-headline-sm text-light-on-surface">A smoother pass experience from start to boarding</h2>
+          <p class="font-body text-body-md text-light-on-surface-variant">We’ve simplified the full journey so commuters spend less time on paperwork and more time getting where they need to go.</p>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md">
+          <div class="p-gutter-md rounded-lg bg-light-surface-container-low">
+            <p class="font-label text-label-lg text-light-on-surface">1. Apply online</p>
+            <p class="font-body text-body-md text-light-on-surface-variant mt-gutter-xs">Choose a category and submit details in minutes.</p>
+          </div>
+          <div class="p-gutter-md rounded-lg bg-light-surface-container-low">
+            <p class="font-label text-label-lg text-light-on-surface">2. Verify &amp; pay</p>
+            <p class="font-body text-body-md text-light-on-surface-variant mt-gutter-xs">Secure verification and transparent fare payment.</p>
+          </div>
+          <div class="p-gutter-md rounded-lg bg-light-surface-container-low">
+            <p class="font-label text-label-lg text-light-on-surface">3. Travel with QR</p>
+            <p class="font-body text-body-md text-light-on-surface-variant mt-gutter-xs">Use your digital pass for quick boarding validation.</p>
+          </div>
+        </div>
+      </div>
+      <div class="lg:col-span-5 bg-brand-blue text-light-on-primary rounded-xl p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md">
+        <div class="flex flex-col gap-gutter-sm">
+          <span class="font-label text-label-md text-light-on-primary-container uppercase tracking-wider">Our commitment</span>
+          <h2 class="font-headline text-headline-sm text-light-on-primary">Reliable public transport, powered by simple digital access</h2>
+          <p class="font-body text-body-md text-light-on-primary-container">We’re working with city transit services to make commuting more affordable, transparent, and eco-friendly for everyone.</p>
+        </div>
+        <a href="contact.html" class="inline-flex items-center gap-gutter-xs self-start font-label text-label-lg text-light-on-primary hover:underline">
+          <span>Contact the team</span>
+          <span class="material-symbols-outlined text-body-lg" aria-hidden="true">arrow_forward</span>
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+
+  <script>
+    const navToggle = document.getElementById('nav-toggle');
+    const mobileNav = document.getElementById('mobile-nav');
+    const navToggleIcon = document.getElementById('nav-toggle-icon');
+    const hasMobileNav = Boolean(navToggle && mobileNav && navToggleIcon);
+
+    function setMobileNav(open) {
+      if (!hasMobileNav) return;
+      mobileNav.classList.toggle('hidden', !open);
+      navToggle.setAttribute('aria-expanded', String(open));
+      navToggle.setAttribute('aria-label', open ? 'Close navigation menu' : 'Open navigation menu');
+      navToggleIcon.textContent = open ? 'close' : 'menu';
+    }
+
+    if (hasMobileNav) {
+      navToggle.addEventListener('click', () => {
+        setMobileNav(mobileNav.classList.contains('hidden'));
+      });
+
+      mobileNav.querySelectorAll('a').forEach((link) => {
+        link.addEventListener('click', () => setMobileNav(false));
+      });
+
+      window.addEventListener('resize', () => {
+        if (window.innerWidth >= 1024) {
+          setMobileNav(false);
+        }
+      });
+    }
+
+    const categoryTabs = Array.from(document.querySelectorAll('[data-category]'));
+    const categoryPanels = Array.from(document.querySelectorAll('[data-category-panel]'));
+    const tabActiveClasses = ['bg-brand-blue', 'text-light-on-primary'];
+    const tabInactiveClasses = ['text-light-on-surface-variant', 'hover:text-light-on-surface', 'hover:bg-light-surface-container'];
+
+    function selectPass(btn) {
+      if (!btn) return;
+      const name = btn.dataset.passName;
+      const basePrice = Number(btn.dataset.price);
+      const discountPct = Number(btn.dataset.discount || 0);
+      const concession = btn.dataset.concession || 'Concession';
+      const validity = btn.dataset.validity || 'Valid 30 Days';
+
+      document.querySelectorAll('.pass-option').forEach((el) => {
+        el.classList.remove('border-2', 'border-brand-blue', 'bg-light-surface-container-low');
+        el.classList.add('border', 'border-light-outline-variant', 'bg-light-surface-container-lowest');
+      });
+      btn.classList.remove('border', 'border-light-outline-variant', 'bg-light-surface-container-lowest');
+      btn.classList.add('border-2', 'border-brand-blue', 'bg-light-surface-container-low');
+
+      const hasDiscount = discountPct > 0;
+      const discount = Math.round(basePrice * (discountPct / 100));
+      const total = basePrice - discount;
+
+      const setText = (id, value) => { const el = document.getElementById(id); if (el) el.textContent = value; };
+      setText('selected-tier-title', name);
+      setText('fare-base', '₹' + basePrice.toFixed(2));
+      setText('fare-concession-label', concession + ' (' + discountPct + '%)');
+      setText('fare-discount', '-₹' + discount.toFixed(2));
+      const row = document.getElementById('fare-concession-row');
+      if (row) row.style.display = hasDiscount ? '' : 'none';
+      setText('fare-total', '₹' + total);
+      setText('pay-cta-text', 'Proceed to Payment (₹' + total + ')');
+      setText('validity-pill', validity);
+
+      try { localStorage.setItem('ebus-selected-pass', JSON.stringify({ name, basePrice, discountPct, concession, validity })); } catch (_) {}
+    }
+
+    function activateCategory(key, options = {}) {
+      const { focus = false, selectFirst = false } = options;
+      let activePanel = null;
+
+      categoryTabs.forEach((tab) => {
+        const active = tab.dataset.category === key;
+        tab.setAttribute('aria-selected', String(active));
+        tab.tabIndex = active ? 0 : -1;
+        tabActiveClasses.forEach((cls) => tab.classList.toggle(cls, active));
+        tabInactiveClasses.forEach((cls) => tab.classList.toggle(cls, !active));
+        if (active) {
+          if (focus) tab.focus();
+          activePanel = categoryPanels.find((panel) => panel.dataset.categoryPanel === key);
+        }
+      });
+
+      categoryPanels.forEach((panel) => {
+        panel.style.display = panel.dataset.categoryPanel === key ? '' : 'none';
+      });
+
+      if (selectFirst && activePanel) {
+        const firstPass = activePanel.querySelector('.pass-option');
+        if (firstPass) selectPass(firstPass);
+      }
+    }
+
+    categoryTabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        if (tab.getAttribute('aria-selected') === 'true') return;
+        activateCategory(tab.dataset.category, { selectFirst: true });
+      });
+
+      tab.addEventListener('keydown', (event) => {
+        if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
+        event.preventDefault();
+        const current = categoryTabs.findIndex((item) => item.getAttribute('aria-selected') === 'true');
+        let next = current;
+        if (event.key === 'ArrowRight') next = (current + 1) % categoryTabs.length;
+        if (event.key === 'ArrowLeft') next = (current - 1 + categoryTabs.length) % categoryTabs.length;
+        if (event.key === 'Home') next = 0;
+        if (event.key === 'End') next = categoryTabs.length - 1;
+        activateCategory(categoryTabs[next].dataset.category, { focus: true, selectFirst: true });
+      });
+    });
+
+    /* ================= Profile Sidebar ================= */
+    const profileButton = document.getElementById('profile-menu-button');
+    const profileSidebar = document.getElementById('profile-sidebar');
+    const profileBackdrop = document.getElementById('profile-sidebar-backdrop');
+    const profileClose = document.getElementById('profile-sidebar-close');
+    const profileToast = document.getElementById('profile-toast');
+    let profileToastTimer = null;
+    let lastFocusedElement = null;
+
+    function showProfileToast(message) {
+      profileToast.textContent = message;
+      profileToast.classList.remove('opacity-0', 'translate-y-2');
+      profileToast.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(profileToastTimer);
+      profileToastTimer = setTimeout(() => {
+        profileToast.classList.remove('opacity-100', 'translate-y-0');
+        profileToast.classList.add('opacity-0', 'translate-y-2');
+      }, 2200);
+    }
+
+    function setSidebar(open) {
+      profileSidebar.classList.toggle('translate-x-full', !open);
+      profileSidebar.setAttribute('aria-hidden', String(!open));
+      profileSidebar.inert = !open;
+      profileButton.setAttribute('aria-expanded', String(open));
+      profileButton.setAttribute('aria-label', open ? 'Close profile menu' : 'Open profile menu');
+      profileBackdrop.classList.toggle('opacity-0', !open);
+      profileBackdrop.classList.toggle('pointer-events-none', !open);
+      document.body.classList.toggle('overflow-hidden', open);
+
+      if (open) {
+        lastFocusedElement =
+          document.activeElement && document.activeElement !== document.body
+            ? document.activeElement
+            : profileButton;
+        profileClose.focus();
+      } else if (lastFocusedElement) {
+        lastFocusedElement.focus();
+        lastFocusedElement = null;
+      }
+    }
+
+    profileButton.addEventListener('click', () => {
+      setSidebar(profileSidebar.getAttribute('aria-hidden') === 'true');
+    });
+    profileClose.addEventListener('click', () => setSidebar(false));
+    profileBackdrop.addEventListener('click', () => setSidebar(false));
+
+    profileSidebar.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => setSidebar(false));
+    });
+
+    profileSidebar.addEventListener('keydown', (event) => {
+      if (event.key !== 'Tab') return;
+      const focusable = Array.from(
+        profileSidebar.querySelectorAll('button:not([disabled]), a[href], [tabindex]:not([tabindex="-1"])')
+      ).filter((el) => el.offsetParent !== null);
+      if (!focusable.length) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    });
+
+    // Collapsible language / city submenus
+    profileSidebar.querySelectorAll('[data-submenu-target]').forEach((trigger) => {
+      trigger.addEventListener('click', () => {
+        const submenu = document.getElementById(trigger.dataset.submenuTarget);
+        const expanded = trigger.getAttribute('aria-expanded') === 'true';
+        trigger.setAttribute('aria-expanded', String(!expanded));
+        submenu.classList.toggle('hidden', expanded);
+        submenu.classList.toggle('flex', !expanded);
+        const chevron = trigger.querySelector('.profile-submenu-chevron');
+        if (chevron) chevron.classList.toggle('rotate-180', !expanded);
+      });
+    });
+
+    profileSidebar.querySelectorAll('[data-language-option]').forEach((option) => {
+      option.addEventListener('click', () => {
+        document.getElementById('profile-language-value').textContent = option.dataset.languageOption;
+        showProfileToast('Language changed to ' + option.dataset.languageOption);
+      });
+    });
+
+    profileSidebar.querySelectorAll('[data-city-option]').forEach((option) => {
+      option.addEventListener('click', () => {
+        document.getElementById('profile-city-value').textContent = option.dataset.cityOption;
+        showProfileToast('City switched to ' + option.dataset.cityOption);
+      });
+    });
+
+    profileSidebar.querySelectorAll('[data-profile-action]').forEach((item) => {
+      item.addEventListener('click', () => {
+        showProfileToast(item.dataset.profileAction + ' — coming soon');
+      });
+    });
+
+    // Escape closes the sidebar first, then the mobile nav
+    document.addEventListener('keydown', (event) => {
+      if (event.key !== 'Escape') return;
+      if (profileSidebar.getAttribute('aria-hidden') === 'false') {
+        setSidebar(false);
+      } else if (hasMobileNav && !mobileNav.classList.contains('hidden')) {
+        setMobileNav(false);
+      }
+    });
+
+    // Reflect city / profile saved from the account pages
+    try {
+      const savedCity = JSON.parse(localStorage.getItem('ebus-city') || 'null');
+      if (savedCity) {
+        const cityValue = document.getElementById('profile-city-value');
+        if (cityValue) cityValue.textContent = savedCity;
+      }
+
+      const savedProfile = JSON.parse(localStorage.getItem('ebus-profile') || 'null');
+      if (savedProfile) {
+        if (savedProfile.fullName) {
+          document.querySelectorAll('#header-profile-name, #profile-sidebar-title').forEach((el) => {
+            el.textContent = savedProfile.fullName;
+          });
+        }
+        if (savedProfile.studentId) {
+          const headerId = document.getElementById('header-profile-id');
+          if (headerId) headerId.textContent = 'UG Student · ' + savedProfile.studentId;
+          const sidebarId = document.getElementById('profile-sidebar-id');
+          if (sidebarId) sidebarId.textContent = 'UG Student · ' + savedProfile.studentId;
+          const footerId = document.getElementById('profile-footer-id');
+          if (footerId) footerId.textContent = 'E-Bus Pass v2.6 · ' + savedProfile.studentId;
+        }
+        if (savedProfile.avatar) {
+          document.querySelectorAll('[data-profile-avatar]').forEach((img) => {
+            img.src = savedProfile.avatar;
+          });
+        }
+      }
+    } catch (_) {}
+  </script>
+
+
+</body></html>
+
+
