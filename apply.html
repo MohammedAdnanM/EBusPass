@@ -283,14 +283,14 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             </span>
             <span class="profile-submenu-chevron material-symbols-outlined text-title-md text-light-outline mt-0.5 transition-transform" aria-hidden="true">expand_more</span>
           </button>
-          <div id="profile-language-submenu" class="hidden flex-col gap-gutter-xs pt-gutter-xs pl-10">
-            <button type="button" data-language-option="English" class="profile-submenu-option w-full text-left px-3 py-2 rounded-DEFAULT font-label text-label-lg text-light-on-surface hover:bg-light-surface-container-low transition-colors">English</button>
-            <button type="button" data-language-option="हिन्दी" class="profile-submenu-option w-full text-left px-3 py-2 rounded-DEFAULT font-label text-label-lg text-light-on-surface hover:bg-light-surface-container-low transition-colors">हिन्दी (Hindi)</button>
-            <button type="button" data-language-option="मराठी" class="profile-submenu-option w-full text-left px-3 py-2 rounded-DEFAULT font-label text-label-lg text-light-on-surface hover:bg-light-surface-container-low transition-colors">मराठी (Marathi)</button>
-            <button type="button" data-language-option="தமிழ்" class="profile-submenu-option w-full text-left px-3 py-2 rounded-DEFAULT font-label text-label-lg text-light-on-surface hover:bg-light-surface-container-low transition-colors">தமிழ் (Tamil)</button>
-            <button type="button" data-language-option="తెలుగు" class="profile-submenu-option w-full text-left px-3 py-2 rounded-DEFAULT font-label text-label-lg text-light-on-surface hover:bg-light-surface-container-low transition-colors">తెలుగు (Telugu)</button>
-            <button type="button" data-language-option="ಕನ್ನಡ" class="profile-submenu-option w-full text-left px-3 py-2 rounded-DEFAULT font-label text-label-lg text-light-on-surface hover:bg-light-surface-container-low transition-colors">ಕನ್ನಡ (Kannada)</button>
-            <button type="button" data-language-option="বাংলা" class="profile-submenu-option w-full text-left px-3 py-2 rounded-DEFAULT font-label text-label-lg text-light-on-surface hover:bg-light-surface-container-low transition-colors">বাংলা (Bengali)</button>
+                    <div id="profile-language-submenu" class="hidden flex-col gap-gutter-xs pt-gutter-xs pl-10">
+            <button type="button" data-lang-code="en" data-language-option="English" class="profile-submenu-option w-full text-left px-3 py-2 rounded-DEFAULT font-label text-label-lg text-light-on-surface hover:bg-light-surface-container-low transition-colors">English</button>
+            <button type="button" data-lang-code="hi" data-language-option="हिन्दी" class="profile-submenu-option w-full text-left px-3 py-2 rounded-DEFAULT font-label text-label-lg text-light-on-surface hover:bg-light-surface-container-low transition-colors">हिन्दी (Hindi)</button>
+            <button type="button" data-lang-code="mr" data-language-option="मराठी" class="profile-submenu-option w-full text-left px-3 py-2 rounded-DEFAULT font-label text-label-lg text-light-on-surface hover:bg-light-surface-container-low transition-colors">मराठी (Marathi)</button>
+            <button type="button" data-lang-code="ta" data-language-option="தமிழ்" class="profile-submenu-option w-full text-left px-3 py-2 rounded-DEFAULT font-label text-label-lg text-light-on-surface hover:bg-light-surface-container-low transition-colors">தமிழ் (Tamil)</button>
+            <button type="button" data-lang-code="te" data-language-option="తెలుగు" class="profile-submenu-option w-full text-left px-3 py-2 rounded-DEFAULT font-label text-label-lg text-light-on-surface hover:bg-light-surface-container-low transition-colors">తెలుగు (Telugu)</button>
+            <button type="button" data-lang-code="kn" data-language-option="ಕನ್ನಡ" class="profile-submenu-option w-full text-left px-3 py-2 rounded-DEFAULT font-label text-label-lg text-light-on-surface hover:bg-light-surface-container-low transition-colors">ಕನ್ನಡ (Kannada)</button>
+            <button type="button" data-lang-code="bn" data-language-option="বাংলা" class="profile-submenu-option w-full text-left px-3 py-2 rounded-DEFAULT font-label text-label-lg text-light-on-surface hover:bg-light-surface-container-low transition-colors">বাংলা (Bengali)</button>
           </div>
         </div>
 
@@ -404,27 +404,27 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <span id="validity-pill" data-design-text-token="label-md" class="px-3 py-1 rounded-full bg-light-on-secondary/15 text-light-on-secondary font-label text-label-md shrink-0 whitespace-nowrap">Valid 30 Days</span>
         </div>
 
-        <form class="p-gutter-md sm:p-gutter-lg flex flex-col gap-gutter-md" onsubmit="event.preventDefault();document.getElementById('pay-cta-text').textContent='Payment request sent — approve it in your UPI app';">
+        <form id="apply-form" class="p-gutter-md sm:p-gutter-lg flex flex-col gap-gutter-md">
           <label class="flex flex-col gap-gutter-xs">
             <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface uppercase">Full Name *</span>
-            <input type="text" value="Rahul R. Sharma" class="w-full px-gutter-md py-2.5 rounded-DEFAULT bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-body text-body-md focus:bg-light-surface-container-lowest focus:border-light-primary focus-visible:ring-2 focus-visible:ring-light-primary focus:outline-none">
+            <input id="apply-name" name="fullName" type="text" value="Rahul R. Sharma" required class="w-full px-gutter-md py-2.5 rounded-DEFAULT bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-body text-body-md focus:bg-light-surface-container-lowest focus:border-light-primary focus-visible:ring-2 focus-visible:ring-light-primary focus:outline-none">
           </label>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
             <label class="flex flex-col gap-gutter-xs">
               <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface uppercase">Phone Number *</span>
-              <input type="tel" value="+91 98765 43210" class="w-full px-gutter-md py-2.5 rounded-DEFAULT bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-mono text-mono-md tabular-nums focus:bg-light-surface-container-lowest focus:border-light-primary focus-visible:ring-2 focus-visible:ring-light-primary focus:outline-none">
+              <input id="apply-phone" name="phone" type="tel" value="+91 98765 43210" required class="w-full px-gutter-md py-2.5 rounded-DEFAULT bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-mono text-mono-md tabular-nums focus:bg-light-surface-container-lowest focus:border-light-primary focus-visible:ring-2 focus-visible:ring-light-primary focus:outline-none">
             </label>
             <label class="flex flex-col gap-gutter-xs">
               <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface uppercase">Aadhaar Number *</span>
-              <input type="text" value="5421 XXXX XXXX 9012" class="w-full px-gutter-md py-2.5 rounded-DEFAULT bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-mono text-mono-md tabular-nums focus:bg-light-surface-container-lowest focus:border-light-primary focus-visible:ring-2 focus-visible:ring-light-primary focus:outline-none">
+              <input id="apply-aadhaar" name="aadhaar" type="text" value="5421 XXXX XXXX 9012" required class="w-full px-gutter-md py-2.5 rounded-DEFAULT bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-mono text-mono-md tabular-nums focus:bg-light-surface-container-lowest focus:border-light-primary focus-visible:ring-2 focus-visible:ring-light-primary focus:outline-none">
             </label>
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
             <label class="flex flex-col gap-gutter-xs">
               <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface uppercase">From (Home Stop)</span>
-              <select class="w-full px-gutter-md py-2.5 rounded-DEFAULT bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-body text-body-md focus:bg-light-surface-container-lowest focus:border-light-primary focus-visible:ring-2 focus-visible:ring-light-primary focus:outline-none">
+              <select id="apply-from" class="w-full px-gutter-md py-2.5 rounded-DEFAULT bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-body text-body-md focus:bg-light-surface-container-lowest focus:border-light-primary focus-visible:ring-2 focus-visible:ring-light-primary focus:outline-none">
                 <option>South Campus Colony</option>
                 <option>Central Metro Station</option>
                 <option>North Gate Terminal</option>
@@ -432,7 +432,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             </label>
             <label class="flex flex-col gap-gutter-xs">
               <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface uppercase">To (Institution)</span>
-              <select class="w-full px-gutter-md py-2.5 rounded-DEFAULT bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-body text-body-md focus:bg-light-surface-container-lowest focus:border-light-primary focus-visible:ring-2 focus-visible:ring-light-primary focus:outline-none">
+              <select id="apply-to" class="w-full px-gutter-md py-2.5 rounded-DEFAULT bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-body text-body-md focus:bg-light-surface-container-lowest focus:border-light-primary focus-visible:ring-2 focus-visible:ring-light-primary focus:outline-none">
                 <option>City Engineering College</option>
                 <option>University Main Campus</option>
                 <option>Govt. Polytechnic Hub</option>
@@ -470,7 +470,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <span data-design-text-token="label-md" class="font-label text-label-md text-light-inverse-primary sm:text-right">GPay · PhonePe · Paytm</span>
           </div>
 
-          <button data-component-id="button-secondary-pay" data-component-type="button" data-component-variant="secondary" type="submit" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-md bg-light-secondary text-light-on-secondary shadow-sm hover:bg-brand-emerald focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-secondary focus-visible:ring-offset-2 transition-colors duration-state-change ease-state-change">
+          <p id="apply-status" class="hidden font-body text-body-md rounded-md border px-gutter-md py-gutter-sm" aria-live="polite"></p>
+          <button id="apply-submit" data-component-id="button-secondary-pay" data-component-type="button" data-component-variant="secondary" type="submit" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-md bg-light-secondary text-light-on-secondary shadow-sm hover:bg-brand-emerald focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-secondary focus-visible:ring-offset-2 transition-colors duration-state-change ease-state-change">
             <span class="material-symbols-outlined text-title-md" aria-hidden="true">lock</span>
             <span id="pay-cta-text" data-design-text-token="label-lg" class="font-label text-label-lg tabular-nums">Proceed to Payment (₹180)</span>
           </button>
@@ -681,15 +682,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         if (chevron) chevron.classList.toggle('rotate-180', !expanded);
       });
     });
-
-    profileSidebar.querySelectorAll('[data-language-option]').forEach((option) => {
-      option.addEventListener('click', () => {
-        document.getElementById('profile-language-value').textContent = option.dataset.languageOption;
-        showProfileToast('Language changed to ' + option.dataset.languageOption);
-      });
-    });
-
-    profileSidebar.querySelectorAll('[data-city-option]').forEach((option) => {
+profileSidebar.querySelectorAll('[data-city-option]').forEach((option) => {
       option.addEventListener('click', () => {
         document.getElementById('profile-city-value').textContent = option.dataset.cityOption;
         showProfileToast('City switched to ' + option.dataset.cityOption);
@@ -761,9 +754,48 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         }
       }
     } catch (_) {}
+
+    // Backend: submit application
+    (function(){
+      const form = document.getElementById('apply-form');
+      const status = document.getElementById('apply-status');
+      if (!form) return;
+      function showStatus(msg, kind) {
+        status.textContent = msg;
+        status.className = 'font-body text-body-md rounded-md border px-gutter-md py-gutter-sm ' + (kind==='error' ? 'bg-light-error-container text-light-on-error-container border-light-error/20' : 'bg-light-secondary-container text-light-on-secondary-container border-light-secondary/20');
+      }
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const pass = (()=>{ try { return JSON.parse(localStorage.getItem('ebus-selected-pass')||'null'); } catch(_) { return null; } })() || {};
+        const amountText = (document.getElementById('fare-total')?.textContent || '').replace(/[^0-9.]/g,'');
+        const payload = {
+          fullName: document.getElementById('apply-name').value.trim(),
+          phone: document.getElementById('apply-phone').value.trim(),
+          aadhaar: document.getElementById('apply-aadhaar').value.trim(),
+          fromStop: document.getElementById('apply-from').value,
+          toStop: document.getElementById('apply-to').value,
+          passName: (document.getElementById('selected-tier-title')?.textContent || pass.name || 'E-Bus Pass').trim(),
+          amount: Number(amountText || pass.basePrice || 0)
+        };
+        const btn = document.getElementById('apply-submit');
+        const cta = document.getElementById('pay-cta-text');
+        btn.disabled = true; cta.textContent = 'Submitting...';
+        try {
+          const res = await window.EBusAPI.submitApplication(payload);
+          showStatus('Application submitted (' + (res.application && res.application.id) + '). Payment request sent ? approve it in your UPI app.', 'success');
+          cta.textContent = 'Payment request sent';
+        } catch (err) {
+          showStatus(err.message || 'Could not submit application. Make sure the server is running (npm start).', 'error');
+          cta.textContent = 'Proceed to Payment';
+          btn.disabled = false;
+        }
+      });
+    })();
   </script>
 
 
+  <script src="api.js"></script>
+  <script src="lang.js"></script>
 </body></html>
 
 

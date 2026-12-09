@@ -283,14 +283,14 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             </span>
             <span class="profile-submenu-chevron material-symbols-outlined text-title-md text-light-outline mt-0.5 transition-transform" aria-hidden="true">expand_more</span>
           </button>
-          <div id="profile-language-submenu" class="hidden flex-col gap-gutter-xs pt-gutter-xs pl-10">
-            <button type="button" data-language-option="English" class="profile-submenu-option w-full text-left px-3 py-2 rounded-DEFAULT font-label text-label-lg text-light-on-surface hover:bg-light-surface-container-low transition-colors">English</button>
-            <button type="button" data-language-option="हिन्दी" class="profile-submenu-option w-full text-left px-3 py-2 rounded-DEFAULT font-label text-label-lg text-light-on-surface hover:bg-light-surface-container-low transition-colors">हिन्दी (Hindi)</button>
-            <button type="button" data-language-option="मराठी" class="profile-submenu-option w-full text-left px-3 py-2 rounded-DEFAULT font-label text-label-lg text-light-on-surface hover:bg-light-surface-container-low transition-colors">मराठी (Marathi)</button>
-            <button type="button" data-language-option="தமிழ்" class="profile-submenu-option w-full text-left px-3 py-2 rounded-DEFAULT font-label text-label-lg text-light-on-surface hover:bg-light-surface-container-low transition-colors">தமிழ் (Tamil)</button>
-            <button type="button" data-language-option="తెలుగు" class="profile-submenu-option w-full text-left px-3 py-2 rounded-DEFAULT font-label text-label-lg text-light-on-surface hover:bg-light-surface-container-low transition-colors">తెలుగు (Telugu)</button>
-            <button type="button" data-language-option="ಕನ್ನಡ" class="profile-submenu-option w-full text-left px-3 py-2 rounded-DEFAULT font-label text-label-lg text-light-on-surface hover:bg-light-surface-container-low transition-colors">ಕನ್ನಡ (Kannada)</button>
-            <button type="button" data-language-option="বাংলা" class="profile-submenu-option w-full text-left px-3 py-2 rounded-DEFAULT font-label text-label-lg text-light-on-surface hover:bg-light-surface-container-low transition-colors">বাংলা (Bengali)</button>
+                    <div id="profile-language-submenu" class="hidden flex-col gap-gutter-xs pt-gutter-xs pl-10">
+            <button type="button" data-lang-code="en" data-language-option="English" class="profile-submenu-option w-full text-left px-3 py-2 rounded-DEFAULT font-label text-label-lg text-light-on-surface hover:bg-light-surface-container-low transition-colors">English</button>
+            <button type="button" data-lang-code="hi" data-language-option="हिन्दी" class="profile-submenu-option w-full text-left px-3 py-2 rounded-DEFAULT font-label text-label-lg text-light-on-surface hover:bg-light-surface-container-low transition-colors">हिन्दी (Hindi)</button>
+            <button type="button" data-lang-code="mr" data-language-option="मराठी" class="profile-submenu-option w-full text-left px-3 py-2 rounded-DEFAULT font-label text-label-lg text-light-on-surface hover:bg-light-surface-container-low transition-colors">मराठी (Marathi)</button>
+            <button type="button" data-lang-code="ta" data-language-option="தமிழ்" class="profile-submenu-option w-full text-left px-3 py-2 rounded-DEFAULT font-label text-label-lg text-light-on-surface hover:bg-light-surface-container-low transition-colors">தமிழ் (Tamil)</button>
+            <button type="button" data-lang-code="te" data-language-option="తెలుగు" class="profile-submenu-option w-full text-left px-3 py-2 rounded-DEFAULT font-label text-label-lg text-light-on-surface hover:bg-light-surface-container-low transition-colors">తెలుగు (Telugu)</button>
+            <button type="button" data-lang-code="kn" data-language-option="ಕನ್ನಡ" class="profile-submenu-option w-full text-left px-3 py-2 rounded-DEFAULT font-label text-label-lg text-light-on-surface hover:bg-light-surface-container-low transition-colors">ಕನ್ನಡ (Kannada)</button>
+            <button type="button" data-lang-code="bn" data-language-option="বাংলা" class="profile-submenu-option w-full text-left px-3 py-2 rounded-DEFAULT font-label text-label-lg text-light-on-surface hover:bg-light-surface-container-low transition-colors">বাংলা (Bengali)</button>
           </div>
         </div>
 
@@ -354,15 +354,15 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             </div>
           </div>
 
-          <form class="flex flex-col gap-gutter-md" onsubmit="event.preventDefault(); this.querySelector('[data-feedback-status]').textContent='Thanks for your feedback! We appreciate your time.'; this.reset();">
+          <form id="feedback-form" class="flex flex-col gap-gutter-md">
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
               <label class="flex flex-col gap-gutter-xs">
                 <span class="font-label text-label-lg text-light-on-surface">Name (optional)</span>
-                <input type="text" placeholder="Your name" class="w-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-2.5 font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:outline-none focus:ring-2 focus:ring-light-primary">
+                <input id="feedback-name" type="text" placeholder="Your name" class="w-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-2.5 font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:outline-none focus:ring-2 focus:ring-light-primary">
               </label>
               <label class="flex flex-col gap-gutter-xs">
                 <span class="font-label text-label-lg text-light-on-surface">Topic</span>
-                <select class="w-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-2.5 font-body text-body-md text-light-on-surface focus:outline-none focus:ring-2 focus:ring-light-primary">
+                <select id="feedback-topic" class="w-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-2.5 font-body text-body-md text-light-on-surface focus:outline-none focus:ring-2 focus:ring-light-primary">
                   <option>General feedback</option>
                   <option>Application / Apply &amp; Pay</option>
                   <option>Pass categories &amp; pricing</option>
@@ -375,7 +375,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
             <label class="flex flex-col gap-gutter-xs">
               <span class="font-label text-label-lg text-light-on-surface">Your feedback</span>
-              <textarea rows="5" required placeholder="Tell us what worked well or what we can improve..." class="w-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-3 font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:outline-none focus:ring-2 focus:ring-light-primary"></textarea>
+              <textarea id="feedback-message" rows="5" required placeholder="Tell us what worked well or what we can improve..." class="w-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-3 font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:outline-none focus:ring-2 focus:ring-light-primary"></textarea>
             </label>
 
             <div class="flex flex-wrap items-center gap-gutter-sm">
@@ -610,15 +610,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         if (chevron) chevron.classList.toggle('rotate-180', !expanded);
       });
     });
-
-    profileSidebar.querySelectorAll('[data-language-option]').forEach((option) => {
-      option.addEventListener('click', () => {
-        document.getElementById('profile-language-value').textContent = option.dataset.languageOption;
-        showProfileToast('Language changed to ' + option.dataset.languageOption);
-      });
-    });
-
-    profileSidebar.querySelectorAll('[data-city-option]').forEach((option) => {
+profileSidebar.querySelectorAll('[data-city-option]').forEach((option) => {
       option.addEventListener('click', () => {
         document.getElementById('profile-city-value').textContent = option.dataset.cityOption;
         showProfileToast('City switched to ' + option.dataset.cityOption);
@@ -671,9 +663,31 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         }
       }
     } catch (_) {}
+
+    (function(){
+      const form = document.getElementById('feedback-form');
+      if (!form) return;
+      const statusEl = form.querySelector('[data-feedback-status]');
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        statusEl.textContent = 'Submitting...';
+        try {
+          await window.EBusAPI.submitFeedback({
+            name: document.getElementById('feedback-name').value.trim(),
+            topic: document.getElementById('feedback-topic').value,
+            message: document.getElementById('feedback-message').value.trim()
+          });
+          statusEl.textContent = 'Thanks for your feedback! It was saved.';
+          form.reset();
+        } catch (err) {
+          statusEl.textContent = err.message || 'Could not submit feedback. Make sure the server is running (npm start).';
+        }
+      });
+    })();
+
   </script>
-
-
+  <script src="api.js"></script>
+  <script src="lang.js"></script>
 </body></html>
 
 

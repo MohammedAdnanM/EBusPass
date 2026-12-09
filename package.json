@@ -1,0 +1,11 @@
+﻿{
+  "name": "ebus-site",
+  "version": "1.0.0",
+  "private": true,
+  "description": "E-Bus Pass web portal with a simple Node.js backend",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  }
+}

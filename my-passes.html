@@ -1,9 +1,9 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>My Passes — E-Bus Pass</title>
+  <title>My Passes â€” E-Bus Pass</title>
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
   <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
 globalThis.tailwind = globalThis.tailwind || {};
@@ -152,7 +152,7 @@ globalThis.tailwind.config = {
           <span class="material-symbols-outlined text-title-md" aria-hidden="true">confirmation_number</span>
           <span>My Passes</span>
         </a>
-        <button type="button" data-toast="Saved Places — coming soon" class="inline-flex items-center gap-gutter-sm px-3 py-2.5 rounded-lg text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg whitespace-nowrap transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+        <button type="button" data-toast="Saved Places â€” coming soon" class="inline-flex items-center gap-gutter-sm px-3 py-2.5 rounded-lg text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg whitespace-nowrap transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
           <span class="material-symbols-outlined text-title-md" aria-hidden="true">bookmark</span>
           <span>Saved Places</span>
         </button>
@@ -196,7 +196,7 @@ globalThis.tailwind.config = {
           </div>
           <div class="col-span-2 lg:col-span-1 p-gutter-md sm:p-gutter-lg rounded-xl bg-light-surface-container-lowest border border-light-outline-variant flex flex-col gap-gutter-xs">
             <span class="font-label text-label-md text-light-on-surface-variant uppercase tracking-wider">Total Paid</span>
-            <span id="stat-total" class="font-headline text-headline-md sm:text-headline-lg text-light-on-surface tabular-nums">₹0</span>
+            <span id="stat-total" class="font-headline text-headline-md sm:text-headline-lg text-light-on-surface tabular-nums">â‚¹0</span>
           </div>
         </div>
 
@@ -215,7 +215,7 @@ globalThis.tailwind.config = {
 
   <footer class="border-t border-light-outline-variant bg-light-surface-container-lowest">
     <div class="max-w-7xl mx-auto px-gutter-md sm:px-gutter-lg lg:px-page-margin py-gutter-md flex flex-col sm:flex-row sm:items-center sm:justify-between gap-gutter-sm">
-      <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">E-Bus Pass v2.6 · Smart Transit</p>
+      <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">E-Bus Pass v2.6 Â· Smart Transit</p>
       <div class="flex items-center gap-gutter-md">
         <a href="switch-city.html" class="font-label text-label-md text-light-on-surface-variant hover:text-light-on-surface">City: <span id="footer-city">Mumbai</span></a>
         <a href="account-settings.html" class="font-label text-label-md text-light-on-surface-variant hover:text-light-on-surface">Account Settings</a>
@@ -267,7 +267,7 @@ globalThis.tailwind.config = {
       $('#city-label').textContent = city;
       $('#footer-city').textContent = city;
       if (profile && profile.avatar) $('#header-avatar').src = profile.avatar;
-      document.title = 'My Passes — E-Bus Pass';
+      document.title = 'My Passes â€” E-Bus Pass';
 
       const today = new Date();
       today.setHours(0, 0, 0, 0);
@@ -279,14 +279,14 @@ globalThis.tailwind.config = {
           category: 'Student',
           holder: profile.fullName || 'Rahul R. Sharma',
           studentId: profile.studentId || 'STU2024891',
-          route: 'Campus Shuttle · Green Line',
+          route: 'Campus Shuttle Â· Green Line',
           city: 'Mumbai',
           validFrom: '2026-11-12',
           validTo: '2026-12-11',
           price: 180,
           basePrice: 600,
           concession: '70% Govt. Student Concession',
-          payment: 'UPI · ****4821',
+          payment: 'UPI Â· ****4821',
           status: 'active'
         },
         {
@@ -295,14 +295,14 @@ globalThis.tailwind.config = {
           category: 'Student',
           holder: profile.fullName || 'Rahul R. Sharma',
           studentId: profile.studentId || 'STU2024891',
-          route: 'Metro Feeder · Blue Line',
+          route: 'Metro Feeder Â· Blue Line',
           city: 'Mumbai',
           validFrom: '2026-12-01',
           validTo: '2026-12-19',
           price: 420,
           basePrice: 840,
           concession: '50% Student Concession',
-          payment: 'UPI · ****4821',
+          payment: 'UPI Â· ****4821',
           status: 'active'
         },
         {
@@ -311,14 +311,14 @@ globalThis.tailwind.config = {
           category: 'Student',
           holder: profile.fullName || 'Rahul R. Sharma',
           studentId: profile.studentId || 'STU2024891',
-          route: 'Campus Shuttle · Green Line',
+          route: 'Campus Shuttle Â· Green Line',
           city: 'Mumbai',
           validFrom: '2026-10-12',
           validTo: '2026-11-11',
           price: 180,
           basePrice: 600,
           concession: '70% Govt. Student Concession',
-          payment: 'UPI · ****4821',
+          payment: 'UPI Â· ****4821',
           status: 'expired'
         },
         {
@@ -327,14 +327,14 @@ globalThis.tailwind.config = {
           category: 'General',
           holder: profile.fullName || 'Rahul R. Sharma',
           studentId: profile.studentId || 'STU2024891',
-          route: 'City Ordinary · All Routes',
+          route: 'City Ordinary Â· All Routes',
           city: 'Mumbai',
           validFrom: '2026-10-03',
           validTo: '2026-10-03',
           price: 120,
           basePrice: 120,
           concession: '',
-          payment: 'UPI · ****4821',
+          payment: 'UPI Â· ****4821',
           status: 'expired'
         }
       ].map((pass) => {
@@ -344,7 +344,7 @@ globalThis.tailwind.config = {
       });
 
       const formatDate = (iso) => new Date(iso + 'T00:00:00').toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
-      const formatMoney = (value) => '₹' + value.toLocaleString('en-IN');
+      const formatMoney = (value) => 'â‚¹' + value.toLocaleString('en-IN');
 
       let currentFilter = 'all';
 
@@ -389,11 +389,11 @@ globalThis.tailwind.config = {
             + '<dl class="grid grid-cols-2 sm:grid-cols-4 gap-gutter-sm sm:gap-gutter-md pt-gutter-sm border-t border-light-outline-variant">'
             +   '<div class="flex flex-col gap-0.5"><dt class="font-label text-label-md text-light-on-surface-variant uppercase tracking-wider">Holder</dt><dd class="font-body text-body-md text-light-on-surface truncate">' + pass.holder + '</dd></div>'
             +   '<div class="flex flex-col gap-0.5"><dt class="font-label text-label-md text-light-on-surface-variant uppercase tracking-wider">Student ID</dt><dd class="font-body text-body-md text-light-on-surface">' + pass.studentId + '</dd></div>'
-            +   '<div class="flex flex-col gap-0.5"><dt class="font-label text-label-md text-light-on-surface-variant uppercase tracking-wider">Validity</dt><dd class="font-body text-body-md text-light-on-surface">' + formatDate(pass.validFrom) + ' – ' + formatDate(pass.validTo) + '</dd></div>'
+            +   '<div class="flex flex-col gap-0.5"><dt class="font-label text-label-md text-light-on-surface-variant uppercase tracking-wider">Validity</dt><dd class="font-body text-body-md text-light-on-surface">' + formatDate(pass.validFrom) + ' â€“ ' + formatDate(pass.validTo) + '</dd></div>'
             +   '<div class="flex flex-col gap-0.5"><dt class="font-label text-label-md text-light-on-surface-variant uppercase tracking-wider">Payment</dt><dd class="font-body text-body-md text-light-on-surface">' + pass.payment + '</dd></div>'
             + '</dl>'
             + (pass.concession
-              ? '<div class="flex flex-wrap items-center justify-between gap-gutter-sm p-gutter-sm rounded-md bg-light-surface-container-low"><span class="font-body text-body-md text-light-on-surface-variant">Base fare ' + formatMoney(pass.basePrice) + ' · ' + pass.concession + '</span><span class="font-label text-label-md text-light-secondary">You paid ' + formatMoney(pass.price) + '</span></div>'
+              ? '<div class="flex flex-wrap items-center justify-between gap-gutter-sm p-gutter-sm rounded-md bg-light-surface-container-low"><span class="font-body text-body-md text-light-on-surface-variant">Base fare ' + formatMoney(pass.basePrice) + ' Â· ' + pass.concession + '</span><span class="font-label text-label-md text-light-secondary">You paid ' + formatMoney(pass.price) + '</span></div>'
               : '')
             + '<div class="flex flex-wrap items-center justify-end gap-gutter-sm pt-1">'
             +   '<button type="button" data-action="View pass" data-pass="' + pass.id + '" class="inline-flex items-center gap-gutter-xs px-3 py-2 rounded-DEFAULT border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container-low font-label text-label-md transition-colors duration-state-change"><span class="material-symbols-outlined text-title-md" aria-hidden="true">visibility</span>View</button>'
@@ -403,7 +403,7 @@ globalThis.tailwind.config = {
         }).join('');
 
         $$('[data-action]', list).forEach((btn) => {
-          btn.addEventListener('click', () => showToast(btn.dataset.action + ' · ' + btn.dataset.pass + ' — demo action'));
+          btn.addEventListener('click', () => showToast(btn.dataset.action + ' Â· ' + btn.dataset.pass + ' â€” demo action'));
         });
       }
 
@@ -439,5 +439,8 @@ globalThis.tailwind.config = {
       render();
     })();
   </script>
+  <script src="api.js"></script>
+  <script src="lang.js"></script>
 </body>
 </html>
+

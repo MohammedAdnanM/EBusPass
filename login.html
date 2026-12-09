@@ -641,7 +641,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       }
       [adminId, adminDepot, adminPassword].forEach((el) => el.addEventListener('input', () => validateAdmin(false)));
 
-      adminForm.addEventListener('submit', (event) => {
+      adminForm.addEventListener('submit', async (event) => {
         event.preventDefault();
         setFeedback(adminFeedback, '', 'info');
         if (!validateAdmin(true)) {
@@ -651,11 +651,23 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           return;
         }
         try {
-          localStorage.setItem('ebus-remember-admin', JSON.stringify({ username: adminId.value.trim(), remember: rememberAdmin.checked }));
+          localStorage.setItem('ebus-remember-admin', JSON.stringify({ username: adminId.value.trim(), remember: rememberAdmin.checked, depot: adminDepot.value.trim() }));
         } catch (_) {}
-        setLoading(adminSubmit, adminSubmitLabel, true, 'Verifying access…', 'Sign In to Admin Console');
-        setFeedback(adminFeedback, 'Verifying admin credentials…', 'success');
-        setTimeout(() => { window.location.href = 'portal.html'; }, 500);
+        setLoading(adminSubmit, adminSubmitLabel, true, 'Verifying access...', 'Sign In to Admin Console');
+        setFeedback(adminFeedback, 'Verifying admin credentials...', 'info');
+        try {
+          const res = await window.EBusAPI.login({ role: 'admin', username: adminId.value.trim(), password: adminPassword.value, depotCode: adminDepot.value.trim() });
+          if (res && res.user) {
+            try { localStorage.setItem('ebus-profile', JSON.stringify({ fullName: res.user.name || 'Transit Admin', studentId: res.user.depotCode || adminDepot.value.trim(), email: res.user.email || '' })); } catch (_) {}
+            if (res.user.city) try { localStorage.setItem('ebus-city', JSON.stringify(res.user.city)); } catch (_) {}
+            if (res.user.language) try { localStorage.setItem('ebus-language', res.user.language); } catch (_) {}
+          }
+          setFeedback(adminFeedback, 'Signed in successfully. Redirecting...', 'success');
+          setTimeout(() => { window.location.href = 'portal.html'; }, 350);
+        } catch (err) {
+          setFeedback(adminFeedback, err.message || 'Admin login failed. Please try again.', 'error');
+          setLoading(adminSubmit, adminSubmitLabel, false, 'Verifying access...', 'Sign In to Admin Console');
+        }
       });
 
       // Recovery / registration / alt sign-in feedback
@@ -698,12 +710,14 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
       document.getElementById('fill-demo-creds').addEventListener('click', () => {
         studentId.value = 'STU2024891';
-        studentPassword.value = 'demo123';
+        studentPassword.value = 'student123';
         setFieldError(studentId, document.getElementById('student-id-error'), '');
         setFieldError(studentPassword, document.getElementById('student-password-error'), '');
-        setFeedback(studentFeedback, 'Demo credentials filled. Click "Sign In / Access Pass" to continue.', 'info');
+        setFeedback(studentFeedback, 'Demo credentials filled (student: STU2024891 / student123, admin: admin / admin123). Click sign in to continue.', 'info');
         studentPassword.focus({ preventScroll: true });
       });
     })();
   </script>
+  <script src="api.js"></script>
+  <script src="lang.js"></script>
 </body></html>

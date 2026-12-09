@@ -283,14 +283,14 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             </span>
             <span class="profile-submenu-chevron material-symbols-outlined text-title-md text-light-outline mt-0.5 transition-transform" aria-hidden="true">expand_more</span>
           </button>
-          <div id="profile-language-submenu" class="hidden flex-col gap-gutter-xs pt-gutter-xs pl-10">
-            <button type="button" data-language-option="English" class="profile-submenu-option w-full text-left px-3 py-2 rounded-DEFAULT font-label text-label-lg text-light-on-surface hover:bg-light-surface-container-low transition-colors">English</button>
-            <button type="button" data-language-option="हिन्दी" class="profile-submenu-option w-full text-left px-3 py-2 rounded-DEFAULT font-label text-label-lg text-light-on-surface hover:bg-light-surface-container-low transition-colors">हिन्दी (Hindi)</button>
-            <button type="button" data-language-option="मराठी" class="profile-submenu-option w-full text-left px-3 py-2 rounded-DEFAULT font-label text-label-lg text-light-on-surface hover:bg-light-surface-container-low transition-colors">मराठी (Marathi)</button>
-            <button type="button" data-language-option="தமிழ்" class="profile-submenu-option w-full text-left px-3 py-2 rounded-DEFAULT font-label text-label-lg text-light-on-surface hover:bg-light-surface-container-low transition-colors">தமிழ் (Tamil)</button>
-            <button type="button" data-language-option="తెలుగు" class="profile-submenu-option w-full text-left px-3 py-2 rounded-DEFAULT font-label text-label-lg text-light-on-surface hover:bg-light-surface-container-low transition-colors">తెలుగు (Telugu)</button>
-            <button type="button" data-language-option="ಕನ್ನಡ" class="profile-submenu-option w-full text-left px-3 py-2 rounded-DEFAULT font-label text-label-lg text-light-on-surface hover:bg-light-surface-container-low transition-colors">ಕನ್ನಡ (Kannada)</button>
-            <button type="button" data-language-option="বাংলা" class="profile-submenu-option w-full text-left px-3 py-2 rounded-DEFAULT font-label text-label-lg text-light-on-surface hover:bg-light-surface-container-low transition-colors">বাংলা (Bengali)</button>
+                    <div id="profile-language-submenu" class="hidden flex-col gap-gutter-xs pt-gutter-xs pl-10">
+            <button type="button" data-lang-code="en" data-language-option="English" class="profile-submenu-option w-full text-left px-3 py-2 rounded-DEFAULT font-label text-label-lg text-light-on-surface hover:bg-light-surface-container-low transition-colors">English</button>
+            <button type="button" data-lang-code="hi" data-language-option="हिन्दी" class="profile-submenu-option w-full text-left px-3 py-2 rounded-DEFAULT font-label text-label-lg text-light-on-surface hover:bg-light-surface-container-low transition-colors">हिन्दी (Hindi)</button>
+            <button type="button" data-lang-code="mr" data-language-option="मराठी" class="profile-submenu-option w-full text-left px-3 py-2 rounded-DEFAULT font-label text-label-lg text-light-on-surface hover:bg-light-surface-container-low transition-colors">मराठी (Marathi)</button>
+            <button type="button" data-lang-code="ta" data-language-option="தமிழ்" class="profile-submenu-option w-full text-left px-3 py-2 rounded-DEFAULT font-label text-label-lg text-light-on-surface hover:bg-light-surface-container-low transition-colors">தமிழ் (Tamil)</button>
+            <button type="button" data-lang-code="te" data-language-option="తెలుగు" class="profile-submenu-option w-full text-left px-3 py-2 rounded-DEFAULT font-label text-label-lg text-light-on-surface hover:bg-light-surface-container-low transition-colors">తెలుగు (Telugu)</button>
+            <button type="button" data-lang-code="kn" data-language-option="ಕನ್ನಡ" class="profile-submenu-option w-full text-left px-3 py-2 rounded-DEFAULT font-label text-label-lg text-light-on-surface hover:bg-light-surface-container-low transition-colors">ಕನ್ನಡ (Kannada)</button>
+            <button type="button" data-lang-code="bn" data-language-option="বাংলা" class="profile-submenu-option w-full text-left px-3 py-2 rounded-DEFAULT font-label text-label-lg text-light-on-surface hover:bg-light-surface-container-low transition-colors">বাংলা (Bengali)</button>
           </div>
         </div>
 
@@ -576,15 +576,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         if (chevron) chevron.classList.toggle('rotate-180', !expanded);
       });
     });
-
-    profileSidebar.querySelectorAll('[data-language-option]').forEach((option) => {
-      option.addEventListener('click', () => {
-        document.getElementById('profile-language-value').textContent = option.dataset.languageOption;
-        showProfileToast('Language changed to ' + option.dataset.languageOption);
-      });
-    });
-
-    profileSidebar.querySelectorAll('[data-city-option]').forEach((option) => {
+profileSidebar.querySelectorAll('[data-city-option]').forEach((option) => {
       option.addEventListener('click', () => {
         document.getElementById('profile-city-value').textContent = option.dataset.cityOption;
         showProfileToast('City switched to ' + option.dataset.cityOption);
@@ -640,6 +632,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   </script>
 
 
+  <script src="api.js"></script>
+  <script src="lang.js"></script>
 </body></html>
+
 
 

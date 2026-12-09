@@ -1,9 +1,9 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Switch City — E-Bus Pass</title>
+  <title>Switch City â€” E-Bus Pass</title>
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
   <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
 globalThis.tailwind = globalThis.tailwind || {};
@@ -150,7 +150,7 @@ globalThis.tailwind.config = {
           <span class="material-symbols-outlined text-title-md" aria-hidden="true">confirmation_number</span>
           <span>My Passes</span>
         </a>
-        <button type="button" data-toast="Saved Places — coming soon" class="inline-flex items-center gap-gutter-sm px-3 py-2.5 rounded-lg text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg whitespace-nowrap transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+        <button type="button" data-toast="Saved Places â€” coming soon" class="inline-flex items-center gap-gutter-sm px-3 py-2.5 rounded-lg text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg whitespace-nowrap transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
           <span class="material-symbols-outlined text-title-md" aria-hidden="true">bookmark</span>
           <span>Saved Places</span>
         </button>
@@ -184,7 +184,7 @@ globalThis.tailwind.config = {
             <div class="flex flex-col min-w-0">
               <span data-design-text-token="label-md" class="font-label text-label-md text-light-primary-container uppercase tracking-wider">Current City</span>
               <span id="current-city" class="font-headline text-headline-sm sm:text-headline-md truncate">Mumbai</span>
-              <span id="current-city-meta" class="font-body text-body-md text-light-primary-container">Maharashtra · 42 routes</span>
+              <span id="current-city-meta" class="font-body text-body-md text-light-primary-container">Maharashtra Â· 42 routes</span>
             </div>
           </div>
           <span class="inline-flex items-center gap-gutter-xs self-start sm:self-auto px-3 py-1 rounded-full bg-light-on-primary/15 font-label text-label-md">
@@ -198,7 +198,7 @@ globalThis.tailwind.config = {
           <label for="city-search" class="font-label text-label-lg text-light-on-surface">Find your city</label>
           <div class="relative">
             <span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-title-md text-light-on-surface-variant pointer-events-none" aria-hidden="true">search</span>
-            <input id="city-search" type="search" inputmode="search" autocomplete="off" placeholder="Search by city or state (e.g. Pune, Kerala)…" class="w-full pl-11 pr-4 py-3 rounded-md border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface placeholder:text-light-on-surface-variant font-body text-body-md focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
+            <input id="city-search" type="search" inputmode="search" autocomplete="off" placeholder="Search by city or state (e.g. Pune, Kerala)â€¦" class="w-full pl-11 pr-4 py-3 rounded-md border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface placeholder:text-light-on-surface-variant font-body text-body-md focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
           </div>
           <p id="result-count" class="font-label text-label-md text-light-on-surface-variant" aria-live="polite">26 cities available</p>
         </div>
@@ -216,7 +216,7 @@ globalThis.tailwind.config = {
 
   <footer class="border-t border-light-outline-variant bg-light-surface-container-lowest">
     <div class="max-w-7xl mx-auto px-gutter-md sm:px-gutter-lg lg:px-page-margin py-gutter-md flex flex-col sm:flex-row sm:items-center sm:justify-between gap-gutter-sm">
-      <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">E-Bus Pass v2.6 · Smart Transit</p>
+      <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">E-Bus Pass v2.6 Â· Smart Transit</p>
       <div class="flex items-center gap-gutter-md">
         <a href="my-passes.html" class="font-label text-label-md text-light-on-surface-variant hover:text-light-on-surface">My Passes</a>
         <a href="account-settings.html" class="font-label text-label-md text-light-on-surface-variant hover:text-light-on-surface">Account Settings</a>
@@ -241,27 +241,27 @@ globalThis.tailwind.config = {
       };
 
       const cityData = [
-        { name: 'Mumbai', state: 'Maharashtra', routes: 42, operators: 'BEST · NMMT · Metro', popular: true },
-        { name: 'Delhi', state: 'Delhi NCR', routes: 58, operators: 'DTC · DIMTS · Metro', popular: true },
-        { name: 'Bengaluru', state: 'Karnataka', routes: 47, operators: 'BMTC · Namma Metro', popular: true },
-        { name: 'Hyderabad', state: 'Telangana', routes: 36, operators: 'TSRTC · Metro Rail', popular: true },
-        { name: 'Chennai', state: 'Tamil Nadu', routes: 34, operators: 'MTC · Chennai Metro' },
-        { name: 'Kolkata', state: 'West Bengal', routes: 31, operators: 'WBTC · Metro Railway' },
-        { name: 'Pune', state: 'Maharashtra', routes: 28, operators: 'PMPML · Pune Metro' },
-        { name: 'Ahmedabad', state: 'Gujarat', routes: 26, operators: 'AMTS · BRTS · Metro' },
-        { name: 'Jaipur', state: 'Rajasthan', routes: 22, operators: 'JCTSL · Jaipur Metro' },
-        { name: 'Lucknow', state: 'Uttar Pradesh', routes: 21, operators: 'UPSRTC · Lucknow Metro' },
+        { name: 'Mumbai', state: 'Maharashtra', routes: 42, operators: 'BEST Â· NMMT Â· Metro', popular: true },
+        { name: 'Delhi', state: 'Delhi NCR', routes: 58, operators: 'DTC Â· DIMTS Â· Metro', popular: true },
+        { name: 'Bengaluru', state: 'Karnataka', routes: 47, operators: 'BMTC Â· Namma Metro', popular: true },
+        { name: 'Hyderabad', state: 'Telangana', routes: 36, operators: 'TSRTC Â· Metro Rail', popular: true },
+        { name: 'Chennai', state: 'Tamil Nadu', routes: 34, operators: 'MTC Â· Chennai Metro' },
+        { name: 'Kolkata', state: 'West Bengal', routes: 31, operators: 'WBTC Â· Metro Railway' },
+        { name: 'Pune', state: 'Maharashtra', routes: 28, operators: 'PMPML Â· Pune Metro' },
+        { name: 'Ahmedabad', state: 'Gujarat', routes: 26, operators: 'AMTS Â· BRTS Â· Metro' },
+        { name: 'Jaipur', state: 'Rajasthan', routes: 22, operators: 'JCTSL Â· Jaipur Metro' },
+        { name: 'Lucknow', state: 'Uttar Pradesh', routes: 21, operators: 'UPSRTC Â· Lucknow Metro' },
         { name: 'Surat', state: 'Gujarat', routes: 19, operators: 'SMC City Bus' },
-        { name: 'Kochi', state: 'Kerala', routes: 18, operators: 'KSRTC · Kochi Metro' },
-        { name: 'Indore', state: 'Madhya Pradesh', routes: 17, operators: 'iBus · AICTSL' },
+        { name: 'Kochi', state: 'Kerala', routes: 18, operators: 'KSRTC Â· Kochi Metro' },
+        { name: 'Indore', state: 'Madhya Pradesh', routes: 17, operators: 'iBus Â· AICTSL' },
         { name: 'Bhopal', state: 'Madhya Pradesh', routes: 16, operators: 'BCLL City Bus' },
-        { name: 'Chandigarh', state: 'Chandigarh UT', routes: 15, operators: 'CTU · Metro Feeder' },
-        { name: 'Nagpur', state: 'Maharashtra', routes: 15, operators: 'NMC City Bus · Metro' },
+        { name: 'Chandigarh', state: 'Chandigarh UT', routes: 15, operators: 'CTU Â· Metro Feeder' },
+        { name: 'Nagpur', state: 'Maharashtra', routes: 15, operators: 'NMC City Bus Â· Metro' },
         { name: 'Patna', state: 'Bihar', routes: 14, operators: 'BSPTCL City Bus' },
         { name: 'Visakhapatnam', state: 'Andhra Pradesh', routes: 14, operators: 'APSRTC City Bus' },
         { name: 'Coimbatore', state: 'Tamil Nadu', routes: 13, operators: 'TNSTC City Bus' },
         { name: 'Guwahati', state: 'Assam', routes: 12, operators: 'ASTC City Bus' },
-        { name: 'Bhubaneswar', state: 'Odisha', routes: 12, operators: 'BMTA · Mo Bus' },
+        { name: 'Bhubaneswar', state: 'Odisha', routes: 12, operators: 'BMTA Â· Mo Bus' },
         { name: 'Thiruvananthapuram', state: 'Kerala', routes: 11, operators: 'KSRTC City Bus' },
         { name: 'Vadodara', state: 'Gujarat', routes: 11, operators: 'VMC City Bus' },
         { name: 'Nashik', state: 'Maharashtra', routes: 10, operators: 'NMC City Bus' },
@@ -307,7 +307,7 @@ globalThis.tailwind.config = {
       function updateCurrent() {
         const city = findCity(currentCity) || cityData[0];
         document.getElementById('current-city').textContent = city.name;
-        document.getElementById('current-city-meta').textContent = city.state + ' · ' + city.routes + ' routes';
+        document.getElementById('current-city-meta').textContent = city.state + ' Â· ' + city.routes + ' routes';
       }
 
       function render() {
@@ -361,7 +361,7 @@ globalThis.tailwind.config = {
             const city = findCity(name);
             updateCurrent();
             render();
-            showToast('City switched to ' + name + ' · ' + (city ? city.routes : '') + ' routes available');
+            showToast('City switched to ' + name + ' Â· ' + (city ? city.routes : '') + ' routes available');
           });
         });
       }
@@ -371,5 +371,8 @@ globalThis.tailwind.config = {
       render();
     })();
   </script>
+  <script src="api.js"></script>
+  <script src="lang.js"></script>
 </body>
 </html>
+
